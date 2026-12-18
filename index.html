@@ -1,11 +1,259 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Centro de apoyo</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Unidad Educativa Urubó</title>
+  <link rel="icon" type="image/png" href="assets/img/escudo-urubo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-    
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand">
+        <img
+          src="assets/img/escudo-urubo.png"
+          alt="Escudo de la Unidad Educativa Privada Urubó"
+          class="brand__logo"
+          width="352"
+          height="420"
+        >
+        <span class="brand__text">
+          <span class="brand__title">Urubó</span>
+          <span class="brand__name">Unidad Educativa</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="nav__list">
+          <li><a href="#inicio" class="nav__link nav__link--active">Inicio</a></li>
+          <li><a href="#propuesta" class="nav__link">Nuestro colegio</a></li>
+          <li><a href="#servicios" class="nav__link">Servicios</a></li>
+          <li><a href="#niveles" class="nav__link">Áreas académicas</a></li>
+          <li><a href="#contactos" class="nav__link">Contactos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero__box">
+          <div class="hero__content">
+            <p class="eyebrow">Inicial · Primaria · Secundaria</p>
+            <h1 class="hero__title">Un lugar para aprender, crecer y descubrir.</h1>
+            <p class="hero__text">Conoce nuestra unidad educativa y una propuesta de formación que acompaña cada etapa escolar.</p>
+            <a href="#niveles" class="btn btn--dark">Conocer el colegio</a>
+          </div>
+
+          <img
+            src="assets/img/hero-colegio.jpg"
+            alt="Docente presentando una clase frente a estudiantes en el aula"
+            class="hero__img"
+            width="1200"
+            height="747"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="niveles" class="section">
+      <div class="container">
+        <p class="eyebrow">Niveles educativos</p>
+        <h2 class="section__title">Tres etapas. Un camino compartido.</h2>
+        <p class="section__text">Descubre la propuesta de cada nivel educativo.</p>
+
+        <div class="grid-3">
+          <article class="level-card">
+            <span class="level-card__num">01</span>
+            <h3 class="level-card__title">Inicial</h3>
+            <p class="level-card__text">Aprender explorando y jugando.</p>
+            <a href="#" class="btn btn--outline">Explorar Inicial</a>
+          </article>
+
+          <article class="level-card">
+            <span class="level-card__num">02</span>
+            <h3 class="level-card__title">Primaria</h3>
+            <p class="level-card__text">Construir bases para crecer.</p>
+            <a href="#" class="btn btn--outline">Explorar Primaria</a>
+          </article>
+
+          <article class="level-card">
+            <span class="level-card__num">03</span>
+            <h3 class="level-card__title">Secundaria</h3>
+            <p class="level-card__text">Prepararse para nuevos retos.</p>
+            <a href="#" class="btn btn--outline">Explorar Secundaria</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="propuesta" class="section section--gray">
+      <div class="container proposal">
+        <img
+          src="assets/img/propuesta-aprendizaje.jpg"
+          alt="Maestra compartiendo una lectura grupal con estudiantes en el aula"
+          class="proposal__img"
+          width="1200"
+          height="798"
+          loading="lazy"
+        >
+
+        <div class="proposal__content">
+          <p class="eyebrow">Propuesta educativa</p>
+          <h2 class="section__title">Primera Práctica</h2>
+          <p class="section__text">Espacio para comunicar los pilares del modelo educativo y su aplicación en la vida escolar.</p>
+
+          <ul class="pillars">
+            <li class="pillar">Participación activa</li>
+            <li class="pillar">Acompañamiento docente</li>
+            <li class="pillar">Formación en valores</li>
+          </ul>
+
+          <a href="#" class="btn btn--outline">Conocer el modelo educativo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container">
+        <p class="eyebrow">Servicios destacados</p>
+        <h2 class="section__title">Cerca de cada estudiante y su familia</h2>
+        <p class="section__text">Categorías de servicio pendientes de definición institucional.</p>
+
+        <div class="grid-3">
+          <article class="service-card">
+            <span class="tag">Pendiente</span>
+            <h3 class="service-card__title">Admisiones</h3>
+            <p class="service-card__text">Información y alcance por confirmar con el colegio.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="tag">Pendiente</span>
+            <h3 class="service-card__title">Servicios educativos</h3>
+            <p class="service-card__text">Información y alcance por confirmar con el colegio.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="tag">Pendiente</span>
+            <h3 class="service-card__title">Atención a familias</h3>
+            <p class="service-card__text">Información y alcance por confirmar con el colegio.</p>
+          </article>
+        </div>
+
+        <a href="#" class="btn btn--outline section__btn">Ver servicios</a>
+      </div>
+    </section>
+
+    <section id="vida-escolar" class="section section--gray">
+      <div class="container">
+        <p class="eyebrow">Vida escolar</p>
+        <h2 class="section__title">Lo que vivimos en comunidad</h2>
+        <p class="section__text">Vista previa editorial. Noticias y fotografías por incorporar.</p>
+
+        <div class="grid-3">
+      
+
+          <article class="news-card">
+            <img
+              src="assets/img/actividad-laboratorio.jpg"
+              alt="Estudiante realizando un experimento científico guiado por su docente"
+              class="news-card__img"
+              width="1200"
+              height="675"
+              loading="lazy"
+            >
+            <p class="news-card__meta">ACTIVIDADES · Ciencia y práctica</p>
+            <h3 class="news-card__title">Aprendizaje experimental: la teoría cobra vida en el laboratorio</h3>
+            <p class="news-card__text">Acompañados por sus docentes, los alumnos exploran el método científico mediante prácticas guiadas que despiertan su curiosidad y pensamiento analítico.</p>
+          </article>
+           <article class="news-card">
+            <img
+              src="assets/img/comunidad-familias.jpg"
+              alt="Madre y padre acompañando a su hija en sus actividades escolares"
+              class="news-card__img"
+              width="1200"
+              height="800"
+              loading="lazy"
+            >
+            <p class="news-card__meta">COMUNIDAD · Familia y colegio</p>
+            <h3 class="news-card__title">Acompañamiento familiar: pilares en cada etapa escolar</h3>
+            <p class="news-card__text">Promovemos una comunicación cercana entre docentes y padres de familia para respaldar el progreso educativo y emocional de cada estudiante.</p>
+          </article>
+              <article class="news-card">
+            <img
+              src="assets/img/vida-escolar-biblioteca.jpg"
+              alt="Estudiantes estudiando y realizando tareas en la biblioteca escolar"
+              class="news-card__img"
+              width="1200"
+              height="1081"
+              loading="lazy"
+            >
+            <p class="news-card__meta">VIDA ESCOLAR · Hábitos de estudio</p>
+            <h3 class="news-card__title">Fomentando la lectura y la investigación en nuestra biblioteca</h3>
+            <p class="news-card__text">Nuestros estudiantes fortalecen su autonomía académica en un ambiente diseñado para la concentración, la lectura crítica y el trabajo colaborativo.</p>
+          </article>
+
+         
+        </div>
+      </div>
+    </section>
+
+    <section id="admisiones" class="cta-wrap">
+      <div class="container">
+        <div class="cta">
+          <div class="cta__content">
+            <h2 class="cta__title">El siguiente paso empieza con una conversación.</h2>
+            <p class="cta__text">Conoce el espacio de admisiones. Información en preparación.</p>
+          </div>
+          <a href="#contactos" class="btn btn--light">Consultar admisiones</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contactos" class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img
+            src="assets/img/escudo-urubo.png"
+            alt="Escudo de la Unidad Educativa Privada Urubó"
+            class="footer__logo"
+            width="352"
+            height="420"
+            loading="lazy"
+          >
+          <div class="footer__text">
+            <span class="footer__title">Urubó</span>
+            <span class="footer__name">Unidad Educativa</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación del pie de página">
+          <ul class="footer__nav">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#propuesta">Nuestro colegio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#niveles">Áreas académicas</a></li>
+            <li><a href="#contactos">Contactos</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__contact">
+        <span>Tercer anillo externo y Piraí</span>
+        <span>+591 70000000 &nbsp;·&nbsp; colegiourubo@gmail.com</span>
+      </div>
+
+      <p class="footer__note">PROPUESTA DE BAJA FIDELIDAD · Textos e imágenes referenciales, sujetos a validación institucional.</p>
+    </div>
+  </footer>
+
 </body>
 </html>
