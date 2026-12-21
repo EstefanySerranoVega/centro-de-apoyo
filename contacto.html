@@ -125,38 +125,62 @@
   </header>
 
   <main id="contenido">
-    <!-- ==================== BANNER FOTOGRÁFICO DE CABECERA ==================== -->
-    <section class="relative overflow-hidden bg-urubo-navy text-white py-16 sm:py-24">
-      <img
-        src="assets/img/hero-colegio.jpg"
-        alt="Instalaciones y aula de la Unidad Educativa Privada Urubó"
-        class="absolute inset-0 w-full h-full object-cover object-center"
-        width="1200"
-        height="747"
-      >
-      <div class="banner-overlay absolute inset-0" aria-hidden="true"></div>
+    <!-- ==================== HERO EDITORIAL DE ADMISIONES Y CONTACTO ==================== -->
+    <section class="relative overflow-hidden bg-white dark:bg-urubo-navy bg-notebook-grid border-b border-slate-200/80 dark:border-slate-800">
+      <svg class="pointer-events-none absolute -top-6 -left-6 w-40 sm:w-52 text-sky-500" viewBox="0 0 220 150" fill="none" aria-hidden="true">
+        <path d="M-20 30 C20 115, 75 120, 95 55 C112 0, 155 10, 195 65" stroke="currentColor" stroke-width="34" stroke-linecap="round"></path>
+      </svg>
+      <svg class="pointer-events-none absolute bottom-0 left-3 sm:left-8 w-24 sm:w-32 text-urubo-amber/90" viewBox="0 0 160 120" fill="currentColor" aria-hidden="true">
+        <path d="M12 120 V42 C12 20, 42 18, 52 38 L68 68 C74 80, 86 80, 92 68 L108 38 C118 18, 148 20, 148 42 V120 Z"></path>
+      </svg>
+      <svg class="pointer-events-none hidden lg:block animate-float-slow absolute top-14 left-[44%] w-11 h-11 text-urubo-primary dark:text-urubo-amber" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="12" y="10" width="38" height="44" rx="6" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="3"></rect>
+        <path d="M22 10v44M28 22h14M28 31h14M28 40h9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+      </svg>
 
-      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
-            <a href="index.html" class="hover:text-white">Inicio</a> <span aria-hidden="true">/</span> Contacto y Ubicación
-          </p>
-          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
-            Contacto y ubicación
-          </h1>
-          <p class="text-base sm:text-lg text-blue-100 max-w-2xl leading-relaxed">
-            Escríbenos para coordinar una visita al colegio en Pampa de la Isla, consultar cupos disponibles o inscribir a tu hijo en el programa de apoyo escolar.
-          </p>
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end min-h-[380px]">
+          <div class="lg:col-span-5 pb-10 lg:pb-14">
+            <p class="text-xs font-bold uppercase tracking-widest text-urubo-primary dark:text-urubo-amber mb-3">
+              <a href="index.html" class="hover:underline">Inicio</a> <span aria-hidden="true">/</span> Admisiones y Contacto
+            </p>
+            <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-slate-700 dark:text-white mb-4">
+              Admisiones y <span class="text-urubo-primary dark:text-urubo-amber">contacto</span> <span class="text-sky-500 dark:text-sky-400">directo</span>
+            </h1>
+            <p class="text-base text-urubo-muted dark:text-slate-300 max-w-xl leading-relaxed mb-6">
+              Escríbenos para coordinar una visita al colegio en Pampa de la Isla, consultar cupos disponibles o inscribir a tu hijo en el programa de apoyo escolar.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="https://maps.app.goo.gl/JnXR5yXCsDGC6vXr5"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-xs font-extrabold uppercase tracking-wider transition shadow-md"
+              >
+                Abrir en Google Maps ↗
+              </a>
+              <a
+                href="#ubicacion"
+                class="inline-flex items-center justify-center px-5 py-3 rounded-full border border-slate-300 dark:border-slate-600 bg-white/85 dark:bg-urubo-navy-soft text-urubo-navy dark:text-white text-xs font-bold uppercase tracking-wider hover:border-urubo-primary transition"
+              >
+                Ver mapa abajo ↓
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 relative flex items-end justify-center lg:justify-end">
+            <svg class="pointer-events-none absolute bottom-0 right-0 w-[106%] max-w-[620px] text-urubo-primary dark:text-urubo-blue" viewBox="0 0 700 390" fill="currentColor" aria-hidden="true">
+              <path d="M22 390 C15 260, 120 155, 250 185 C330 205, 365 95, 470 70 C575 45, 650 135, 695 95 L700 390 Z"></path>
+            </svg>
+            <img
+              src="assets/img/hero-estudiantes-cutout.png"
+              alt="Estudiantes de la Unidad Educativa Privada Urubó listos para recibirte"
+              class="relative z-10 w-full max-w-[540px] h-auto object-contain drop-shadow-[0_14px_24px_rgba(11,26,56,0.22)]"
+              width="1087"
+              height="572"
+            >
+          </div>
         </div>
-
-        <a
-          href="https://maps.app.goo.gl/JnXR5yXCsDGC6vXr5"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="shrink-0 inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-extrabold transition shadow-md"
-        >
-          Abrir en Google Maps ↗
-        </a>
       </div>
     </section>
 

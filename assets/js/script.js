@@ -83,25 +83,22 @@ if (navToggle && mobileNav) {
 }
 
 /* ==========================================================================
-   4. CARRUSELES INTERACTIVOS CON SWIPER.JS (index.html)
+   4. CARRUSELES INTERACTIVOS INFINITOS Y AUTOMÁTICOS (SWIPER.JS)
    ========================================================================== */
 if (typeof Swiper !== "undefined") {
-  /* 4A. Hero Cinematográfico (Crossfade + Efecto Ken Burns) */
+  /* 4A. Hero Editorial con Recortes (Crossfade infinito automático) */
   const heroEl = document.querySelector(".hero-swiper");
   if (heroEl) {
-    const heroSwiper = new Swiper(heroEl, {
+    new Swiper(heroEl, {
       effect: "fade",
       fadeEffect: { crossFade: true },
       loop: true,
       speed: 850,
       grabCursor: true,
-      autoplay: prefersReducedMotion
-        ? false
-        : {
-            delay: 6500,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true
-          },
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false
+      },
       navigation: {
         nextEl: "#heroNext",
         prevEl: "#heroPrev"
@@ -111,29 +108,9 @@ if (typeof Swiper !== "undefined") {
         clickable: true
       }
     });
-
-    const heroPauseBtn = document.getElementById("heroPause");
-    if (heroPauseBtn) {
-      let heroPaused = prefersReducedMotion;
-      const syncHeroPause = () => {
-        heroPauseBtn.textContent = heroPaused ? "Reanudar" : "Pausar";
-        heroPauseBtn.setAttribute("aria-pressed", String(heroPaused));
-      };
-
-      heroPauseBtn.addEventListener("click", () => {
-        heroPaused = !heroPaused;
-        if (heroPaused) {
-          heroSwiper.autoplay.stop();
-        } else {
-          heroSwiper.autoplay.start();
-        }
-        syncHeroPause();
-      });
-      syncHeroPause();
-    }
   }
 
-  /* 4B. Carrusel 3D Coverflow Arrastrable (Niveles y Programas) */
+  /* 4B. Carrusel 3D Coverflow Infinito con Movimiento Automático (Niveles y Áreas) */
   const coverflowEl = document.querySelector(".coverflow-swiper");
   if (coverflowEl) {
     new Swiper(coverflowEl, {
@@ -141,18 +118,23 @@ if (typeof Swiper !== "undefined") {
       grabCursor: true,
       centeredSlides: true,
       loop: true,
+      speed: 750,
       slidesPerView: 1.15,
       spaceBetween: 16,
+      autoplay: {
+        delay: 3200,
+        disableOnInteraction: false
+      },
       coverflowEffect: {
-        rotate: 10,
+        rotate: 12,
         stretch: 0,
-        depth: 120,
+        depth: 130,
         modifier: 1,
         slideShadows: false
       },
       breakpoints: {
         640: {
-          slidesPerView: 1.7,
+          slidesPerView: 1.75,
           spaceBetween: 20
         },
         1024: {
@@ -171,21 +153,19 @@ if (typeof Swiper !== "undefined") {
     });
   }
 
-  /* 4C. Carrusel Multi-Card de Testimonios */
+  /* 4C. Carrusel Multi-Card Infinito de Testimonios */
   const testimonialsEl = document.querySelector(".testimonials-swiper");
   if (testimonialsEl) {
-    const testSwiper = new Swiper(testimonialsEl, {
+    new Swiper(testimonialsEl, {
       grabCursor: true,
       loop: true,
+      speed: 700,
       spaceBetween: 20,
       slidesPerView: 1,
-      autoplay: prefersReducedMotion
-        ? false
-        : {
-            delay: 5500,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true
-          },
+      autoplay: {
+        delay: 3800,
+        disableOnInteraction: false
+      },
       breakpoints: {
         768: {
           slidesPerView: 2
@@ -203,26 +183,6 @@ if (typeof Swiper !== "undefined") {
         clickable: true
       }
     });
-
-    const testPauseBtn = document.getElementById("testPause");
-    if (testPauseBtn) {
-      let testPaused = prefersReducedMotion;
-      const syncTestPause = () => {
-        testPauseBtn.textContent = testPaused ? "Reanudar" : "Pausar";
-        testPauseBtn.setAttribute("aria-pressed", String(testPaused));
-      };
-
-      testPauseBtn.addEventListener("click", () => {
-        testPaused = !testPaused;
-        if (testPaused) {
-          testSwiper.autoplay.stop();
-        } else {
-          testSwiper.autoplay.start();
-        }
-        syncTestPause();
-      });
-      syncTestPause();
-    }
   }
 }
 
