@@ -2,14 +2,13 @@
 
 /*
   1. MODO OSCURO POR CLASE (.dark en <html>)
-  Permite alternar entre modo claro y modo oscuro en las 4 páginas
-  sin perder la identidad institucional de la Unidad Educativa Privada Urubó.
+  Permite alternar entre modo claro y modo oscuro con ícono SVG en las 4 páginas.
 */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
   2. PERSONALIZACIÓN DEL FRAMEWORK (@theme)
-  Paleta inspirada en la fachada, escudo y banner institucional del Colegio Urubó:
+  Identidad visual de la Unidad Educativa Privada Urubó:
   azul marino profundo, azul institucional, celeste educativo y acento dorado.
 */
 @theme {
@@ -30,7 +29,7 @@
 }
 
 /*
-  3. REGLAS BASE EN @layer base (para no sobrescribir utilidades de Tailwind v4)
+  3. REGLAS BASE EN @layer base (sin pisar utilidades de Tailwind CSS v4)
 */
 @layer base {
   html {
@@ -104,14 +103,30 @@
   transform: scaleX(1);
 }
 
-/* Overlay institucional para banners fotográficos */
+/* Overlays institucionales para banners fotográficos */
 .banner-overlay {
   background: linear-gradient(
-    95deg,
-    rgba(11, 26, 56, 0.92) 0%,
-    rgba(30, 58, 138, 0.78) 52%,
-    rgba(11, 26, 56, 0.48) 100%
+    96deg,
+    rgba(11, 26, 56, 0.94) 0%,
+    rgba(30, 58, 138, 0.78) 48%,
+    rgba(11, 26, 56, 0.35) 100%
   );
+}
+
+.banner-diagonal-media {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (min-width: 1024px) {
+  .banner-diagonal-media {
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Patrón arquitectónico sutil para bandas institucionales */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Filas alternadas en la tabla de horarios (:nth-child) */
@@ -168,45 +183,87 @@
 }
 
 /*
-  5. ANIMACIONES SUTILES (@keyframes) Y ACCESIBILIDAD
+  5. PERSONALIZACIÓN DE CARRUSELES INTERACTIVOS (Swiper.js + Ken Burns)
 */
-@keyframes fadeUp {
+@keyframes kenBurns {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    transform: scale(1);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: scale(1.08);
   }
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.55s ease-out both;
+.hero-swiper .swiper-slide-active .hero-ken-burns {
+  animation: kenBurns 7.5s ease-out forwards;
 }
 
-@keyframes slideProgress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+.hero-swiper .hero-slide-content {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.progress-fill {
-  transform-origin: left;
-  animation: slideProgress 6s linear forwards;
+.hero-swiper .swiper-slide-active .hero-slide-content {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.hero-progress-fill {
-  transform-origin: left;
-  animation: slideProgress 6.5s linear forwards;
+.hero-swiper .swiper-pagination-bullet {
+  width: 2.25rem;
+  height: 0.25rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 1;
+  transition: background-color 0.25s ease, width 0.25s ease;
 }
 
-.carousel-paused .progress-fill,
-.carousel-paused .hero-progress-fill {
-  animation-play-state: paused;
+.hero-swiper .swiper-pagination-bullet-active {
+  width: 3.5rem;
+  background: var(--color-urubo-amber);
+}
+
+.urubo-swiper .swiper-pagination-bullet {
+  width: 0.55rem;
+  height: 0.55rem;
+  background: #94a3b8;
+  opacity: 0.6;
+  transition: all 0.25s ease;
+}
+
+.urubo-swiper .swiper-pagination-bullet-active {
+  width: 1.75rem;
+  border-radius: 9999px;
+  background: var(--color-urubo-primary);
+  opacity: 1;
+}
+
+.dark .urubo-swiper .swiper-pagination-bullet-active {
+  background: var(--color-urubo-amber);
+}
+
+/* Coverflow: destacar tarjeta central */
+.coverflow-swiper .swiper-slide {
+  transition: opacity 0.3s ease;
+  opacity: 0.72;
+}
+
+.coverflow-swiper .swiper-slide-active {
+  opacity: 1;
+}
+
+/*
+  6. REVEAL ON SCROLL Y ANIMACIONES SUTILES (@keyframes)
+*/
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @keyframes modalPop {
@@ -229,10 +286,15 @@
     scroll-behavior: auto;
   }
 
-  .animate-fade-up,
-  .progress-fill,
-  .hero-progress-fill,
+  .hero-swiper .swiper-slide-active .hero-ken-burns,
   .modal-panel {
     animation: none !important;
+  }
+
+  .reveal,
+  .hero-swiper .hero-slide-content {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

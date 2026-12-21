@@ -1,10 +1,13 @@
 /* Unidad Educativa Privada Urubó — Comportamiento modular (4 páginas)
-   Incluye: año dinámico, tema claro/oscuro, menú móvil accesible, slider de
-   banners de portada, carrusel de testimonios, galería filtrable con modal,
-   modal de preinscripción y validación accesible del formulario de contacto. */
+   Incluye: año dinámico, tema claro/oscuro con SVG, menú móvil accesible,
+   carruseles interactivos (Swiper.js: Hero Ken Burns, Coverflow 3D y
+   Testimonios Multi-Card), contadores animados, reveal on scroll, modal de
+   circulares, galería filtrable con visor, modal de preinscripción y
+   conexión a base de datos Supabase (PostgreSQL) con respaldo local + WhatsApp. */
 
 const URUBO_WHATSAPP = "59176848634";
 const URUBO_EMAIL = "colegiourubo@gmail.com";
+const LOCAL_DB_KEY = "urubo_consultas_demo";
 const prefersReducedMotion =
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,7 +21,7 @@ if (yearEl) {
 }
 
 /* ==========================================================================
-   2. TEMA CLARO / OSCURO CON PERSISTENCIA EN localStorage
+   2. TEMA CLARO / OSCURO (SOLO ÍCONO SVG + PERSISTENCIA localStorage)
    ========================================================================== */
 const root = document.documentElement;
 const themeBtn = document.getElementById("themeBtn");
@@ -26,8 +29,15 @@ const themeBtn = document.getElementById("themeBtn");
 function syncThemeBtn() {
   if (!themeBtn) return;
   const isDark = root.classList.contains("dark");
-  themeBtn.textContent = isDark ? "Claro" : "Oscuro";
   themeBtn.setAttribute("aria-pressed", String(isDark));
+  themeBtn.setAttribute(
+    "aria-label",
+    isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
+  );
+  themeBtn.setAttribute(
+    "title",
+    isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
+  );
 }
 
 if (themeBtn) {
@@ -73,320 +83,265 @@ if (navToggle && mobileNav) {
 }
 
 /* ==========================================================================
-   4. SLIDER DE BANNERS DE PORTADA (index.html)
+   4. CARRUSELES INTERACTIVOS CON SWIPER.JS (index.html)
    ========================================================================== */
-const HERO_BANNERS = [
-  {
-    badge: "Inscripciones abiertas · Pampa de la Isla",
-    title: "Formación especializada en Inicial, Primaria y Secundaria.",
-    desc: "Calidad, profesionalidad y acompañamiento cercano en la Unidad Educativa Privada Urubó, ubicada en Carretera a Cotoca, 6.º Anillo, Santa Cruz de la Sierra.",
-    primaryLabel: "Ver servicios y horarios",
-    primaryHref: "servicios.html",
-    secondaryLabel: "Solicitar información",
-    secondaryHref: "contacto.html",
-    img: "assets/img/hero-colegio.jpg",
-    alt: "Docente impartiendo clase a estudiantes de la Unidad Educativa Privada Urubó"
-  },
-  {
-    badge: "Programa de Apoyo Escolar · Contraturno",
-    title: "Refuerzo en Matemáticas, Lenguaje, Ciencias e Inglés.",
-    desc: "Grupos organizados y seguimiento semanal para nivelar materias clave, cumplir tareas y preparar evaluaciones con confianza y tarifas transparentes.",
-    primaryLabel: "Conocer materias y tarifas",
-    primaryHref: "servicios.html#apoyo",
-    secondaryLabel: "Consultar horarios",
-    secondaryHref: "servicios.html#horarios",
-    img: "assets/img/propuesta-aprendizaje.jpg",
-    alt: "Maestra guiando lectura y apoyo escolar con estudiantes en el aula"
-  },
-  {
-    badge: "Laboratorio · Biblioteca · Comunidad",
-    title: "Un lugar para aprender, experimentar y crecer en valores.",
-    desc: "Conectamos la teoría con prácticas guiadas de laboratorio, hábitos de lectura crítica y comunicación permanente con cada padre y madre de familia.",
-    primaryLabel: "Conoce nuestro colegio",
-    primaryHref: "nosotros.html",
-    secondaryLabel: "Ver galería escolar",
-    secondaryHref: "#galeria",
-    img: "assets/img/actividad-laboratorio.jpg",
-    alt: "Estudiante realizando prácticas experimentales de laboratorio guiadas por su docente"
-  }
-];
+if (typeof Swiper !== "undefined") {
+  /* 4A. Hero Cinematográfico (Crossfade + Efecto Ken Burns) */
+  const heroEl = document.querySelector(".hero-swiper");
+  if (heroEl) {
+    const heroSwiper = new Swiper(heroEl, {
+      effect: "fade",
+      fadeEffect: { crossFade: true },
+      loop: true,
+      speed: 850,
+      grabCursor: true,
+      autoplay: prefersReducedMotion
+        ? false
+        : {
+            delay: 6500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true
+          },
+      navigation: {
+        nextEl: "#heroNext",
+        prevEl: "#heroPrev"
+      },
+      pagination: {
+        el: "#heroPagination",
+        clickable: true
+      }
+    });
 
-const heroSlider = document.getElementById("heroSlider");
-const heroDots = document.querySelectorAll(".hero-dot");
-const heroPauseBtn = document.getElementById("heroPause");
+    const heroPauseBtn = document.getElementById("heroPause");
+    if (heroPauseBtn) {
+      let heroPaused = prefersReducedMotion;
+      const syncHeroPause = () => {
+        heroPauseBtn.textContent = heroPaused ? "Reanudar" : "Pausar";
+        heroPauseBtn.setAttribute("aria-pressed", String(heroPaused));
+      };
 
-if (heroSlider && heroDots.length > 0) {
-  const HERO_MS = 6500;
-  let heroIdx = 0;
-  let heroPaused = prefersReducedMotion;
-  let heroTimer = null;
-
-  const bgImg = document.getElementById("heroBgImg");
-  const badgeEl = document.getElementById("heroBadge");
-  const titleEl = document.getElementById("heroTitle");
-  const descEl = document.getElementById("heroDesc");
-  const primaryEl = document.getElementById("heroPrimaryCta");
-  const secondaryEl = document.getElementById("heroSecondaryCta");
-  const counterEl = document.getElementById("heroCounter");
-
-  function renderHeroBanner(index) {
-    heroIdx = (index + HERO_BANNERS.length) % HERO_BANNERS.length;
-    const slide = HERO_BANNERS[heroIdx];
-
-    bgImg.src = slide.img;
-    bgImg.alt = slide.alt;
-    badgeEl.textContent = slide.badge;
-    titleEl.textContent = slide.title;
-    descEl.textContent = slide.desc;
-    primaryEl.textContent = slide.primaryLabel;
-    primaryEl.href = slide.primaryHref;
-    secondaryEl.textContent = slide.secondaryLabel;
-    secondaryEl.href = slide.secondaryHref;
-    if (counterEl) {
-      counterEl.textContent = `0${heroIdx + 1} / 0${HERO_BANNERS.length}`;
-    }
-
-    heroDots.forEach((dot, i) => {
-      const isCurrent = i === heroIdx;
-      const bar = dot.querySelector(".hero-dot-bar");
-      dot.setAttribute("aria-selected", String(isCurrent));
-      dot.classList.toggle("bg-white/20", isCurrent);
-      dot.classList.toggle("border-urubo-amber", isCurrent);
-
-      if (bar) {
-        bar.classList.remove("hero-progress-fill");
-        bar.style.transform = isCurrent && !heroPaused ? "" : isCurrent ? "scaleX(1)" : "scaleX(0)";
-        if (isCurrent && !heroPaused) {
-          void bar.offsetWidth;
-          bar.classList.add("hero-progress-fill");
+      heroPauseBtn.addEventListener("click", () => {
+        heroPaused = !heroPaused;
+        if (heroPaused) {
+          heroSwiper.autoplay.stop();
+        } else {
+          heroSwiper.autoplay.start();
         }
-      }
-    });
-
-    restartHeroTimer();
-  }
-
-  function restartHeroTimer() {
-    clearInterval(heroTimer);
-    if (!heroPaused) {
-      heroTimer = setInterval(() => renderHeroBanner(heroIdx + 1), HERO_MS);
-    }
-  }
-
-  document.getElementById("heroPrev").addEventListener("click", () => {
-    renderHeroBanner(heroIdx - 1);
-  });
-
-  document.getElementById("heroNext").addEventListener("click", () => {
-    renderHeroBanner(heroIdx + 1);
-  });
-
-  heroDots.forEach((dot) => {
-    dot.addEventListener("click", () => renderHeroBanner(Number(dot.dataset.banner)));
-  });
-
-  if (heroPauseBtn) {
-    const syncHeroPause = () => {
-      heroSlider.classList.toggle("carousel-paused", heroPaused);
-      heroPauseBtn.textContent = heroPaused ? "Reanudar" : "Pausar";
-      heroPauseBtn.setAttribute("aria-pressed", String(heroPaused));
-    };
-
-    heroPauseBtn.addEventListener("click", () => {
-      heroPaused = !heroPaused;
+        syncHeroPause();
+      });
       syncHeroPause();
-      renderHeroBanner(heroIdx);
-    });
-    syncHeroPause();
+    }
   }
 
-  heroSlider.addEventListener("mouseenter", () => {
-    if (!heroPaused) {
-      heroSlider.classList.add("carousel-paused");
-      clearInterval(heroTimer);
-    }
-  });
-
-  heroSlider.addEventListener("mouseleave", () => {
-    if (!heroPaused) {
-      heroSlider.classList.remove("carousel-paused");
-      restartHeroTimer();
-    }
-  });
-
-  let heroTouchX = 0;
-  heroSlider.addEventListener(
-    "touchstart",
-    (e) => {
-      heroTouchX = e.changedTouches[0].screenX;
-    },
-    { passive: true }
-  );
-
-  heroSlider.addEventListener(
-    "touchend",
-    (e) => {
-      const diff = e.changedTouches[0].screenX - heroTouchX;
-      if (Math.abs(diff) > 45) {
-        renderHeroBanner(diff < 0 ? heroIdx + 1 : heroIdx - 1);
+  /* 4B. Carrusel 3D Coverflow Arrastrable (Niveles y Programas) */
+  const coverflowEl = document.querySelector(".coverflow-swiper");
+  if (coverflowEl) {
+    new Swiper(coverflowEl, {
+      effect: "coverflow",
+      grabCursor: true,
+      centeredSlides: true,
+      loop: true,
+      slidesPerView: 1.15,
+      spaceBetween: 16,
+      coverflowEffect: {
+        rotate: 10,
+        stretch: 0,
+        depth: 120,
+        modifier: 1,
+        slideShadows: false
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 1.7,
+          spaceBetween: 20
+        },
+        1024: {
+          slidesPerView: 2.5,
+          spaceBetween: 24
+        }
+      },
+      navigation: {
+        nextEl: "#levelsNext",
+        prevEl: "#levelsPrev"
+      },
+      pagination: {
+        el: "#levelsPagination",
+        clickable: true
       }
-    },
-    { passive: true }
-  );
+    });
+  }
 
-  renderHeroBanner(0);
+  /* 4C. Carrusel Multi-Card de Testimonios */
+  const testimonialsEl = document.querySelector(".testimonials-swiper");
+  if (testimonialsEl) {
+    const testSwiper = new Swiper(testimonialsEl, {
+      grabCursor: true,
+      loop: true,
+      spaceBetween: 20,
+      slidesPerView: 1,
+      autoplay: prefersReducedMotion
+        ? false
+        : {
+            delay: 5500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true
+          },
+      breakpoints: {
+        768: {
+          slidesPerView: 2
+        },
+        1024: {
+          slidesPerView: 3
+        }
+      },
+      navigation: {
+        nextEl: "#testNext",
+        prevEl: "#testPrev"
+      },
+      pagination: {
+        el: "#testPagination",
+        clickable: true
+      }
+    });
+
+    const testPauseBtn = document.getElementById("testPause");
+    if (testPauseBtn) {
+      let testPaused = prefersReducedMotion;
+      const syncTestPause = () => {
+        testPauseBtn.textContent = testPaused ? "Reanudar" : "Pausar";
+        testPauseBtn.setAttribute("aria-pressed", String(testPaused));
+      };
+
+      testPauseBtn.addEventListener("click", () => {
+        testPaused = !testPaused;
+        if (testPaused) {
+          testSwiper.autoplay.stop();
+        } else {
+          testSwiper.autoplay.start();
+        }
+        syncTestPause();
+      });
+      syncTestPause();
+    }
+  }
 }
 
 /* ==========================================================================
-   5. CARRUSEL INTERACTIVO DE TESTIMONIOS (index.html)
+   5. CIFRAS ANIMADAS Y REVEAL ON SCROLL (IntersectionObserver)
    ========================================================================== */
-const TESTIMONIALS = [
-  {
-    badge: "Madre de familia · Primaria y Apoyo Escolar",
-    quote:
-      "Mi hija reforzó Matemáticas y lectura en el turno de apoyo escolar. Los profesores nos informan cada semana su avance y hoy llega con confianza a sus exámenes.",
-    author: "Sra. Carmen Flores",
-    role: "Madre de estudiante de 5.º de Primaria",
-    initials: "CF"
-  },
-  {
-    badge: "Padre de familia · Nivel Inicial",
-    quote:
-      "Buscábamos un colegio en Pampa de la Isla donde traten a los niños con paciencia y orden. Desde el primer día vimos dedicación, seguridad y comunicación directa.",
-    author: "Sr. Roberto Méndez",
-    role: "Padre de estudiante de 2.ª Sección Inicial",
-    initials: "RM"
-  },
-  {
-    badge: "Estudiante · Nivel Secundaria",
-    quote:
-      "Las prácticas guiadas de laboratorio y el refuerzo de Física y Química me ayudaron a entender temas que antes solo memorizaba. Me siento preparada para la universidad.",
-    author: "Valeria Justiniano",
-    role: "Estudiante de 6.º de Secundaria",
-    initials: "VJ"
-  },
-  {
-    badge: "Madre de familia · Apoyo en Contraturno",
-    quote:
-      "Tener horarios y tarifas claras nos permitió organizar el refuerzo de nuestros dos hijos sin sorpresas. Se nota el compromiso real del plantel docente.",
-    author: "Sra. Patricia Vaca",
-    role: "Madre de familia · Zona 6.º Anillo, Santa Cruz",
-    initials: "PV"
+const revealEls = document.querySelectorAll(".reveal");
+if (revealEls.length > 0) {
+  if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const revealObs = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => revealObs.observe(el));
   }
-];
+}
 
-const testimonialCarousel = document.getElementById("testimonialsCarousel");
-const testimonialTabs = document.querySelectorAll(".testimonial-tab");
-const testimonialPauseBtn = document.getElementById("testimonialPause");
+const counterEls = document.querySelectorAll("[data-counter]");
+if (counterEls.length > 0) {
+  const animateCounter = (el) => {
+    const target = Number(el.dataset.counter || 0);
+    const prefix = el.dataset.prefix || "";
+    const suffix = el.dataset.suffix || "";
 
-if (testimonialCarousel && testimonialTabs.length > 0) {
-  const SLIDE_MS = 6000;
-  let activeIdx = 0;
-  let isPaused = prefersReducedMotion;
-  let timer = null;
-
-  function renderTestimonial(index) {
-    activeIdx = (index + TESTIMONIALS.length) % TESTIMONIALS.length;
-    const item = TESTIMONIALS[activeIdx];
-
-    document.getElementById("testimonialBadge").textContent = item.badge;
-    document.getElementById("testimonialCounter").textContent = `${activeIdx + 1} / ${TESTIMONIALS.length}`;
-    document.getElementById("testimonialQuote").textContent = `“${item.quote}”`;
-    document.getElementById("testimonialAuthor").textContent = item.author;
-    document.getElementById("testimonialRole").textContent = item.role;
-    document.getElementById("testimonialInitials").textContent = item.initials;
-
-    testimonialTabs.forEach((tab, i) => {
-      const bar = tab.querySelector(".testimonial-bar");
-      const isCurrent = i === activeIdx;
-      tab.setAttribute("aria-selected", String(isCurrent));
-      tab.classList.toggle("bg-urubo-ice", isCurrent);
-      tab.classList.toggle("dark:bg-urubo-navy-card", isCurrent);
-
-      bar.classList.remove("progress-fill");
-      bar.style.transform = isCurrent && !isPaused ? "" : isCurrent ? "scaleX(1)" : "scaleX(0)";
-      if (isCurrent && !isPaused) {
-        void bar.offsetWidth;
-        bar.classList.add("progress-fill");
-      }
-    });
-
-    restartTimer();
-  }
-
-  function restartTimer() {
-    clearInterval(timer);
-    if (!isPaused) {
-      timer = setInterval(() => renderTestimonial(activeIdx + 1), SLIDE_MS);
+    if (prefersReducedMotion) {
+      el.textContent = `${prefix}${target}${suffix}`;
+      return;
     }
-  }
 
-  document.getElementById("testimonialPrev").addEventListener("click", () => {
-    renderTestimonial(activeIdx - 1);
-  });
+    const duration = 1100;
+    const start = performance.now();
 
-  document.getElementById("testimonialNext").addEventListener("click", () => {
-    renderTestimonial(activeIdx + 1);
-  });
-
-  testimonialTabs.forEach((tab) => {
-    tab.addEventListener("click", () => renderTestimonial(Number(tab.dataset.slide)));
-  });
-
-  if (testimonialPauseBtn) {
-    const syncPauseBtn = () => {
-      testimonialCarousel.classList.toggle("carousel-paused", isPaused);
-      testimonialPauseBtn.textContent = isPaused ? "Reanudar" : "Pausar";
-      testimonialPauseBtn.setAttribute("aria-pressed", String(isPaused));
+    const step = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased);
+      el.textContent = `${prefix}${current}${suffix}`;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
     };
+    requestAnimationFrame(step);
+  };
 
-    testimonialPauseBtn.addEventListener("click", () => {
-      isPaused = !isPaused;
-      syncPauseBtn();
-      renderTestimonial(activeIdx);
-    });
-    syncPauseBtn();
+  if (typeof IntersectionObserver === "undefined") {
+    counterEls.forEach(animateCounter);
+  } else {
+    const counterObs = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    counterEls.forEach((el) => counterObs.observe(el));
   }
-
-  testimonialCarousel.addEventListener("mouseenter", () => {
-    if (!isPaused) {
-      testimonialCarousel.classList.add("carousel-paused");
-      clearInterval(timer);
-    }
-  });
-
-  testimonialCarousel.addEventListener("mouseleave", () => {
-    if (!isPaused) {
-      testimonialCarousel.classList.remove("carousel-paused");
-      restartTimer();
-    }
-  });
-
-  let touchStartX = 0;
-  testimonialCarousel.addEventListener(
-    "touchstart",
-    (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    },
-    { passive: true }
-  );
-
-  testimonialCarousel.addEventListener(
-    "touchend",
-    (e) => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 45) {
-        renderTestimonial(diff < 0 ? activeIdx + 1 : activeIdx - 1);
-      }
-    },
-    { passive: true }
-  );
-
-  renderTestimonial(0);
 }
 
 /* ==========================================================================
-   6. GALERÍA FILTRABLE + MODAL VISOR (index.html)
+   6. MODAL DE NOVEDADES Y CIRCULARES (index.html)
+   ========================================================================== */
+const circularModal = document.getElementById("circularModal");
+if (circularModal) {
+  const cTag = document.getElementById("circularTag");
+  const cDate = document.getElementById("circularDate");
+  const cTitle = document.getElementById("circularTitle");
+  const cBody = document.getElementById("circularBody");
+  const cClose = document.getElementById("circularClose");
+  let lastCircularTrigger = null;
+
+  const openCircular = (btn) => {
+    lastCircularTrigger = btn;
+    cTag.textContent = btn.dataset.tag || "Comunicado";
+    cDate.textContent = btn.dataset.date || "";
+    cTitle.textContent = btn.dataset.title || "";
+    cBody.textContent = btn.dataset.body || "";
+
+    circularModal.classList.remove("hidden");
+    circularModal.classList.add("flex");
+    document.body.classList.add("overflow-hidden");
+    cClose.focus();
+  };
+
+  const closeCircular = () => {
+    if (circularModal.classList.contains("hidden")) return;
+    circularModal.classList.add("hidden");
+    circularModal.classList.remove("flex");
+    document.body.classList.remove("overflow-hidden");
+    if (lastCircularTrigger) lastCircularTrigger.focus();
+  };
+
+  document.querySelectorAll("[data-open-circular]").forEach((btn) => {
+    btn.addEventListener("click", () => openCircular(btn));
+  });
+
+  cClose.addEventListener("click", closeCircular);
+  circularModal.addEventListener("click", (e) => {
+    if (e.target === circularModal) closeCircular();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeCircular();
+  });
+}
+
+/* ==========================================================================
+   7. GALERÍA FILTRABLE + MODAL VISOR (index.html)
    ========================================================================== */
 const filterButtons = document.querySelectorAll(".gallery-filter");
 const galleryCards = document.querySelectorAll(".gallery-item");
@@ -462,7 +417,112 @@ if (lightboxModal) {
 }
 
 /* ==========================================================================
-   7. MODAL DE PREINSCRIPCIÓN / CONSULTA DE CUPO (servicios.html)
+   8. CONEXIÓN A BASE DE DATOS SUPABASE (PostgreSQL) + RESPALDO LOCAL
+   ========================================================================== */
+function getLocalConsultations() {
+  try {
+    return JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLocalConsultation(record) {
+  try {
+    const list = getLocalConsultations();
+    list.unshift({
+      ...record,
+      created_at: new Date().toLocaleString("es-BO")
+    });
+    localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(list.slice(0, 10)));
+  } catch (e) {}
+}
+
+async function saveConsultationToDB(record) {
+  const cfg = window.URUBO_SUPABASE || {};
+  const hasSupabase = Boolean(cfg.url && cfg.anonKey);
+
+  // Guardado local inmediato para respaldo y vista previa
+  saveLocalConsultation(record);
+
+  if (!hasSupabase) {
+    return { mode: "local", ok: true };
+  }
+
+  try {
+    const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${cfg.table || "consultas"}`;
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        apikey: cfg.anonKey,
+        Authorization: `Bearer ${cfg.anonKey}`,
+        "Content-Type": "application/json",
+        Prefer: "return=representation"
+      },
+      body: JSON.stringify(record)
+    });
+
+    if (!response.ok) {
+      return { mode: "local-fallback", ok: false, status: response.status };
+    }
+    return { mode: "supabase", ok: true };
+  } catch (err) {
+    return { mode: "local-fallback", ok: false };
+  }
+}
+
+function renderRecentConsultations() {
+  const box = document.getElementById("recentConsultations");
+  const badge = document.getElementById("dbModeBadge");
+  if (!box) return;
+
+  const cfg = window.URUBO_SUPABASE || {};
+  if (badge) {
+    const active = Boolean(cfg.url && cfg.anonKey);
+    badge.textContent = active ? "Supabase PostgreSQL activo" : "Modo Demo Local (listo para Supabase)";
+  }
+
+  const list = getLocalConsultations();
+  box.replaceChildren();
+
+  if (list.length === 0) {
+    const p = document.createElement("p");
+    p.className = "text-xs text-urubo-muted dark:text-slate-400";
+    p.textContent = "Aún no enviaste consultas desde este navegador. Cuando envíes el formulario, verás aquí el registro guardado.";
+    box.appendChild(p);
+    return;
+  }
+
+  list.slice(0, 5).forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-3 text-xs space-y-1";
+
+    const top = document.createElement("div");
+    top.className = "flex items-center justify-between gap-2";
+
+    const name = document.createElement("strong");
+    name.className = "text-urubo-navy dark:text-white";
+    name.textContent = `${item.nombre} · ${item.nivel}`;
+
+    const date = document.createElement("span");
+    date.className = "text-[10px] text-slate-500 dark:text-slate-400";
+    date.textContent = item.created_at || "";
+
+    top.appendChild(name);
+    top.appendChild(date);
+
+    const detail = document.createElement("p");
+    detail.className = "text-urubo-muted dark:text-slate-300";
+    detail.textContent = `Tel: ${item.telefono}${item.mensaje ? ` — ${item.mensaje}` : ""}`;
+
+    row.appendChild(top);
+    row.appendChild(detail);
+    box.appendChild(row);
+  });
+}
+
+/* ==========================================================================
+   9. MODAL DE PREINSCRIPCIÓN / CONSULTA DE CUPO (servicios.html)
    ========================================================================== */
 const enrollModal = document.getElementById("enrollModal");
 
@@ -508,7 +568,7 @@ if (enrollModal) {
   });
 
   if (enrollForm) {
-    enrollForm.addEventListener("submit", (e) => {
+    enrollForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const parentName = document.getElementById("enrollName").value.trim();
       const phone = document.getElementById("enrollPhone").value.trim();
@@ -527,6 +587,16 @@ if (enrollModal) {
         return;
       }
 
+      const dbRes = await saveConsultationToDB({
+        origen: "preinscripcion",
+        nombre: parentName,
+        correo: "",
+        telefono: phone,
+        nivel: program,
+        turno: shift,
+        mensaje: `Preinscripción rápida · Turno ${shift}`
+      });
+
       const text =
         `Hola Unidad Educativa Privada Urubó, soy ${parentName}. ` +
         `Deseo solicitar información e inscripción para: ${program} (Turno: ${shift}). ` +
@@ -534,21 +604,34 @@ if (enrollModal) {
 
       const waUrl = `https://wa.me/${URUBO_WHATSAPP}?text=${encodeURIComponent(text)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
+
       enrollStatus.textContent =
-        "Se abrió WhatsApp con tu solicitud prellenada hacia el +591 76848634.";
+        dbRes.mode === "supabase"
+          ? "✓ Preinscripción guardada en Supabase (PostgreSQL) y abierta en WhatsApp."
+          : "✓ Preinscripción registrada y abierta en WhatsApp (+591 76848634).";
       enrollForm.reset();
     });
   }
 }
 
 /* ==========================================================================
-   8. VALIDACIÓN ACCESIBLE DEL FORMULARIO DE CONTACTO (contacto.html)
-   Envía los datos estructurados directamente al WhatsApp oficial del colegio
-   (+591 76848634) o por correo electrónico según la preferencia elegida.
+   10. VALIDACIÓN ACCESIBLE + GUARDADO EN BD DEL FORMULARIO (contacto.html)
    ========================================================================== */
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
+  renderRecentConsultations();
+
+  const clearBtn = document.getElementById("clearLocalDb");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(LOCAL_DB_KEY);
+      } catch (e) {}
+      renderRecentConsultations();
+    });
+  }
+
   const formStatus = document.getElementById("formStatus");
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const phoneRegex = /^[0-9+\-\s()]{7,18}$/;
@@ -602,7 +685,7 @@ if (contactForm) {
     });
   });
 
-  contactForm.addEventListener("submit", (e) => {
+  contactForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     formStatus.textContent = "";
 
@@ -625,6 +708,18 @@ if (contactForm) {
     const canal = (data.get("canal") || "whatsapp").toString();
     const mensaje = data.get("mensaje").toString().trim();
 
+    const dbRes = await saveConsultationToDB({
+      origen: "contacto",
+      nombre,
+      correo,
+      telefono,
+      nivel,
+      turno: "",
+      mensaje
+    });
+
+    renderRecentConsultations();
+
     const texto =
       `Hola Unidad Educativa Privada Urubó, envío una consulta desde la web:\n` +
       `• Nombre: ${nombre}\n` +
@@ -633,16 +728,24 @@ if (contactForm) {
       `• Interés: ${nivel}\n` +
       `• Mensaje: ${mensaje}`;
 
+    const dbNote =
+      dbRes.mode === "supabase"
+        ? "Guardado en Supabase (PostgreSQL)"
+        : "Registrado en el historial local (listo para conectar Supabase)";
+
     if (canal === "correo") {
       const subject = `Consulta web (${nivel}) — Unidad Educativa Privada Urubó`;
       window.location.href = `mailto:${URUBO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(texto)}`;
       formStatus.className = "text-sm font-medium text-emerald-700 dark:text-emerald-400";
-      formStatus.textContent = `¡Gracias, ${nombre}! Se abrió tu correo dirigido a ${URUBO_EMAIL} con los datos listos para enviar.`;
+      formStatus.textContent = `✓ ${dbNote} y correo preparado para ${URUBO_EMAIL}.`;
+    } else if (canal === "bd") {
+      formStatus.className = "text-sm font-medium text-emerald-700 dark:text-emerald-400";
+      formStatus.textContent = `✓ ¡Gracias, ${nombre}! ${dbNote}.`;
     } else {
       const waUrl = `https://wa.me/${URUBO_WHATSAPP}?text=${encodeURIComponent(texto)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
       formStatus.className = "text-sm font-medium text-emerald-700 dark:text-emerald-400";
-      formStatus.textContent = `¡Gracias, ${nombre}! Se abrió WhatsApp (+591 76848634) con tu consulta completa lista para enviar.`;
+      formStatus.textContent = `✓ ${dbNote} y abierto en WhatsApp (+591 76848634).`;
     }
 
     contactForm.reset();

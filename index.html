@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <script>
     (function () {
       try {
@@ -79,18 +80,26 @@
         <button
           id="themeBtn"
           type="button"
-          class="cursor-pointer h-9 px-3.5 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
-          aria-label="Cambiar entre tema claro y oscuro"
+          class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center text-urubo-blue dark:text-urubo-amber hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+          aria-label="Cambiar a modo oscuro"
           aria-pressed="false"
         >
-          Oscuro
+          <svg class="w-4 h-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
         </button>
+
         <a
           href="contacto.html"
-          class="hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-full bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-xs font-bold uppercase tracking-wide transition shadow-sm"
+          class="hidden sm:inline-flex items-center justify-center h-10 px-5 rounded-full bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-xs font-extrabold uppercase tracking-wide transition shadow-sm"
         >
           Admisiones
         </a>
+
         <button
           id="navToggle"
           type="button"
@@ -115,97 +124,137 @@
   </header>
 
   <main id="contenido">
-    <!-- ==================== SLIDER DE BANNERS FULL-WIDTH ==================== -->
-    <section id="heroSlider" class="relative overflow-hidden bg-urubo-navy text-white min-h-[540px] sm:min-h-[600px] flex flex-col justify-between" aria-label="Banners principales">
-      <img
-        id="heroBgImg"
-        src="assets/img/hero-colegio.jpg"
-        alt="Docente impartiendo clase a estudiantes de la Unidad Educativa Privada Urubó"
-        class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500"
-        width="1200"
-        height="747"
-      >
-      <div class="banner-overlay absolute inset-0" aria-hidden="true"></div>
-
-      <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-20">
-        <div class="max-w-2xl animate-fade-up" aria-live="polite">
-          <span id="heroBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-urubo-amber text-urubo-navy text-xs font-extrabold uppercase tracking-wider mb-5 shadow-sm">
-            Inscripciones abiertas · Pampa de la Isla
-          </span>
-          <h1 id="heroTitle" class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-white mb-5">
-            Formación especializada en Inicial, Primaria y Secundaria.
-          </h1>
-          <p id="heroDesc" class="text-base sm:text-lg text-blue-100 leading-relaxed mb-8 max-w-xl">
-            Calidad, profesionalidad y acompañamiento cercano en la Unidad Educativa Privada Urubó, ubicada en Carretera a Cotoca, 6.º Anillo, Santa Cruz de la Sierra.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3.5">
-            <a
-              id="heroPrimaryCta"
-              href="servicios.html"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-bold shadow-md transition"
+    <!-- ==================== CARRUSEL 1: HERO CINEMATOGRÁFICO (SWIPER CROSSFADE + KEN BURNS) ==================== -->
+    <section class="relative bg-urubo-navy text-white overflow-hidden" aria-label="Banners principales de portada">
+      <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide relative min-h-[560px] sm:min-h-[620px] flex items-center">
+            <img
+              src="assets/img/banner-campus-urubo.jpg"
+              alt="Estudiantes de la Unidad Educativa Privada Urubó en el patio escolar"
+              class="hero-ken-burns absolute inset-0 w-full h-full object-cover object-center"
+              width="1200"
+              height="675"
             >
-              Ver servicios y horarios
-            </a>
-            <a
-              id="heroSecondaryCta"
-              href="contacto.html"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/35 text-white text-sm font-semibold backdrop-blur-sm transition"
+            <div class="banner-overlay absolute inset-0" aria-hidden="true"></div>
+            <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-16 pb-28">
+              <div class="hero-slide-content max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-urubo-amber text-urubo-navy text-xs font-extrabold uppercase tracking-wider mb-5 shadow-md">
+                  Inscripciones Abiertas · Gestión 2026
+                </span>
+                <h1 class="text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.07] text-white mb-5">
+                  Formación con calidad y profesionalidad en Pampa de la Isla.
+                </h1>
+                <p class="text-base sm:text-lg text-blue-100 leading-relaxed mb-8 max-w-xl">
+                  Educación especializada en Inicial, Primaria y Secundaria, junto con un programa de apoyo escolar en contraturno sobre la Carretera a Cotoca y 6.º Anillo.
+                </p>
+                <div class="flex flex-wrap items-center gap-3.5">
+                  <a href="servicios.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-extrabold shadow-lg transition">
+                    Ver niveles y horarios <span aria-hidden="true">→</span>
+                  </a>
+                  <a href="contacto.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/35 text-white text-sm font-semibold backdrop-blur-sm transition">
+                    Solicitar cupo
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide relative min-h-[560px] sm:min-h-[620px] flex items-center">
+            <img
+              src="assets/img/campana-apoyo-escolar.jpg"
+              alt="Estudiantes recibiendo refuerzo y apoyo escolar personalizado"
+              class="hero-ken-burns absolute inset-0 w-full h-full object-cover object-center"
+              width="1200"
+              height="900"
+              loading="lazy"
             >
-              Solicitar información
-            </a>
+            <div class="banner-overlay absolute inset-0" aria-hidden="true"></div>
+            <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-16 pb-28">
+              <div class="hero-slide-content max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-400 text-urubo-navy text-xs font-extrabold uppercase tracking-wider mb-5 shadow-md">
+                  Centro de Apoyo Escolar · Contraturno
+                </span>
+                <h2 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.07] text-white mb-5">
+                  Refuerzo en Matemáticas, Lenguaje, Ciencias e Inglés.
+                </h2>
+                <p class="text-base sm:text-lg text-blue-100 leading-relaxed mb-8 max-w-xl">
+                  Acompañamiento personalizado para estudiantes de Primaria y Secundaria con docentes dedicados, seguimiento semanal a familias y tarifas claras desde Bs. 220/mes.
+                </p>
+                <div class="flex flex-wrap items-center gap-3.5">
+                  <a href="servicios.html#apoyo" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-extrabold shadow-lg transition">
+                    Conocer materias y planes <span aria-hidden="true">→</span>
+                  </a>
+                  <a href="servicios.html#horarios" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/35 text-white text-sm font-semibold backdrop-blur-sm transition">
+                    Ver horarios
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide relative min-h-[560px] sm:min-h-[620px] flex items-center">
+            <img
+              src="assets/img/actividad-laboratorio.jpg"
+              alt="Estudiante realizando prácticas experimentales de laboratorio en Urubó"
+              class="hero-ken-burns absolute inset-0 w-full h-full object-cover object-center"
+              width="1200"
+              height="675"
+              loading="lazy"
+            >
+            <div class="banner-overlay absolute inset-0" aria-hidden="true"></div>
+            <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-16 pb-28">
+              <div class="hero-slide-content max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-urubo-amber text-urubo-navy text-xs font-extrabold uppercase tracking-wider mb-5 shadow-md">
+                  Ciencia · Biblioteca · Valores
+                </span>
+                <h2 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.07] text-white mb-5">
+                  Aprender haciendo en laboratorio y comunidad.
+                </h2>
+                <p class="text-base sm:text-lg text-blue-100 leading-relaxed mb-8 max-w-xl">
+                  Despertamos la curiosidad científica, el hábito de lectura crítica y la disciplina académica en un entorno seguro y cercano a tu familia.
+                </p>
+                <div class="flex flex-wrap items-center gap-3.5">
+                  <a href="nosotros.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-extrabold shadow-lg transition">
+                    Conocer el colegio <span aria-hidden="true">→</span>
+                  </a>
+                  <a href="#galeria" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/35 text-white text-sm font-semibold backdrop-blur-sm transition">
+                    Explorar galería
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Controles y selector de banners -->
-        <div class="mt-10 pt-6 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 flex-1 max-w-xl" role="tablist" aria-label="Cambiar banner principal">
-            <button data-banner="0" type="button" role="tab" aria-selected="true" class="hero-dot cursor-pointer relative overflow-hidden rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-left transition hover:bg-white/20">
-              <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-white/20" aria-hidden="true">
-                <div class="hero-dot-bar h-full bg-urubo-amber"></div>
-              </div>
-              <span class="block text-[10px] font-bold uppercase text-urubo-amber">01</span>
-              <span class="block text-xs font-semibold text-white truncate">Inscripciones</span>
-            </button>
-
-            <button data-banner="1" type="button" role="tab" aria-selected="false" class="hero-dot cursor-pointer relative overflow-hidden rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-left transition hover:bg-white/20">
-              <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-white/20" aria-hidden="true">
-                <div class="hero-dot-bar h-full bg-urubo-amber"></div>
-              </div>
-              <span class="block text-[10px] font-bold uppercase text-urubo-amber">02</span>
-              <span class="block text-xs font-semibold text-white truncate">Apoyo Escolar</span>
-            </button>
-
-            <button data-banner="2" type="button" role="tab" aria-selected="false" class="hero-dot cursor-pointer relative overflow-hidden rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-left transition hover:bg-white/20">
-              <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-white/20" aria-hidden="true">
-                <div class="hero-dot-bar h-full bg-urubo-amber"></div>
-              </div>
-              <span class="block text-[10px] font-bold uppercase text-urubo-amber">03</span>
-              <span class="block text-xs font-semibold text-white truncate">Vida Escolar</span>
-            </button>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <span id="heroCounter" class="text-xs font-semibold text-blue-200 mr-1">01 / 03</span>
-            <button id="heroPrev" type="button" class="cursor-pointer w-9 h-9 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" aria-label="Banner anterior">
-              ←
-            </button>
-            <button id="heroNext" type="button" class="cursor-pointer w-9 h-9 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" aria-label="Siguiente banner">
-              →
-            </button>
-            <button id="heroPause" type="button" class="cursor-pointer h-9 px-3.5 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition" aria-pressed="false">
-              Pausar
-            </button>
+        <!-- Barra de controles flotante sobre el Hero -->
+        <div class="absolute bottom-14 left-0 right-0 z-20 pointer-events-none">
+          <div class="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
+            <div id="heroPagination" class="pointer-events-auto flex items-center gap-2"></div>
+            <div class="pointer-events-auto flex items-center gap-2">
+              <button id="heroPrev" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-white/30 bg-urubo-navy/50 hover:bg-white/20 text-white backdrop-blur-md flex items-center justify-center transition" aria-label="Banner anterior">
+                ←
+              </button>
+              <button id="heroNext" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-white/30 bg-urubo-navy/50 hover:bg-white/20 text-white backdrop-blur-md flex items-center justify-center transition" aria-label="Siguiente banner">
+                →
+              </button>
+              <button id="heroPause" type="button" class="cursor-pointer h-10 px-4 rounded-full border border-white/30 bg-urubo-navy/50 hover:bg-white/20 text-xs font-semibold text-white backdrop-blur-md transition" aria-pressed="false">
+                Pausar
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== ACCESOS RÁPIDOS (ESTILO PORTAL INSTITUCIONAL) ==================== -->
-    <section class="relative z-20 -mt-10 pb-12" aria-label="Accesos rápidos">
+    <section class="relative z-30 -mt-10 pb-14" aria-label="Accesos rápidos">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <a href="contacto.html" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-md hover:border-urubo-primary dark:hover:border-urubo-amber transition flex items-start gap-4">
+          <a href="contacto.html" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
             <span class="w-11 h-11 rounded-xl bg-urubo-ice dark:bg-urubo-navy-card text-urubo-primary dark:text-urubo-amber font-display font-extrabold text-sm flex items-center justify-center shrink-0" aria-hidden="true">01</span>
             <div>
               <h2 class="text-sm font-bold text-urubo-navy dark:text-white group-hover:text-urubo-primary dark:group-hover:text-urubo-amber transition">Admisiones y Cupos</h2>
@@ -213,7 +262,7 @@
             </div>
           </a>
 
-          <a href="servicios.html#horarios" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-md hover:border-urubo-primary dark:hover:border-urubo-amber transition flex items-start gap-4">
+          <a href="servicios.html#horarios" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
             <span class="w-11 h-11 rounded-xl bg-urubo-ice dark:bg-urubo-navy-card text-urubo-primary dark:text-urubo-amber font-display font-extrabold text-sm flex items-center justify-center shrink-0" aria-hidden="true">02</span>
             <div>
               <h2 class="text-sm font-bold text-urubo-navy dark:text-white group-hover:text-urubo-primary dark:group-hover:text-urubo-amber transition">Horarios de Clases</h2>
@@ -221,7 +270,7 @@
             </div>
           </a>
 
-          <a href="servicios.html#tarifas" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-md hover:border-urubo-primary dark:hover:border-urubo-amber transition flex items-start gap-4">
+          <a href="servicios.html#tarifas" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
             <span class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-urubo-navy-card text-urubo-gold dark:text-urubo-amber font-display font-extrabold text-sm flex items-center justify-center shrink-0" aria-hidden="true">03</span>
             <div>
               <h2 class="text-sm font-bold text-urubo-navy dark:text-white group-hover:text-urubo-primary dark:group-hover:text-urubo-amber transition">Apoyo Escolar y Tarifas</h2>
@@ -229,7 +278,7 @@
             </div>
           </a>
 
-          <a href="https://maps.app.goo.gl/JnXR5yXCsDGC6vXr5" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-md hover:border-urubo-primary dark:hover:border-urubo-amber transition flex items-start gap-4">
+          <a href="https://maps.app.goo.gl/JnXR5yXCsDGC6vXr5" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
             <span class="w-11 h-11 rounded-xl bg-urubo-ice dark:bg-urubo-navy-card text-urubo-primary dark:text-urubo-amber font-display font-extrabold text-sm flex items-center justify-center shrink-0" aria-hidden="true">04</span>
             <div>
               <h2 class="text-sm font-bold text-urubo-navy dark:text-white group-hover:text-urubo-primary dark:group-hover:text-urubo-amber transition">Cómo Llegar (Mapa) ↗</h2>
@@ -240,120 +289,246 @@
       </div>
     </section>
 
-    <!-- ==================== NIVELES Y SERVICIOS CON FOTOGRAFÍA ==================== -->
-    <section id="niveles" class="py-14 sm:py-20">
+    <!-- ==================== CARRUSEL 2: NIVELES Y PROGRAMAS 3D COVERFLOW ==================== -->
+    <section id="niveles" class="py-14 sm:py-20 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div class="max-w-2xl">
             <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
-              Áreas académicas y refuerzo
+              Áreas académicas y refuerzo · Arrastra para explorar
             </p>
             <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white">
-              Una formación completa para cada etapa escolar
+              Programas diseñados para cada etapa escolar
             </h2>
           </div>
-          <a href="servicios.html" class="text-sm font-semibold text-urubo-primary dark:text-urubo-amber hover:underline underline-offset-4">
-            Ver todos los servicios →
-          </a>
+
+          <div class="flex items-center gap-2">
+            <button id="levelsPrev" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition" aria-label="Programa anterior">
+              ←
+            </button>
+            <button id="levelsNext" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition" aria-label="Siguiente programa">
+              →
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm hover:shadow-md hover:border-urubo-primary dark:hover:border-urubo-amber transition">
-            <img src="assets/img/propuesta-aprendizaje.jpg" alt="Educación Inicial en la Unidad Educativa Privada Urubó" class="w-full h-40 object-cover" width="1200" height="798" loading="lazy">
-            <div class="p-5 flex flex-col flex-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1.5">01 · Nivel Inicial</span>
-              <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Inicial</h3>
-              <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
-                Estimulación temprana, psicomotricidad y primeros hábitos escolares aprendiendo mediante el juego guiado.
-              </p>
-              <a href="servicios.html#inicial" class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-urubo-blue dark:text-urubo-amber hover:underline">
-                Explorar Inicial <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+        <div class="swiper urubo-swiper coverflow-swiper pb-12">
+          <div class="swiper-wrapper">
+            <article class="swiper-slide rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
+              <img src="assets/img/propuesta-aprendizaje.jpg" alt="Educación Inicial en la Unidad Educativa Privada Urubó" class="w-full h-52 object-cover" width="1200" height="798" loading="lazy">
+              <div class="p-6">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-urubo-ice dark:bg-urubo-navy-card text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-3">01 · Nivel Inicial</span>
+                <h3 class="text-xl font-bold text-urubo-navy dark:text-white mb-2">Educación Inicial</h3>
+                <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+                  Estimulación temprana, psicomotricidad y primeros hábitos escolares aprendiendo mediante el juego guiado en un ambiente afectivo.
+                </p>
+                <a href="servicios.html#inicial" class="inline-flex items-center gap-1.5 text-sm font-bold text-urubo-primary dark:text-urubo-amber hover:underline">
+                  Explorar Inicial <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
 
-          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm hover:shadow-md hover:border-urubo-primary dark:hover:border-urubo-amber transition">
-            <img src="assets/img/hero-colegio.jpg" alt="Clases de Primaria en la Unidad Educativa Privada Urubó" class="w-full h-40 object-cover" width="1200" height="747" loading="lazy">
-            <div class="p-5 flex flex-col flex-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1.5">02 · Nivel Primaria</span>
-              <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Primaria</h3>
-              <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
-                Bases firmes en comprensión lectora, razonamiento matemático, ciencias y valores para un crecimiento integral.
-              </p>
-              <a href="servicios.html#primaria" class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-urubo-blue dark:text-urubo-amber hover:underline">
-                Explorar Primaria <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+            <article class="swiper-slide rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
+              <img src="assets/img/hero-colegio.jpg" alt="Clases de Primaria en la Unidad Educativa Privada Urubó" class="w-full h-52 object-cover" width="1200" height="747" loading="lazy">
+              <div class="p-6">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-urubo-ice dark:bg-urubo-navy-card text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-3">02 · Nivel Primaria</span>
+                <h3 class="text-xl font-bold text-urubo-navy dark:text-white mb-2">Educación Primaria</h3>
+                <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+                  Bases firmes en comprensión lectora, razonamiento matemático, ciencias naturales y valores humanos para un crecimiento integral.
+                </p>
+                <a href="servicios.html#primaria" class="inline-flex items-center gap-1.5 text-sm font-bold text-urubo-primary dark:text-urubo-amber hover:underline">
+                  Explorar Primaria <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
 
-          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm hover:shadow-md hover:border-urubo-primary dark:hover:border-urubo-amber transition">
-            <img src="assets/img/actividad-laboratorio.jpg" alt="Prácticas de Secundaria y laboratorio científico" class="w-full h-40 object-cover" width="1200" height="675" loading="lazy">
-            <div class="p-5 flex flex-col flex-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1.5">03 · Nivel Secundaria</span>
-              <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Secundaria</h3>
-              <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
-                Formación crítica con prácticas de laboratorio, tecnología, investigación y preparación preuniversitaria.
-              </p>
-              <a href="servicios.html#secundaria" class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-urubo-blue dark:text-urubo-amber hover:underline">
-                Explorar Secundaria <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+            <article class="swiper-slide rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
+              <img src="assets/img/actividad-laboratorio.jpg" alt="Prácticas de Secundaria y laboratorio científico" class="w-full h-52 object-cover" width="1200" height="675" loading="lazy">
+              <div class="p-6">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-urubo-ice dark:bg-urubo-navy-card text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-3">03 · Nivel Secundaria</span>
+                <h3 class="text-xl font-bold text-urubo-navy dark:text-white mb-2">Educación Secundaria</h3>
+                <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+                  Formación crítica con prácticas de laboratorio de Física y Química, tecnología, investigación y preparación preuniversitaria.
+                </p>
+                <a href="servicios.html#secundaria" class="inline-flex items-center gap-1.5 text-sm font-bold text-urubo-primary dark:text-urubo-amber hover:underline">
+                  Explorar Secundaria <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
 
-          <article class="flex flex-col rounded-2xl border-2 border-urubo-primary/50 dark:border-urubo-amber/50 bg-urubo-ice/60 dark:bg-urubo-navy-card overflow-hidden shadow-sm hover:shadow-md transition">
-            <img src="assets/img/vida-escolar-biblioteca.jpg" alt="Programa de Apoyo Escolar y refuerzo en biblioteca" class="w-full h-40 object-cover" width="1200" height="1081" loading="lazy">
-            <div class="p-5 flex flex-col flex-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-urubo-gold dark:text-urubo-amber mb-1.5">04 · Contraturno</span>
-              <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Apoyo Escolar</h3>
-              <p class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-5">
-                Refuerzo personalizado en Matemáticas, Lenguaje, Ciencias e Inglés para estudiantes de Pampa de la Isla.
-              </p>
-              <a href="servicios.html#apoyo" class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-urubo-primary dark:text-urubo-amber hover:underline">
-                Ver materias y precios <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+            <article class="swiper-slide rounded-2xl border-2 border-urubo-amber/70 bg-white dark:bg-urubo-navy-card overflow-hidden shadow-lg">
+              <img src="assets/img/campana-apoyo-escolar.jpg" alt="Programa de Apoyo Escolar y refuerzo en contraturno" class="w-full h-52 object-cover" width="1200" height="900" loading="lazy">
+              <div class="p-6">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-urubo-amber text-urubo-navy text-[11px] font-extrabold uppercase tracking-wider mb-3">04 · Contraturno</span>
+                <h3 class="text-xl font-bold text-urubo-navy dark:text-white mb-2">Apoyo y Refuerzo Escolar</h3>
+                <p class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-5">
+                  Nivelación personalizada en Matemáticas, Lenguaje, Física, Química e Inglés para estudiantes de Pampa de la Isla.
+                </p>
+                <a href="servicios.html#apoyo" class="inline-flex items-center gap-1.5 text-sm font-bold text-urubo-primary dark:text-urubo-amber hover:underline">
+                  Ver materias y precios <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </div>
+          <div id="levelsPagination" class="swiper-pagination"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== BANNER INTERMEDIO DESTACADO (APOYO ESCOLAR) ==================== -->
-    <section class="relative overflow-hidden bg-urubo-navy text-white py-16 sm:py-20">
-      <img
-        src="assets/img/vida-escolar-biblioteca.jpg"
-        alt="Estudiantes en sesiones de refuerzo escolar y lectura"
-        class="absolute inset-0 w-full h-full object-cover object-center opacity-35"
-        width="1200"
-        height="1081"
-        loading="lazy"
-      >
-      <div class="banner-overlay absolute inset-0" aria-hidden="true"></div>
+    <!-- ==================== BANNER SPLIT DIAGONAL (ESTILO CAMPAÑA INSTITUCIONAL) ==================== -->
+    <section class="py-6 sm:py-10 reveal">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="rounded-3xl overflow-hidden bg-urubo-blue dark:bg-urubo-navy-card text-white shadow-xl grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-7 p-8 sm:p-12 bg-grid-pattern flex flex-col justify-center space-y-5">
+            <span class="inline-flex self-start items-center gap-2 px-3.5 py-1.5 rounded-full bg-urubo-amber text-urubo-navy text-xs font-extrabold uppercase tracking-wider">
+              Campaña de Nivelación · Pampa de la Isla
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              ¿Tu hijo necesita refuerzo en Matemáticas, Lectura o Ciencias?
+            </h2>
+            <p class="text-sm sm:text-base text-blue-100 leading-relaxed max-w-xl">
+              Nuestro programa de apoyo escolar en contraturno ofrece grupos ordenados, acompañamiento de tareas y reportes semanales para padres desde <strong class="text-white">Bs. 220 al mes</strong>.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="servicios.html#tarifas" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-extrabold transition shadow-md">
+                Ver planes y tarifas →
+              </a>
+              <a href="contacto.html" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white text-sm font-semibold transition">
+                Agendar diagnóstico
+              </a>
+            </div>
+          </div>
 
-      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-8 space-y-4">
-          <span class="inline-block px-3 py-1 rounded-full bg-urubo-amber text-urubo-navy text-xs font-extrabold uppercase tracking-wider">
-            Programa de Nivelación · Zona Pampa de la Isla
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            ¿Tu hijo necesita refuerzo en Matemáticas, Lectura o Ciencias?
-          </h2>
-          <p class="text-base text-blue-100 max-w-2xl leading-relaxed">
-            Nuestro centro de apoyo escolar en contraturno atiende de lunes a viernes y sábados con docentes especializados, seguimiento semanal a padres y tarifas accesibles desde Bs. 220 al mes.
-          </p>
+          <div class="lg:col-span-5 relative min-h-[280px] lg:min-h-full">
+            <img
+              src="assets/img/campana-apoyo-escolar.jpg"
+              alt="Docente y estudiantes trabajando en el programa de apoyo escolar de Urubó"
+              class="banner-diagonal-media w-full h-full object-cover object-center"
+              width="1200"
+              height="900"
+              loading="lazy"
+            >
+          </div>
         </div>
-        <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
-          <a href="servicios.html#tarifas" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-bold transition shadow-md">
-            Ver planes y horarios →
+      </div>
+    </section>
+
+    <!-- ==================== BANDA DE CIFRAS ANIMADAS ==================== -->
+    <section class="py-12 sm:py-16 reveal" aria-label="Indicadores institucionales">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-urubo-navy-soft p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <div>
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-urubo-blue dark:text-urubo-amber" data-counter="350" data-prefix="+">+350</p>
+            <p class="text-xs sm:text-sm font-medium text-urubo-muted dark:text-slate-300 mt-1">Estudiantes acompañados</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-urubo-blue dark:text-urubo-amber" data-counter="3">3</p>
+            <p class="text-xs sm:text-sm font-medium text-urubo-muted dark:text-slate-300 mt-1">Niveles escolares completos</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-urubo-blue dark:text-urubo-amber" data-counter="6">6</p>
+            <p class="text-xs sm:text-sm font-medium text-urubo-muted dark:text-slate-300 mt-1">Áreas de apoyo escolar</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-urubo-blue dark:text-urubo-amber" data-counter="100" data-suffix="%">100%</p>
+            <p class="text-xs sm:text-sm font-medium text-urubo-muted dark:text-slate-300 mt-1">Seguimiento a familias</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NOVEDADES Y CIRCULARES (GACETA ESCOLAR CON MODAL) ==================== -->
+    <section id="novedades" class="py-16 sm:py-20 bg-slate-50 dark:bg-urubo-navy-soft border-y border-slate-200/80 dark:border-slate-800 reveal">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+              Gaceta escolar y avisos
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white">
+              Novedades y circulares para familias
+            </h2>
+          </div>
+          <a href="contacto.html" class="text-sm font-semibold text-urubo-primary dark:text-urubo-amber hover:underline">
+            Consultar en secretaría →
           </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber font-bold">Admisiones</span>
+              <time datetime="2026-12" class="text-slate-500 dark:text-slate-400">Gestión 2026</time>
+            </div>
+            <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Cronograma de inscripciones y reserva de cupos</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+              Ya se encuentra habilitada la atención en secretaría para inscripciones en Inicial, Primaria, Secundaria y contraturno.
+            </p>
+            <button
+              type="button"
+              data-open-circular
+              data-tag="Circular de Admisiones"
+              data-date="Gestión 2026 · Secretaría Urubó"
+              data-title="Cronograma de inscripciones y reserva de cupos"
+              data-body="Informamos a los padres y madres de familia de Zona Pampa de la Isla que la reserva de cupos para Inicial, Primaria y Secundaria atiende de lunes a viernes (08:00 a 17:30) y sábados (08:30 a 12:00). Requisitos: fotocopia de C.I. del estudiante y tutor, más libreta escolar anterior. Consultas inmediatas al WhatsApp +591 76848634 o al teléfono fijo (3) 364-6739."
+              class="mt-auto cursor-pointer self-start text-sm font-bold text-urubo-primary dark:text-urubo-amber hover:underline"
+            >
+              Leer circular completa →
+            </button>
+          </article>
+
+          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-urubo-navy-card text-urubo-gold dark:text-urubo-amber font-bold">Apoyo Escolar</span>
+              <time datetime="2026-12" class="text-slate-500 dark:text-slate-400">Nuevo Ciclo</time>
+            </div>
+            <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Talleres intensivos de Matemáticas y Lectoescritura</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+              Grupos reducidos por las tardes y sábados para reforzar comprensión lectora, álgebra y preparación de evaluaciones.
+            </p>
+            <button
+              type="button"
+              data-open-circular
+              data-tag="Programa de Refuerzo"
+              data-date="Turnos Tarde y Sábados"
+              data-title="Talleres intensivos de Matemáticas y Lectoescritura"
+              data-body="Nuestros grupos de nivelación están abiertos tanto a estudiantes del colegio como a alumnos externos de Pampa de la Isla. Incluye diagnóstico inicial gratuito, seguimiento de tareas diarias y reporte mensual de progreso para los padres. Planes desde Bs. 220 al mes."
+              class="mt-auto cursor-pointer self-start text-sm font-bold text-urubo-primary dark:text-urubo-amber hover:underline"
+            >
+              Leer circular completa →
+            </button>
+          </article>
+
+          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber font-bold">Vida Escolar</span>
+              <time datetime="2026-12" class="text-slate-500 dark:text-slate-400">Comunidad</time>
+            </div>
+            <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Feria Científica y jornadas de puertas abiertas</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+              Estudiantes de Primaria y Secundaria presentan experimentos guiados, proyectos de lectura y actividades culturales.
+            </p>
+            <button
+              type="button"
+              data-open-circular
+              data-tag="Eventos y Comunidad"
+              data-date="Unidad Educativa Privada Urubó"
+              data-title="Feria Científica y jornadas de puertas abiertas"
+              data-body="Invitamos a las familias de la zona a visitar nuestras instalaciones en Carretera a Cotoca y 6.º Anillo para conocer de cerca el trabajo en aula, laboratorio y biblioteca. Sigue los resúmenes y fotografías oficiales en Instagram (@colegio_urubo) y TikTok (@colegio_urubo)."
+              class="mt-auto cursor-pointer self-start text-sm font-bold text-urubo-primary dark:text-urubo-amber hover:underline"
+            >
+              Leer circular completa →
+            </button>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ==================== VIDEO DE PRESENTACIÓN Y PROPUESTA ==================== -->
-    <section id="propuesta" class="py-16 sm:py-20 bg-slate-50 dark:bg-urubo-navy-soft border-b border-slate-200/80 dark:border-slate-800">
+    <section id="propuesta" class="py-16 sm:py-20 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-6">
-          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-urubo-navy shadow-md">
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-urubo-navy shadow-lg">
             <video
               controls
               preload="metadata"
@@ -390,13 +565,13 @@
           </p>
 
           <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <li class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-4 text-sm font-semibold text-urubo-navy dark:text-white">
+            <li class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-urubo-navy-soft p-4 text-sm font-semibold text-urubo-navy dark:text-white">
               Participación activa en aula
             </li>
-            <li class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-4 text-sm font-semibold text-urubo-navy dark:text-white">
+            <li class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-urubo-navy-soft p-4 text-sm font-semibold text-urubo-navy dark:text-white">
               Seguimiento docente cercano
             </li>
-            <li class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-4 text-sm font-semibold text-urubo-navy dark:text-white">
+            <li class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-urubo-navy-soft p-4 text-sm font-semibold text-urubo-navy dark:text-white">
               Formación ética y en valores
             </li>
           </ul>
@@ -404,7 +579,7 @@
           <div class="pt-2">
             <a
               href="nosotros.html"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-blue-300 dark:border-slate-600 bg-white dark:bg-urubo-navy text-sm font-semibold text-urubo-blue dark:text-white hover:border-urubo-primary dark:hover:border-urubo-amber transition"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-blue-300 dark:border-slate-600 bg-white dark:bg-urubo-navy-soft text-sm font-semibold text-urubo-blue dark:text-white hover:border-urubo-primary dark:hover:border-urubo-amber transition"
             >
               Conocer nuestra historia y equipo <span aria-hidden="true">→</span>
             </a>
@@ -413,13 +588,13 @@
       </div>
     </section>
 
-    <!-- ==================== CARRUSEL DE TESTIMONIOS ==================== -->
-    <section id="testimonios" class="py-16 sm:py-20">
+    <!-- ==================== CARRUSEL 3: TESTIMONIOS MULTI-CARD (SWIPER) ==================== -->
+    <section id="testimonios" class="py-16 sm:py-20 bg-slate-50 dark:bg-urubo-navy-soft border-y border-slate-200/80 dark:border-slate-800 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
             <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
-              Voces de nuestra comunidad
+              Voces de nuestra comunidad · Desliza para leer más
             </p>
             <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white">
               Lo que dicen las familias y estudiantes
@@ -427,96 +602,103 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button
-              id="testimonialPrev"
-              type="button"
-              class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
-              aria-label="Testimonio anterior"
-            >
+            <button id="testPrev" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-white dark:hover:bg-urubo-navy-card transition" aria-label="Testimonio anterior">
               ←
             </button>
-            <button
-              id="testimonialNext"
-              type="button"
-              class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
-              aria-label="Siguiente testimonio"
-            >
+            <button id="testNext" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-white dark:hover:bg-urubo-navy-card transition" aria-label="Siguiente testimonio">
               →
             </button>
-            <button
-              id="testimonialPause"
-              type="button"
-              class="cursor-pointer h-10 px-4 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
-              aria-pressed="false"
-            >
+            <button id="testPause" type="button" class="cursor-pointer h-10 px-4 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-urubo-navy-card transition" aria-pressed="false">
               Pausar
             </button>
           </div>
         </div>
 
-        <article id="testimonialsCarousel" class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm">
-          <div class="p-7 sm:p-10" aria-live="polite">
-            <div class="flex items-center justify-between gap-3 mb-5">
-              <span id="testimonialBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">
-                Madre de familia · Primaria y Apoyo Escolar
-              </span>
-              <span id="testimonialCounter" class="text-xs font-semibold text-slate-500 dark:text-slate-400">1 / 4</span>
-            </div>
-
-            <blockquote id="testimonialQuote" class="text-lg sm:text-2xl font-medium text-urubo-navy dark:text-white leading-relaxed mb-7 max-w-4xl">
-              “Mi hija reforzó Matemáticas y lectura en el turno de apoyo escolar. Los profesores nos informan cada semana su avance y hoy llega con confianza a sus exámenes.”
-            </blockquote>
-
-            <div class="flex items-center gap-3.5">
-              <span id="testimonialInitials" class="w-11 h-11 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-sm inline-flex items-center justify-center" aria-hidden="true">
-                CF
-              </span>
+        <div class="swiper urubo-swiper testimonials-swiper pb-12">
+          <div class="swiper-wrapper">
+            <article class="swiper-slide h-auto flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
               <div>
-                <p id="testimonialAuthor" class="text-sm font-bold text-urubo-navy dark:text-white">Sra. Carmen Flores</p>
-                <p id="testimonialRole" class="text-xs text-urubo-muted dark:text-slate-300">Madre de estudiante de 5.º de Primaria</p>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">Primaria y Apoyo</span>
+                  <span class="text-urubo-amber text-xs tracking-widest" aria-label="Calificación 5 de 5 estrellas">★★★★★</span>
+                </div>
+                <blockquote class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-6">
+                  “Mi hija reforzó Matemáticas y lectura en el turno de apoyo escolar. Los profesores nos informan cada semana su avance y hoy llega con confianza a sus exámenes.”
+                </blockquote>
               </div>
-            </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="w-10 h-10 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">CF</span>
+                <div>
+                  <p class="text-sm font-bold text-urubo-navy dark:text-white">Sra. Carmen Flores</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Madre de 5.º de Primaria</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="swiper-slide h-auto flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">Nivel Inicial</span>
+                  <span class="text-urubo-amber text-xs tracking-widest" aria-label="Calificación 5 de 5 estrellas">★★★★★</span>
+                </div>
+                <blockquote class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-6">
+                  “Buscábamos un colegio en Pampa de la Isla donde traten a los niños con paciencia y orden. Desde el primer día vimos dedicación, seguridad y comunicación directa.”
+                </blockquote>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="w-10 h-10 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">RM</span>
+                <div>
+                  <p class="text-sm font-bold text-urubo-navy dark:text-white">Sr. Roberto Méndez</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Padre de 2.ª Sección Inicial</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="swiper-slide h-auto flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">Nivel Secundaria</span>
+                  <span class="text-urubo-amber text-xs tracking-widest" aria-label="Calificación 5 de 5 estrellas">★★★★★</span>
+                </div>
+                <blockquote class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-6">
+                  “Las prácticas guiadas de laboratorio y el refuerzo de Física y Química me ayudaron a entender temas que antes solo memorizaba. Me siento preparada para la universidad.”
+                </blockquote>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="w-10 h-10 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">VJ</span>
+                <div>
+                  <p class="text-sm font-bold text-urubo-navy dark:text-white">Valeria Justiniano</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Estudiante de 6.º de Secundaria</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="swiper-slide h-auto flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-urubo-navy-card text-urubo-gold dark:text-urubo-amber">Contraturno</span>
+                  <span class="text-urubo-amber text-xs tracking-widest" aria-label="Calificación 5 de 5 estrellas">★★★★★</span>
+                </div>
+                <blockquote class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-6">
+                  “Tener horarios y tarifas claras nos permitió organizar el refuerzo de nuestros dos hijos sin sorpresas. Se nota el compromiso real del plantel docente.”
+                </blockquote>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="w-10 h-10 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">PV</span>
+                <div>
+                  <p class="text-sm font-bold text-urubo-navy dark:text-white">Sra. Patricia Vaca</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Madre · Zona 6.º Anillo</p>
+                </div>
+              </div>
+            </article>
           </div>
-
-          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-700/80 border-t border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-urubo-navy" role="tablist" aria-label="Selector de testimonios">
-            <button data-slide="0" type="button" role="tab" aria-selected="true" class="testimonial-tab cursor-pointer text-left p-4 relative overflow-hidden transition hover:bg-urubo-ice/60 dark:hover:bg-urubo-navy-card">
-              <div class="absolute top-0 left-0 right-0 h-0.5 bg-slate-200 dark:bg-slate-700" aria-hidden="true">
-                <div class="testimonial-bar h-full bg-urubo-primary dark:bg-urubo-amber"></div>
-              </div>
-              <p class="text-[11px] font-bold text-urubo-primary dark:text-urubo-amber">01</p>
-              <p class="text-xs sm:text-sm font-semibold text-urubo-navy dark:text-white mt-0.5">Sra. Carmen Flores</p>
-            </button>
-
-            <button data-slide="1" type="button" role="tab" aria-selected="false" class="testimonial-tab cursor-pointer text-left p-4 relative overflow-hidden transition hover:bg-urubo-ice/60 dark:hover:bg-urubo-navy-card">
-              <div class="absolute top-0 left-0 right-0 h-0.5 bg-slate-200 dark:bg-slate-700" aria-hidden="true">
-                <div class="testimonial-bar h-full bg-urubo-primary dark:bg-urubo-amber"></div>
-              </div>
-              <p class="text-[11px] font-bold text-urubo-primary dark:text-urubo-amber">02</p>
-              <p class="text-xs sm:text-sm font-semibold text-urubo-navy dark:text-white mt-0.5">Sr. Roberto Méndez</p>
-            </button>
-
-            <button data-slide="2" type="button" role="tab" aria-selected="false" class="testimonial-tab cursor-pointer text-left p-4 relative overflow-hidden transition hover:bg-urubo-ice/60 dark:hover:bg-urubo-navy-card">
-              <div class="absolute top-0 left-0 right-0 h-0.5 bg-slate-200 dark:bg-slate-700" aria-hidden="true">
-                <div class="testimonial-bar h-full bg-urubo-primary dark:bg-urubo-amber"></div>
-              </div>
-              <p class="text-[11px] font-bold text-urubo-primary dark:text-urubo-amber">03</p>
-              <p class="text-xs sm:text-sm font-semibold text-urubo-navy dark:text-white mt-0.5">Valeria Justiniano</p>
-            </button>
-
-            <button data-slide="3" type="button" role="tab" aria-selected="false" class="testimonial-tab cursor-pointer text-left p-4 relative overflow-hidden transition hover:bg-urubo-ice/60 dark:hover:bg-urubo-navy-card">
-              <div class="absolute top-0 left-0 right-0 h-0.5 bg-slate-200 dark:bg-slate-700" aria-hidden="true">
-                <div class="testimonial-bar h-full bg-urubo-primary dark:bg-urubo-amber"></div>
-              </div>
-              <p class="text-[11px] font-bold text-urubo-primary dark:text-urubo-amber">04</p>
-              <p class="text-xs sm:text-sm font-semibold text-urubo-navy dark:text-white mt-0.5">Sra. Patricia Vaca</p>
-            </button>
-          </div>
-        </article>
+          <div id="testPagination" class="swiper-pagination"></div>
+        </div>
       </div>
     </section>
 
     <!-- ==================== GALERÍA FILTRABLE CON VISOR MODAL ==================== -->
-    <section id="galeria" class="py-16 sm:py-20 bg-slate-50 dark:bg-urubo-navy-soft border-t border-slate-200/80 dark:border-slate-800">
+    <section id="galeria" class="py-16 sm:py-20 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
@@ -546,7 +728,7 @@
 
         <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <article
-            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy overflow-hidden shadow-sm"
+            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
             data-category="laboratorio"
             data-label="LABORATORIO · Ciencia y práctica"
             data-title="Aprendizaje experimental en laboratorio"
@@ -572,7 +754,7 @@
           </article>
 
           <article
-            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy overflow-hidden shadow-sm"
+            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
             data-category="comunidad"
             data-label="COMUNIDAD · Familia y colegio"
             data-title="Acompañamiento familiar en cada etapa"
@@ -598,7 +780,7 @@
           </article>
 
           <article
-            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy overflow-hidden shadow-sm"
+            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
             data-category="aulas"
             data-label="VIDA ESCOLAR · Hábitos de estudio"
             data-title="Lectura e investigación en biblioteca"
@@ -624,7 +806,7 @@
           </article>
 
           <article
-            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy overflow-hidden shadow-sm"
+            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
             data-category="aulas"
             data-label="AULAS · Aprendizaje guiado"
             data-title="Lectura compartida y atención personalizada"
@@ -653,9 +835,9 @@
     </section>
 
     <!-- ==================== ASIDE / BANNER FINAL DE ADMISIONES ==================== -->
-    <aside class="py-16">
+    <aside class="pb-16 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="relative overflow-hidden rounded-3xl bg-urubo-blue dark:bg-urubo-navy-card text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-lg">
+        <div class="relative overflow-hidden rounded-3xl bg-urubo-blue dark:bg-urubo-navy-card bg-grid-pattern text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
           <div class="max-w-2xl">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-urubo-amber mb-2">Admisiones e inscripciones abiertas</p>
             <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-3">
@@ -670,7 +852,7 @@
               href="https://wa.me/59176848634?text=Hola%20Unidad%20Educativa%20Privada%20Urub%C3%B3%2C%20deseo%20informaci%C3%B3n%20sobre%20inscripciones."
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-bold transition"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-extrabold transition"
             >
               Escribir por WhatsApp ↗
             </a>
@@ -745,17 +927,51 @@
     </div>
   </footer>
 
-  <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+  <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP (SVG) ==================== -->
   <a
     href="https://wa.me/59176848634?text=Hola%20Unidad%20Educativa%20Privada%20Urub%C3%B3%2C%20deseo%20informaci%C3%B3n."
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Escribir por WhatsApp a la Unidad Educativa Privada Urubó"
-    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg transition"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xl transition"
   >
-    <span aria-hidden="true">💬</span>
+    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.89 11.89 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.33h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.45-9.91 9.91-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.88-9.92 9.88zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"></path>
+    </svg>
     <span class="hidden sm:inline">WhatsApp 76848634</span>
   </a>
+
+  <!-- ==================== MODAL DE CIRCULAR / NOVEDAD ==================== -->
+  <div
+    id="circularModal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm p-4 sm:p-6 items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="circularTitle"
+  >
+    <div class="modal-panel relative w-full max-w-lg rounded-2xl bg-white dark:bg-urubo-navy-soft border border-slate-200 dark:border-slate-700 p-6 sm:p-7 shadow-2xl">
+      <button
+        id="circularClose"
+        type="button"
+        class="cursor-pointer absolute top-4 right-4 w-9 h-9 rounded-full border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-urubo-navy-card flex items-center justify-center text-sm font-bold"
+        aria-label="Cerrar comunicado"
+      >
+        ✕
+      </button>
+      <span id="circularTag" class="inline-block px-3 py-1 rounded-full bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber text-xs font-bold mb-2"></span>
+      <p id="circularDate" class="text-xs text-slate-500 dark:text-slate-400 mb-2"></p>
+      <h2 id="circularTitle" class="text-2xl font-bold text-urubo-navy dark:text-white mb-3"></h2>
+      <p id="circularBody" class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-6"></p>
+      <div class="flex flex-wrap gap-3">
+        <a href="contacto.html" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-urubo-primary hover:bg-urubo-blue text-white text-xs font-bold uppercase tracking-wider transition">
+          Consultar ahora →
+        </a>
+        <a href="servicios.html#tarifas" class="inline-flex items-center px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-bold uppercase tracking-wider text-urubo-navy dark:text-white transition">
+          Ver horarios y tarifas
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== MODAL VISOR DE GALERÍA ==================== -->
   <div
@@ -783,6 +999,8 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/supabase-config.js"></script>
   <script src="assets/js/script.js"></script>
 </body>
 </html>
