@@ -21,6 +21,11 @@ CREATE TABLE IF NOT EXISTS public.consultas (
 -- Activar seguridad a nivel de fila (Row Level Security)
 ALTER TABLE public.consultas ENABLE ROW LEVEL SECURITY;
 
+-- Otorgar permisos explícitos al rol público anon (requerido en Supabase)
+GRANT USAGE ON SCHEMA public TO anon;
+GRANT INSERT ON TABLE public.consultas TO anon;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon;
+
 -- Permitir que el formulario público inserte nuevas consultas (sin exponer datos de otros padres)
 DROP POLICY IF EXISTS "Permitir insercion publica de consultas" ON public.consultas;
 CREATE POLICY "Permitir insercion publica de consultas"

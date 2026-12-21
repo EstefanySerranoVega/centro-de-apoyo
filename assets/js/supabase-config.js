@@ -9,7 +9,7 @@
    Mientras estén vacías, el formulario funciona en modo respaldo local + WhatsApp.
    ========================================================================== */
 window.URUBO_SUPABASE = {
-  url: "",
-  anonKey: "",
+  url: "https://mxhtbtikbbqdifqktyeb.supabase.co",
+  anonKey: "sb_publishable_SWS-s9X8HJzywDkDIiOhyg_WznqNemo",
   table: "consultas"
 };
