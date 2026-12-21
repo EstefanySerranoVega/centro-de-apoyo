@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Servicios educativos, materias de apoyo escolar (Matemáticas, Lenguaje, Ciencias, Inglés), horarios y tarifas transparentes de la Unidad Educativa Privada Urubó.">
+  <meta name="description" content="Servicios educativos, materias de apoyo escolar (Matemáticas, Lenguaje, Ciencias, Inglés), horarios y tarifas transparentes de la Unidad Educativa Privada Urubó en Pampa de la Isla.">
   <meta property="og:title" content="Servicios, Horarios y Tarifas | Unidad Educativa Privada Urubó">
   <meta property="og:description" content="Conoce los niveles Inicial, Primaria, Secundaria, programa de apoyo escolar en contraturno, horarios y mensualidades.">
   <meta property="og:type" content="website">
@@ -27,6 +27,29 @@
   <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-urubo-blue focus:text-white focus:text-sm focus:font-semibold">
     Saltar al contenido principal
   </a>
+
+  <!-- ==================== FRANJA SUPERIOR INSTITUCIONAL ==================== -->
+  <div class="bg-urubo-navy text-slate-200 border-b border-white/10 text-xs">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <a href="https://maps.app.goo.gl/JnXR5yXCsDGC6vXr5" target="_blank" rel="noopener noreferrer" class="hover:text-urubo-amber transition">
+          Zona Pampa de la Isla · 6.º Anillo, Carretera a Cotoca ↗
+        </a>
+        <span class="hidden sm:inline text-white/30" aria-hidden="true">|</span>
+        <a href="tel:+59133646739" class="hidden sm:inline hover:text-urubo-amber transition">Tel. (3) 364-6739</a>
+        <a href="https://wa.me/59176848634" target="_blank" rel="noopener noreferrer" class="font-semibold text-urubo-amber hover:underline">
+          WhatsApp 76848634
+        </a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-4 text-[11px] font-semibold uppercase tracking-wider">
+        <a href="servicios.html#horarios" class="hover:text-urubo-amber transition">Horarios</a>
+        <a href="servicios.html#apoyo" class="hover:text-urubo-amber transition">Apoyo Escolar</a>
+        <a href="https://www.instagram.com/colegio_urubo/" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-white transition">Instagram</a>
+        <a href="https://www.tiktok.com/@colegio_urubo" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-white transition">TikTok</a>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== HEADER ==================== -->
   <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-urubo-navy/95 backdrop-blur-md">
@@ -65,7 +88,7 @@
         <button
           type="button"
           data-open-enroll="Consulta general de inscripción"
-          class="hidden sm:inline-flex cursor-pointer items-center justify-center h-9 px-4 rounded-full bg-urubo-primary hover:bg-urubo-blue text-white text-xs font-semibold tracking-wide transition"
+          class="hidden sm:inline-flex cursor-pointer items-center justify-center h-9 px-4 rounded-full bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-xs font-bold uppercase tracking-wide transition shadow-sm"
         >
           Preinscribirme
         </button>
@@ -93,24 +116,33 @@
   </header>
 
   <main id="contenido">
-    <!-- ==================== CABECERA DE PÁGINA ==================== -->
-    <section class="py-14 sm:py-16 bg-urubo-ice/70 dark:bg-urubo-navy-soft border-b border-slate-200/80 dark:border-slate-800">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
-          Oferta educativa y refuerzo escolar
+    <!-- ==================== BANNER FOTOGRÁFICO DE CABECERA ==================== -->
+    <section class="relative overflow-hidden bg-urubo-navy text-white py-16 sm:py-24">
+      <img
+        src="assets/img/propuesta-aprendizaje.jpg"
+        alt="Maestra y estudiantes en clase de la Unidad Educativa Privada Urubó"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+        width="1200"
+        height="798"
+      >
+      <div class="banner-overlay absolute inset-0" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
+          <a href="index.html" class="hover:text-white">Inicio</a> <span aria-hidden="true">/</span> Servicios y Horarios
         </p>
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-urubo-navy dark:text-white mb-4">
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 max-w-3xl">
           Servicios, materias, horarios y tarifas
         </h1>
-        <p class="text-base sm:text-lg text-urubo-muted dark:text-slate-300 max-w-2xl mb-6">
-          Información clara y transparente para que las familias elijan el nivel escolar o el programa de apoyo académico más adecuado para sus hijos.
+        <p class="text-base sm:text-lg text-blue-100 max-w-2xl mb-7 leading-relaxed">
+          Información clara y transparente para que las familias de Pampa de la Isla y Santa Cruz elijan el nivel escolar o el programa de apoyo académico más adecuado.
         </p>
 
-        <div class="flex flex-wrap gap-2.5 text-xs font-semibold">
-          <a href="#niveles-detalle" class="px-4 py-2 rounded-full bg-white dark:bg-urubo-navy border border-slate-200 dark:border-slate-700 hover:border-urubo-primary transition">Niveles escolares</a>
-          <a href="#apoyo" class="px-4 py-2 rounded-full bg-white dark:bg-urubo-navy border border-slate-200 dark:border-slate-700 hover:border-urubo-primary transition">Materias de apoyo</a>
-          <a href="#horarios" class="px-4 py-2 rounded-full bg-white dark:bg-urubo-navy border border-slate-200 dark:border-slate-700 hover:border-urubo-primary transition">Horarios</a>
-          <a href="#tarifas" class="px-4 py-2 rounded-full bg-white dark:bg-urubo-navy border border-slate-200 dark:border-slate-700 hover:border-urubo-primary transition">Planes y tarifas</a>
+        <div class="flex flex-wrap gap-2.5 text-xs font-bold">
+          <a href="#niveles-detalle" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white backdrop-blur-sm transition">Niveles escolares</a>
+          <a href="#apoyo" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white backdrop-blur-sm transition">Materias de apoyo</a>
+          <a href="#horarios" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white backdrop-blur-sm transition">Horarios</a>
+          <a href="#tarifas" class="px-4 py-2 rounded-full bg-urubo-amber text-urubo-navy hover:bg-amber-400 transition">Planes y tarifas</a>
         </div>
       </div>
     </section>
@@ -126,64 +158,73 @@
         </h2>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <article id="inicial" class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-7 shadow-sm">
-            <span class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Nivel 01 · 4 a 5 años</span>
-            <h3 class="text-2xl font-bold text-urubo-navy dark:text-white mb-3">Educación Inicial</h3>
-            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
-              Primera y segunda sección orientadas al desarrollo socioemocional, lenguaje oral, psicomotricidad fina y curiosidad temprana en un ambiente seguro.
-            </p>
-            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-6">
-              <li>• Estimulación cognitiva y juego pedagógico</li>
-              <li>• Iniciación a la lectoescritura y números</li>
-              <li>• Expresión artística, música y psicomotricidad</li>
-            </ul>
-            <button
-              type="button"
-              data-open-enroll="Nivel Inicial (1.ª / 2.ª Sección)"
-              class="mt-auto cursor-pointer w-full py-3 rounded-xl border border-blue-300 dark:border-slate-600 text-sm font-semibold text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
-            >
-              Consultar cupo en Inicial
-            </button>
+          <article id="inicial" class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm">
+            <img src="assets/img/propuesta-aprendizaje.jpg" alt="Nivel Inicial en Urubó" class="w-full h-44 object-cover" width="1200" height="798" loading="lazy">
+            <div class="p-7 flex flex-col flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Nivel 01 · 4 a 5 años</span>
+              <h3 class="text-2xl font-bold text-urubo-navy dark:text-white mb-3">Educación Inicial</h3>
+              <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+                Primera y segunda sección orientadas al desarrollo socioemocional, lenguaje oral, psicomotricidad fina y curiosidad temprana en un ambiente seguro.
+              </p>
+              <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-6">
+                <li>• Estimulación cognitiva y juego pedagógico</li>
+                <li>• Iniciación a la lectoescritura y números</li>
+                <li>• Expresión artística, música y psicomotricidad</li>
+              </ul>
+              <button
+                type="button"
+                data-open-enroll="Nivel Inicial (1.ª / 2.ª Sección)"
+                class="mt-auto cursor-pointer w-full py-3 rounded-xl border border-blue-300 dark:border-slate-600 text-sm font-semibold text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+              >
+                Consultar cupo en Inicial
+              </button>
+            </div>
           </article>
 
-          <article id="primaria" class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-7 shadow-sm">
-            <span class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Nivel 02 · 1.º a 6.º</span>
-            <h3 class="text-2xl font-bold text-urubo-navy dark:text-white mb-3">Educación Primaria</h3>
-            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
-              Construcción sólida en lectura comprensiva, cálculo matemático, ciencias naturales y hábitos de responsabilidad académica.
-            </p>
-            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-6">
-              <li>• Matemáticas aplicadas y resolución de problemas</li>
-              <li>• Lenguaje, ortografía y comprensión lectora</li>
-              <li>• Inglés escolar, ciencias y educación en valores</li>
-            </ul>
-            <button
-              type="button"
-              data-open-enroll="Nivel Primaria (1.º a 6.º)"
-              class="mt-auto cursor-pointer w-full py-3 rounded-xl border border-blue-300 dark:border-slate-600 text-sm font-semibold text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
-            >
-              Consultar cupo en Primaria
-            </button>
+          <article id="primaria" class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm">
+            <img src="assets/img/hero-colegio.jpg" alt="Nivel Primaria en Urubó" class="w-full h-44 object-cover" width="1200" height="747" loading="lazy">
+            <div class="p-7 flex flex-col flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Nivel 02 · 1.º a 6.º</span>
+              <h3 class="text-2xl font-bold text-urubo-navy dark:text-white mb-3">Educación Primaria</h3>
+              <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+                Construcción sólida en lectura comprensiva, cálculo matemático, ciencias naturales y hábitos de responsabilidad académica.
+              </p>
+              <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-6">
+                <li>• Matemáticas aplicadas y resolución de problemas</li>
+                <li>• Lenguaje, ortografía y comprensión lectora</li>
+                <li>• Inglés escolar, ciencias y educación en valores</li>
+              </ul>
+              <button
+                type="button"
+                data-open-enroll="Nivel Primaria (1.º a 6.º)"
+                class="mt-auto cursor-pointer w-full py-3 rounded-xl border border-blue-300 dark:border-slate-600 text-sm font-semibold text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+              >
+                Consultar cupo en Primaria
+              </button>
+            </div>
           </article>
 
-          <article id="secundaria" class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-7 shadow-sm">
-            <span class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Nivel 03 · 1.º a 6.º</span>
-            <h3 class="text-2xl font-bold text-urubo-navy dark:text-white mb-3">Educación Secundaria</h3>
-            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
-              Pensamiento analítico, prácticas experimentales de laboratorio, investigación y preparación para estudios superiores.
-            </p>
-            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-6">
-              <li>• Álgebra, geometría, trigonometría y cálculo base</li>
-              <li>• Prácticas guiadas de Física, Química y Biología</li>
-              <li>• Redacción académica, inglés y orientación vocacional</li>
-            </ul>
-            <button
-              type="button"
-              data-open-enroll="Nivel Secundaria (1.º a 6.º)"
-              class="mt-auto cursor-pointer w-full py-3 rounded-xl border border-blue-300 dark:border-slate-600 text-sm font-semibold text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
-            >
-              Consultar cupo en Secundaria
-            </button>
+          <article id="secundaria" class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm">
+            <img src="assets/img/actividad-laboratorio.jpg" alt="Nivel Secundaria y laboratorio en Urubó" class="w-full h-44 object-cover" width="1200" height="675" loading="lazy">
+            <div class="p-7 flex flex-col flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Nivel 03 · 1.º a 6.º</span>
+              <h3 class="text-2xl font-bold text-urubo-navy dark:text-white mb-3">Educación Secundaria</h3>
+              <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+                Pensamiento analítico, prácticas experimentales de laboratorio, investigación y preparación para estudios superiores.
+              </p>
+              <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-6">
+                <li>• Álgebra, geometría, trigonometría y cálculo base</li>
+                <li>• Prácticas guiadas de Física, Química y Biología</li>
+                <li>• Redacción académica, inglés y orientación vocacional</li>
+              </ul>
+              <button
+                type="button"
+                data-open-enroll="Nivel Secundaria (1.º a 6.º)"
+                class="mt-auto cursor-pointer w-full py-3 rounded-xl border border-blue-300 dark:border-slate-600 text-sm font-semibold text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+              >
+                Consultar cupo en Secundaria
+              </button>
+            </div>
           </article>
         </div>
       </div>
@@ -199,7 +240,7 @@
           Materias de refuerzo escolar en contraturno
         </h2>
         <p class="text-base text-urubo-muted dark:text-slate-300 max-w-2xl mb-10">
-          Abierto tanto a estudiantes de la Unidad Educativa Urubó como a alumnos de la zona que requieran nivelación personalizada por áreas.
+          Abierto tanto a estudiantes de la Unidad Educativa Urubó como a alumnos de Pampa de la Isla y alrededores que requieran nivelación personalizada por áreas.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -394,6 +435,7 @@
           <div class="pt-2 border-t border-slate-200 dark:border-slate-700 text-xs text-urubo-muted dark:text-slate-300 space-y-1">
             <p><strong class="text-urubo-navy dark:text-white">Secretaría:</strong> Lunes a Viernes, 08:00 – 17:30</p>
             <p><strong class="text-urubo-navy dark:text-white">WhatsApp:</strong> +591 76848634</p>
+            <p><a href="https://maps.app.goo.gl/JnXR5yXCsDGC6vXr5" target="_blank" rel="noopener noreferrer" class="font-semibold text-urubo-primary dark:text-urubo-amber hover:underline">Ver ubicación en Google Maps ↗</a></p>
           </div>
         </aside>
       </div>
@@ -419,7 +461,7 @@
           </div>
         </div>
         <p class="text-sm text-slate-300 max-w-sm leading-relaxed">
-          Formación especializada en Inicial, Primaria, Secundaria y Apoyo Escolar en Santa Cruz de la Sierra.
+          Formación especializada en Inicial, Primaria, Secundaria y Apoyo Escolar en Zona Pampa de la Isla, Santa Cruz de la Sierra.
         </p>
       </div>
 
@@ -435,7 +477,11 @@
 
       <div class="md:col-span-4 space-y-2 text-sm text-slate-300">
         <h2 class="text-xs font-bold uppercase tracking-wider text-urubo-amber mb-3">Contacto directo</h2>
-        <p>Tercer Anillo Externo y Av. Piraí, Santa Cruz de la Sierra</p>
+        <p>
+          <a href="https://maps.app.goo.gl/JnXR5yXCsDGC6vXr5" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-2">
+            Carretera a Cotoca, 6.º Anillo · Zona Pampa de la Isla, Santa Cruz ↗
+          </a>
+        </p>
         <p>Tel. <a href="tel:+59133646739" class="hover:text-white underline underline-offset-2">(3) 364-6739</a> · WhatsApp <a href="https://wa.me/59176848634" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-2">76848634</a></p>
         <p><a href="mailto:colegiourubo@gmail.com" class="hover:text-white underline underline-offset-2">colegiourubo@gmail.com</a></p>
         <div class="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-sky-300">
@@ -452,6 +498,18 @@
       </div>
     </div>
   </footer>
+
+  <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+  <a
+    href="https://wa.me/59176848634?text=Hola%20Unidad%20Educativa%20Privada%20Urub%C3%B3%2C%20deseo%20informaci%C3%B3n."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escribir por WhatsApp a la Unidad Educativa Privada Urubó"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg transition"
+  >
+    <span aria-hidden="true">💬</span>
+    <span class="hidden sm:inline">WhatsApp 76848634</span>
+  </a>
 
   <!-- ==================== MODAL DE PREINSCRIPCIÓN ==================== -->
   <div
@@ -474,7 +532,7 @@
       <p class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1.5">Solicitud de cupo</p>
       <h2 id="enrollModalTitle" class="text-2xl font-bold text-urubo-navy dark:text-white mb-2">Preinscripción rápida</h2>
       <p class="text-xs text-urubo-muted dark:text-slate-300 mb-5">
-        Completa estos datos y se abrirá WhatsApp directo con secretaría para confirmar disponibilidad y entrevista.
+        Completa estos datos y se abrirá WhatsApp directo con secretaría (+591 76848634) para confirmar disponibilidad y entrevista.
       </p>
 
       <form id="enrollForm" class="space-y-4" novalidate>

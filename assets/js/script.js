@@ -1,7 +1,7 @@
 /* Unidad Educativa Privada Urubó — Comportamiento modular (4 páginas)
-   Incluye: año dinámico, tema claro/oscuro, menú móvil accesible, carrusel
-   de testimonios, galería filtrable con modal visor, modal de preinscripción
-   y validación accesible del formulario de contacto. */
+   Incluye: año dinámico, tema claro/oscuro, menú móvil accesible, slider de
+   banners de portada, carrusel de testimonios, galería filtrable con modal,
+   modal de preinscripción y validación accesible del formulario de contacto. */
 
 const URUBO_WHATSAPP = "59176848634";
 const URUBO_EMAIL = "colegiourubo@gmail.com";
@@ -73,7 +73,172 @@ if (navToggle && mobileNav) {
 }
 
 /* ==========================================================================
-   4. CARRUSEL INTERACTIVO DE TESTIMONIOS (index.html)
+   4. SLIDER DE BANNERS DE PORTADA (index.html)
+   ========================================================================== */
+const HERO_BANNERS = [
+  {
+    badge: "Inscripciones abiertas · Pampa de la Isla",
+    title: "Formación especializada en Inicial, Primaria y Secundaria.",
+    desc: "Calidad, profesionalidad y acompañamiento cercano en la Unidad Educativa Privada Urubó, ubicada en Carretera a Cotoca, 6.º Anillo, Santa Cruz de la Sierra.",
+    primaryLabel: "Ver servicios y horarios",
+    primaryHref: "servicios.html",
+    secondaryLabel: "Solicitar información",
+    secondaryHref: "contacto.html",
+    img: "assets/img/hero-colegio.jpg",
+    alt: "Docente impartiendo clase a estudiantes de la Unidad Educativa Privada Urubó"
+  },
+  {
+    badge: "Programa de Apoyo Escolar · Contraturno",
+    title: "Refuerzo en Matemáticas, Lenguaje, Ciencias e Inglés.",
+    desc: "Grupos organizados y seguimiento semanal para nivelar materias clave, cumplir tareas y preparar evaluaciones con confianza y tarifas transparentes.",
+    primaryLabel: "Conocer materias y tarifas",
+    primaryHref: "servicios.html#apoyo",
+    secondaryLabel: "Consultar horarios",
+    secondaryHref: "servicios.html#horarios",
+    img: "assets/img/propuesta-aprendizaje.jpg",
+    alt: "Maestra guiando lectura y apoyo escolar con estudiantes en el aula"
+  },
+  {
+    badge: "Laboratorio · Biblioteca · Comunidad",
+    title: "Un lugar para aprender, experimentar y crecer en valores.",
+    desc: "Conectamos la teoría con prácticas guiadas de laboratorio, hábitos de lectura crítica y comunicación permanente con cada padre y madre de familia.",
+    primaryLabel: "Conoce nuestro colegio",
+    primaryHref: "nosotros.html",
+    secondaryLabel: "Ver galería escolar",
+    secondaryHref: "#galeria",
+    img: "assets/img/actividad-laboratorio.jpg",
+    alt: "Estudiante realizando prácticas experimentales de laboratorio guiadas por su docente"
+  }
+];
+
+const heroSlider = document.getElementById("heroSlider");
+const heroDots = document.querySelectorAll(".hero-dot");
+const heroPauseBtn = document.getElementById("heroPause");
+
+if (heroSlider && heroDots.length > 0) {
+  const HERO_MS = 6500;
+  let heroIdx = 0;
+  let heroPaused = prefersReducedMotion;
+  let heroTimer = null;
+
+  const bgImg = document.getElementById("heroBgImg");
+  const badgeEl = document.getElementById("heroBadge");
+  const titleEl = document.getElementById("heroTitle");
+  const descEl = document.getElementById("heroDesc");
+  const primaryEl = document.getElementById("heroPrimaryCta");
+  const secondaryEl = document.getElementById("heroSecondaryCta");
+  const counterEl = document.getElementById("heroCounter");
+
+  function renderHeroBanner(index) {
+    heroIdx = (index + HERO_BANNERS.length) % HERO_BANNERS.length;
+    const slide = HERO_BANNERS[heroIdx];
+
+    bgImg.src = slide.img;
+    bgImg.alt = slide.alt;
+    badgeEl.textContent = slide.badge;
+    titleEl.textContent = slide.title;
+    descEl.textContent = slide.desc;
+    primaryEl.textContent = slide.primaryLabel;
+    primaryEl.href = slide.primaryHref;
+    secondaryEl.textContent = slide.secondaryLabel;
+    secondaryEl.href = slide.secondaryHref;
+    if (counterEl) {
+      counterEl.textContent = `0${heroIdx + 1} / 0${HERO_BANNERS.length}`;
+    }
+
+    heroDots.forEach((dot, i) => {
+      const isCurrent = i === heroIdx;
+      const bar = dot.querySelector(".hero-dot-bar");
+      dot.setAttribute("aria-selected", String(isCurrent));
+      dot.classList.toggle("bg-white/20", isCurrent);
+      dot.classList.toggle("border-urubo-amber", isCurrent);
+
+      if (bar) {
+        bar.classList.remove("hero-progress-fill");
+        bar.style.transform = isCurrent && !heroPaused ? "" : isCurrent ? "scaleX(1)" : "scaleX(0)";
+        if (isCurrent && !heroPaused) {
+          void bar.offsetWidth;
+          bar.classList.add("hero-progress-fill");
+        }
+      }
+    });
+
+    restartHeroTimer();
+  }
+
+  function restartHeroTimer() {
+    clearInterval(heroTimer);
+    if (!heroPaused) {
+      heroTimer = setInterval(() => renderHeroBanner(heroIdx + 1), HERO_MS);
+    }
+  }
+
+  document.getElementById("heroPrev").addEventListener("click", () => {
+    renderHeroBanner(heroIdx - 1);
+  });
+
+  document.getElementById("heroNext").addEventListener("click", () => {
+    renderHeroBanner(heroIdx + 1);
+  });
+
+  heroDots.forEach((dot) => {
+    dot.addEventListener("click", () => renderHeroBanner(Number(dot.dataset.banner)));
+  });
+
+  if (heroPauseBtn) {
+    const syncHeroPause = () => {
+      heroSlider.classList.toggle("carousel-paused", heroPaused);
+      heroPauseBtn.textContent = heroPaused ? "Reanudar" : "Pausar";
+      heroPauseBtn.setAttribute("aria-pressed", String(heroPaused));
+    };
+
+    heroPauseBtn.addEventListener("click", () => {
+      heroPaused = !heroPaused;
+      syncHeroPause();
+      renderHeroBanner(heroIdx);
+    });
+    syncHeroPause();
+  }
+
+  heroSlider.addEventListener("mouseenter", () => {
+    if (!heroPaused) {
+      heroSlider.classList.add("carousel-paused");
+      clearInterval(heroTimer);
+    }
+  });
+
+  heroSlider.addEventListener("mouseleave", () => {
+    if (!heroPaused) {
+      heroSlider.classList.remove("carousel-paused");
+      restartHeroTimer();
+    }
+  });
+
+  let heroTouchX = 0;
+  heroSlider.addEventListener(
+    "touchstart",
+    (e) => {
+      heroTouchX = e.changedTouches[0].screenX;
+    },
+    { passive: true }
+  );
+
+  heroSlider.addEventListener(
+    "touchend",
+    (e) => {
+      const diff = e.changedTouches[0].screenX - heroTouchX;
+      if (Math.abs(diff) > 45) {
+        renderHeroBanner(diff < 0 ? heroIdx + 1 : heroIdx - 1);
+      }
+    },
+    { passive: true }
+  );
+
+  renderHeroBanner(0);
+}
+
+/* ==========================================================================
+   5. CARRUSEL INTERACTIVO DE TESTIMONIOS (index.html)
    ========================================================================== */
 const TESTIMONIALS = [
   {
@@ -87,7 +252,7 @@ const TESTIMONIALS = [
   {
     badge: "Padre de familia · Nivel Inicial",
     quote:
-      "Buscábamos un colegio cercano al Tercer Anillo y Av. Piraí donde traten a los niños con paciencia. Desde el primer día vimos orden, cariño y buena comunicación.",
+      "Buscábamos un colegio en Pampa de la Isla donde traten a los niños con paciencia y orden. Desde el primer día vimos dedicación, seguridad y comunicación directa.",
     author: "Sr. Roberto Méndez",
     role: "Padre de estudiante de 2.ª Sección Inicial",
     initials: "RM"
@@ -105,7 +270,7 @@ const TESTIMONIALS = [
     quote:
       "Tener horarios y tarifas claras nos permitió organizar el refuerzo de nuestros dos hijos sin sorpresas. Se nota el compromiso real del plantel docente.",
     author: "Sra. Patricia Vaca",
-    role: "Madre de familia · Santa Cruz",
+    role: "Madre de familia · Zona 6.º Anillo, Santa Cruz",
     initials: "PV"
   }
 ];
@@ -221,7 +386,7 @@ if (testimonialCarousel && testimonialTabs.length > 0) {
 }
 
 /* ==========================================================================
-   5. GALERÍA FILTRABLE + MODAL VISOR (index.html)
+   6. GALERÍA FILTRABLE + MODAL VISOR (index.html)
    ========================================================================== */
 const filterButtons = document.querySelectorAll(".gallery-filter");
 const galleryCards = document.querySelectorAll(".gallery-item");
@@ -297,7 +462,7 @@ if (lightboxModal) {
 }
 
 /* ==========================================================================
-   6. MODAL DE PREINSCRIPCIÓN / CONSULTA DE CUPO (servicios.html)
+   7. MODAL DE PREINSCRIPCIÓN / CONSULTA DE CUPO (servicios.html)
    ========================================================================== */
 const enrollModal = document.getElementById("enrollModal");
 
@@ -370,14 +535,16 @@ if (enrollModal) {
       const waUrl = `https://wa.me/${URUBO_WHATSAPP}?text=${encodeURIComponent(text)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
       enrollStatus.textContent =
-        "Se abrió WhatsApp con tu solicitud prellenada. También puedes escribirnos al 76848634.";
+        "Se abrió WhatsApp con tu solicitud prellenada hacia el +591 76848634.";
       enrollForm.reset();
     });
   }
 }
 
 /* ==========================================================================
-   7. VALIDACIÓN ACCESIBLE DEL FORMULARIO DE CONTACTO (contacto.html)
+   8. VALIDACIÓN ACCESIBLE DEL FORMULARIO DE CONTACTO (contacto.html)
+   Envía los datos estructurados directamente al WhatsApp oficial del colegio
+   (+591 76848634) o por correo electrónico según la preferencia elegida.
    ========================================================================== */
 const contactForm = document.getElementById("contactForm");
 
@@ -455,20 +622,29 @@ if (contactForm) {
     const correo = data.get("correo").toString().trim();
     const telefono = data.get("telefono").toString().trim();
     const nivel = data.get("nivel").toString().trim();
+    const canal = (data.get("canal") || "whatsapp").toString();
     const mensaje = data.get("mensaje").toString().trim();
 
-    const body =
-      `Nombre: ${nombre}\n` +
-      `Correo: ${correo}\n` +
-      `Teléfono / WhatsApp: ${telefono}\n` +
-      `Nivel / Programa: ${nivel}\n\n` +
-      `Consulta:\n${mensaje}`;
+    const texto =
+      `Hola Unidad Educativa Privada Urubó, envío una consulta desde la web:\n` +
+      `• Nombre: ${nombre}\n` +
+      `• Correo: ${correo}\n` +
+      `• Teléfono: ${telefono}\n` +
+      `• Interés: ${nivel}\n` +
+      `• Mensaje: ${mensaje}`;
 
-    const subject = `Consulta web (${nivel}) — Unidad Educativa Privada Urubó`;
-    window.location.href = `mailto:${URUBO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (canal === "correo") {
+      const subject = `Consulta web (${nivel}) — Unidad Educativa Privada Urubó`;
+      window.location.href = `mailto:${URUBO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(texto)}`;
+      formStatus.className = "text-sm font-medium text-emerald-700 dark:text-emerald-400";
+      formStatus.textContent = `¡Gracias, ${nombre}! Se abrió tu correo dirigido a ${URUBO_EMAIL} con los datos listos para enviar.`;
+    } else {
+      const waUrl = `https://wa.me/${URUBO_WHATSAPP}?text=${encodeURIComponent(texto)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      formStatus.className = "text-sm font-medium text-emerald-700 dark:text-emerald-400";
+      formStatus.textContent = `¡Gracias, ${nombre}! Se abrió WhatsApp (+591 76848634) con tu consulta completa lista para enviar.`;
+    }
 
-    formStatus.className = "text-sm font-medium text-emerald-700 dark:text-emerald-400";
-    formStatus.textContent = `¡Gracias, ${nombre}! Tu consulta fue validada y se preparó en tu correo. También atendemos directo al WhatsApp +591 76848634.`;
     contactForm.reset();
     fields.forEach((f) => setFieldError(f, ""));
   });

@@ -35,7 +35,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: 96px;
   }
 
   body {
@@ -102,6 +102,16 @@
 .nav-link:hover::after,
 .nav-link[aria-current="page"]::after {
   transform: scaleX(1);
+}
+
+/* Overlay institucional para banners fotográficos */
+.banner-overlay {
+  background: linear-gradient(
+    95deg,
+    rgba(11, 26, 56, 0.92) 0%,
+    rgba(30, 58, 138, 0.78) 52%,
+    rgba(11, 26, 56, 0.48) 100%
+  );
 }
 
 /* Filas alternadas en la tabla de horarios (:nth-child) */
@@ -189,7 +199,13 @@
   animation: slideProgress 6s linear forwards;
 }
 
-.carousel-paused .progress-fill {
+.hero-progress-fill {
+  transform-origin: left;
+  animation: slideProgress 6.5s linear forwards;
+}
+
+.carousel-paused .progress-fill,
+.carousel-paused .hero-progress-fill {
   animation-play-state: paused;
 }
 
@@ -215,6 +231,7 @@
 
   .animate-fade-up,
   .progress-fill,
+  .hero-progress-fill,
   .modal-panel {
     animation: none !important;
   }
