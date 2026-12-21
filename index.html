@@ -3,257 +3,644 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio | Unidad Educativa Urubó</title>
+  <meta name="description" content="Unidad Educativa Privada Urubó en Santa Cruz de la Sierra: formación especializada en Inicial, Primaria y Secundaria, además de programa de apoyo escolar en contraturno.">
+  <meta property="og:title" content="Unidad Educativa Privada Urubó | Inicial, Primaria, Secundaria y Apoyo Escolar">
+  <meta property="og:description" content="Formación especializada con calidad y profesionalidad en Tercer Anillo Externo y Av. Piraí, Santa Cruz de la Sierra.">
+  <meta property="og:type" content="website">
+  <title>Inicio | Unidad Educativa Privada Urubó</title>
   <link rel="icon" type="image/png" href="assets/img/escudo-urubo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("urubo-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body>
-  <header class="header">
-    <div class="container header__inner">
-      <a href="#inicio" class="brand">
+<body class="bg-white text-urubo-ink dark:bg-urubo-navy dark:text-slate-100 antialiased transition-colors duration-200">
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-urubo-blue focus:text-white focus:text-sm focus:font-semibold">
+    Saltar al contenido principal
+  </a>
+
+  <!-- ==================== HEADER Y NAVEGACIÓN ==================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-urubo-navy/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
         <img
           src="assets/img/escudo-urubo.png"
           alt="Escudo de la Unidad Educativa Privada Urubó"
-          class="brand__logo"
+          class="h-12 w-auto object-contain"
           width="352"
           height="420"
         >
-        <span class="brand__text">
-          <span class="brand__title">Urubó</span>
-          <span class="brand__name">Unidad Educativa</span>
+        <span class="flex flex-col leading-tight">
+          <span class="font-display text-lg font-extrabold tracking-tight uppercase text-urubo-blue dark:text-white">Urubó</span>
+          <span class="text-[11px] font-medium text-urubo-muted dark:text-slate-300">Unidad Educativa Privada</span>
         </span>
       </a>
 
-      <nav class="nav" aria-label="Navegación principal">
-        <ul class="nav__list">
-          <li><a href="#inicio" class="nav__link nav__link--active">Inicio</a></li>
-          <li><a href="#propuesta" class="nav__link">Nuestro colegio</a></li>
-          <li><a href="#servicios" class="nav__link">Servicios</a></li>
-          <li><a href="#niveles" class="nav__link">Áreas académicas</a></li>
-          <li><a href="#contactos" class="nav__link">Contactos</a></li>
-        </ul>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700 dark:text-slate-200" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page" class="nav-link font-semibold text-urubo-primary dark:text-urubo-amber">Inicio</a>
+        <a href="nosotros.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Nosotros</a>
+        <a href="servicios.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Servicios</a>
+        <a href="contacto.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Contacto</a>
       </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="themeBtn"
+          type="button"
+          class="cursor-pointer h-9 px-3.5 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+          aria-label="Cambiar entre tema claro y oscuro"
+          aria-pressed="false"
+        >
+          Oscuro
+        </button>
+        <a
+          href="contacto.html"
+          class="hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-full bg-urubo-primary hover:bg-urubo-blue text-white text-xs font-semibold tracking-wide transition"
+        >
+          Inscripciones
+        </a>
+        <button
+          id="navToggle"
+          type="button"
+          class="md:hidden cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center text-base text-urubo-blue dark:text-slate-100 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          ☰
+        </button>
+      </div>
     </div>
+
+    <nav id="mobileNav" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-urubo-navy px-5 py-4" aria-label="Navegación móvil">
+      <ul class="flex flex-col gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+        <li><a href="index.html" aria-current="page" class="block py-2 font-semibold text-urubo-primary dark:text-urubo-amber">Inicio</a></li>
+        <li><a href="nosotros.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Nosotros</a></li>
+        <li><a href="servicios.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Servicios y horarios</a></li>
+        <li><a href="contacto.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Contacto</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main>
-    <section id="inicio" class="hero">
-      <div class="container">
-        <div class="hero__box">
-          <div class="hero__content">
-            <p class="eyebrow">Inicial · Primaria · Secundaria</p>
-            <h1 class="hero__title">Un lugar para aprender, crecer y descubrir.</h1>
-            <p class="hero__text">Conoce nuestra unidad educativa y una propuesta de formación que acompaña cada etapa escolar.</p>
-            <a href="#niveles" class="btn btn--dark">Conocer el colegio</a>
+  <main id="contenido">
+    <!-- ==================== HERO ==================== -->
+    <section class="pt-8 pb-16 sm:pt-12 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="rounded-3xl border border-blue-200/80 dark:border-slate-700/80 bg-gradient-to-br from-urubo-ice via-white to-sky-50 dark:from-urubo-navy-soft dark:via-urubo-navy-soft dark:to-urubo-navy-card p-6 sm:p-10 lg:p-12 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-7 animate-fade-up">
+              <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-4">
+                Inicial · Primaria · Secundaria · Apoyo Escolar
+              </p>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] text-urubo-navy dark:text-white mb-5">
+                Un lugar para aprender, crecer y descubrir.
+              </h1>
+              <p class="text-base sm:text-lg text-urubo-muted dark:text-slate-300 leading-relaxed max-w-xl mb-7">
+                Formación especializada en el nivel Inicial, Primaria y Secundaria con calidad y profesionalidad, complementada con un programa de apoyo y refuerzo escolar en Santa Cruz de la Sierra.
+              </p>
+              <div class="flex flex-wrap items-center gap-3.5">
+                <a
+                  href="servicios.html"
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-urubo-primary hover:bg-urubo-blue text-white text-sm font-semibold shadow-sm transition"
+                >
+                  Ver servicios y horarios <span aria-hidden="true">→</span>
+                </a>
+                <a
+                  href="contacto.html"
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-blue-300 dark:border-slate-600 bg-white dark:bg-urubo-navy text-urubo-blue dark:text-slate-100 hover:border-urubo-primary dark:hover:border-urubo-amber text-sm font-semibold transition"
+                >
+                  Consultar inscripciones
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="overflow-hidden rounded-2xl border border-blue-200/80 dark:border-slate-700 shadow-lg">
+                <img
+                  src="assets/img/hero-colegio.jpg"
+                  alt="Docente presentando una clase frente a estudiantes en el aula de la Unidad Educativa Urubó"
+                  class="w-full h-72 sm:h-80 lg:h-96 object-cover"
+                  width="1200"
+                  height="747"
+                >
+              </div>
+            </div>
           </div>
 
-          <img
-            src="assets/img/hero-colegio.jpg"
-            alt="Docente presentando una clase frente a estudiantes en el aula"
-            class="hero__img"
-            width="1200"
-            height="747"
-          >
+          <!-- Datos clave rápidos -->
+          <div class="mt-8 pt-6 border-t border-blue-200/70 dark:border-slate-700/80 grid grid-cols-2 md:grid-cols-4 gap-5">
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-extrabold text-urubo-blue dark:text-urubo-amber">3 Niveles</p>
+              <p class="text-xs sm:text-sm text-urubo-muted dark:text-slate-300 mt-0.5">Inicial, Primaria y Secundaria</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-extrabold text-urubo-blue dark:text-urubo-amber">Refuerzo</p>
+              <p class="text-xs sm:text-sm text-urubo-muted dark:text-slate-300 mt-0.5">Apoyo escolar en contraturno</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-extrabold text-urubo-blue dark:text-urubo-amber">3.º Anillo</p>
+              <p class="text-xs sm:text-sm text-urubo-muted dark:text-slate-300 mt-0.5">Externo y Av. Piraí, Santa Cruz</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-extrabold text-urubo-blue dark:text-urubo-amber">Directo</p>
+              <p class="text-xs sm:text-sm text-urubo-muted dark:text-slate-300 mt-0.5">Comunicación constante con familias</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="niveles" class="section">
-      <div class="container">
-        <p class="eyebrow">Niveles educativos</p>
-        <h2 class="section__title">Tres etapas. Un camino compartido.</h2>
-        <p class="section__text">Descubre la propuesta de cada nivel educativo.</p>
+    <!-- ==================== SERVICIOS DESTACADOS Y NIVELES ==================== -->
+    <section id="niveles" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+              Propuesta académica y refuerzo
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white">
+              Cuatro etapas pensadas para cada estudiante
+            </h2>
+          </div>
+          <a href="servicios.html" class="text-sm font-semibold text-urubo-primary dark:text-urubo-amber hover:underline underline-offset-4">
+            Ver horarios y tarifas completas →
+          </a>
+        </div>
 
-        <div class="grid-3">
-          <article class="level-card">
-            <span class="level-card__num">01</span>
-            <h3 class="level-card__title">Inicial</h3>
-            <p class="level-card__text">Aprender explorando y jugando.</p>
-            <a href="#" class="btn btn--outline">Explorar Inicial</a>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-urubo-navy-soft p-6 hover:border-urubo-primary dark:hover:border-urubo-amber transition">
+            <span class="text-xs font-bold tracking-wider text-urubo-primary dark:text-urubo-amber mb-4">01 · NIVEL</span>
+            <h3 class="text-xl font-bold text-urubo-navy dark:text-white mb-2">Inicial</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-6">
+              Estimulación temprana, psicomotricidad y primeros hábitos escolares aprendiendo mediante el juego guiado.
+            </p>
+            <a href="servicios.html#inicial" class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-urubo-blue dark:text-urubo-amber hover:underline">
+              Explorar Inicial <span aria-hidden="true">→</span>
+            </a>
           </article>
 
-          <article class="level-card">
-            <span class="level-card__num">02</span>
-            <h3 class="level-card__title">Primaria</h3>
-            <p class="level-card__text">Construir bases para crecer.</p>
-            <a href="#" class="btn btn--outline">Explorar Primaria</a>
+          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-urubo-navy-soft p-6 hover:border-urubo-primary dark:hover:border-urubo-amber transition">
+            <span class="text-xs font-bold tracking-wider text-urubo-primary dark:text-urubo-amber mb-4">02 · NIVEL</span>
+            <h3 class="text-xl font-bold text-urubo-navy dark:text-white mb-2">Primaria</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-6">
+              Bases firmes en comprensión lectora, razonamiento matemático, ciencias y valores para un crecimiento integral.
+            </p>
+            <a href="servicios.html#primaria" class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-urubo-blue dark:text-urubo-amber hover:underline">
+              Explorar Primaria <span aria-hidden="true">→</span>
+            </a>
           </article>
 
-          <article class="level-card">
-            <span class="level-card__num">03</span>
-            <h3 class="level-card__title">Secundaria</h3>
-            <p class="level-card__text">Prepararse para nuevos retos.</p>
-            <a href="#" class="btn btn--outline">Explorar Secundaria</a>
+          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-urubo-navy-soft p-6 hover:border-urubo-primary dark:hover:border-urubo-amber transition">
+            <span class="text-xs font-bold tracking-wider text-urubo-primary dark:text-urubo-amber mb-4">03 · NIVEL</span>
+            <h3 class="text-xl font-bold text-urubo-navy dark:text-white mb-2">Secundaria</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-6">
+              Formación crítica con prácticas de laboratorio, tecnología, investigación y preparación preuniversitaria.
+            </p>
+            <a href="servicios.html#secundaria" class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-urubo-blue dark:text-urubo-amber hover:underline">
+              Explorar Secundaria <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="flex flex-col rounded-2xl border-2 border-urubo-primary/40 dark:border-urubo-amber/40 bg-urubo-ice/70 dark:bg-urubo-navy-card p-6 hover:border-urubo-primary dark:hover:border-urubo-amber transition">
+            <span class="text-xs font-bold tracking-wider text-urubo-gold dark:text-urubo-amber mb-4">04 · CONTRATURNO</span>
+            <h3 class="text-xl font-bold text-urubo-navy dark:text-white mb-2">Apoyo Escolar</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-6">
+              Refuerzo personalizado en Matemáticas, Lenguaje, Ciencias e Inglés para estudiantes de primaria y secundaria.
+            </p>
+            <a href="servicios.html#apoyo" class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-urubo-primary dark:text-urubo-amber hover:underline">
+              Ver materias y precios <span aria-hidden="true">→</span>
+            </a>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="propuesta" class="section section--gray">
-      <div class="container proposal">
-        <img
-          src="assets/img/propuesta-aprendizaje.jpg"
-          alt="Maestra compartiendo una lectura grupal con estudiantes en el aula"
-          class="proposal__img"
-          width="1200"
-          height="798"
-          loading="lazy"
-        >
+    <!-- ==================== VIDEO DE PRESENTACIÓN Y PROPUESTA ==================== -->
+    <section id="propuesta" class="py-16 sm:py-20 bg-slate-50 dark:bg-urubo-navy-soft border-y border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-urubo-navy shadow-md">
+            <!-- Video HTML5 institucional (reemplazar o añadir assets/video/presentacion-urubo.mp4 cuando se grabe el reel oficial) -->
+            <video
+              controls
+              preload="metadata"
+              poster="assets/img/propuesta-aprendizaje.jpg"
+              class="w-full aspect-video object-cover bg-urubo-navy"
+            >
+              <source src="assets/video/presentacion-urubo.mp4" type="video/mp4">
+              Tu navegador no soporta la reproducción de video HTML5. Conoce nuestras actividades en
+              <a href="https://www.tiktok.com/@colegio_urubo" target="_blank" rel="noopener noreferrer" class="underline">TikTok (@colegio_urubo)</a>.
+            </video>
+            <div class="px-4 py-3 bg-urubo-navy text-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span>Presentación audiovisual · Comunidad Educativa Urubó</span>
+              <a
+                href="https://www.tiktok.com/@colegio_urubo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-urubo-amber hover:underline"
+              >
+                Ver reels en TikTok ↗
+              </a>
+            </div>
+          </div>
+        </div>
 
-        <div class="proposal__content">
-          <p class="eyebrow">Propuesta educativa</p>
-          <h2 class="section__title">Primera Práctica</h2>
-          <p class="section__text">Espacio para comunicar los pilares del modelo educativo y su aplicación en la vida escolar.</p>
+        <div class="lg:col-span-6 space-y-5">
+          <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber">
+            Propuesta educativa
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white">
+            Acompañamiento cercano que transforma el aprendizaje
+          </h2>
+          <p class="text-base text-urubo-muted dark:text-slate-300 leading-relaxed">
+            Creemos en una educación ordenada, humana y transparente. Cada estudiante recibe seguimiento continuo de su plantel docente y el respaldo de un programa de refuerzo diseñado para cerrar vacíos académicos a tiempo.
+          </p>
 
-          <ul class="pillars">
-            <li class="pillar">Participación activa</li>
-            <li class="pillar">Acompañamiento docente</li>
-            <li class="pillar">Formación en valores</li>
+          <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <li class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-4 text-sm font-semibold text-urubo-navy dark:text-white">
+              Participación activa en aula
+            </li>
+            <li class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-4 text-sm font-semibold text-urubo-navy dark:text-white">
+              Seguimiento docente cercano
+            </li>
+            <li class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-4 text-sm font-semibold text-urubo-navy dark:text-white">
+              Formación ética y en valores
+            </li>
           </ul>
 
-          <a href="#" class="btn btn--outline">Conocer el modelo educativo</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="servicios" class="section">
-      <div class="container">
-        <p class="eyebrow">Servicios destacados</p>
-        <h2 class="section__title">Cerca de cada estudiante y su familia</h2>
-        <p class="section__text">Categorías de servicio pendientes de definición institucional.</p>
-
-        <div class="grid-3">
-          <article class="service-card">
-            <span class="tag">Pendiente</span>
-            <h3 class="service-card__title">Admisiones</h3>
-            <p class="service-card__text">Información y alcance por confirmar con el colegio.</p>
-          </article>
-
-          <article class="service-card">
-            <span class="tag">Pendiente</span>
-            <h3 class="service-card__title">Servicios educativos</h3>
-            <p class="service-card__text">Información y alcance por confirmar con el colegio.</p>
-          </article>
-
-          <article class="service-card">
-            <span class="tag">Pendiente</span>
-            <h3 class="service-card__title">Atención a familias</h3>
-            <p class="service-card__text">Información y alcance por confirmar con el colegio.</p>
-          </article>
-        </div>
-
-        <a href="#" class="btn btn--outline section__btn">Ver servicios</a>
-      </div>
-    </section>
-
-    <section id="vida-escolar" class="section section--gray">
-      <div class="container">
-        <p class="eyebrow">Vida escolar</p>
-        <h2 class="section__title">Lo que vivimos en comunidad</h2>
-        <p class="section__text">Vista previa editorial. Noticias y fotografías por incorporar.</p>
-
-        <div class="grid-3">
-      
-
-          <article class="news-card">
-            <img
-              src="assets/img/actividad-laboratorio.jpg"
-              alt="Estudiante realizando un experimento científico guiado por su docente"
-              class="news-card__img"
-              width="1200"
-              height="675"
-              loading="lazy"
+          <div class="pt-2">
+            <a
+              href="nosotros.html"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-blue-300 dark:border-slate-600 bg-white dark:bg-urubo-navy text-sm font-semibold text-urubo-blue dark:text-white hover:border-urubo-primary dark:hover:border-urubo-amber transition"
             >
-            <p class="news-card__meta">ACTIVIDADES · Ciencia y práctica</p>
-            <h3 class="news-card__title">Aprendizaje experimental: la teoría cobra vida en el laboratorio</h3>
-            <p class="news-card__text">Acompañados por sus docentes, los alumnos exploran el método científico mediante prácticas guiadas que despiertan su curiosidad y pensamiento analítico.</p>
-          </article>
-           <article class="news-card">
-            <img
-              src="assets/img/comunidad-familias.jpg"
-              alt="Madre y padre acompañando a su hija en sus actividades escolares"
-              class="news-card__img"
-              width="1200"
-              height="800"
-              loading="lazy"
-            >
-            <p class="news-card__meta">COMUNIDAD · Familia y colegio</p>
-            <h3 class="news-card__title">Acompañamiento familiar: pilares en cada etapa escolar</h3>
-            <p class="news-card__text">Promovemos una comunicación cercana entre docentes y padres de familia para respaldar el progreso educativo y emocional de cada estudiante.</p>
-          </article>
-              <article class="news-card">
-            <img
-              src="assets/img/vida-escolar-biblioteca.jpg"
-              alt="Estudiantes estudiando y realizando tareas en la biblioteca escolar"
-              class="news-card__img"
-              width="1200"
-              height="1081"
-              loading="lazy"
-            >
-            <p class="news-card__meta">VIDA ESCOLAR · Hábitos de estudio</p>
-            <h3 class="news-card__title">Fomentando la lectura y la investigación en nuestra biblioteca</h3>
-            <p class="news-card__text">Nuestros estudiantes fortalecen su autonomía académica en un ambiente diseñado para la concentración, la lectura crítica y el trabajo colaborativo.</p>
-          </article>
-
-         
-        </div>
-      </div>
-    </section>
-
-    <section id="admisiones" class="cta-wrap">
-      <div class="container">
-        <div class="cta">
-          <div class="cta__content">
-            <h2 class="cta__title">El siguiente paso empieza con una conversación.</h2>
-            <p class="cta__text">Conoce el espacio de admisiones. Información en preparación.</p>
+              Conocer nuestra historia y equipo <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <a href="#contactos" class="btn btn--light">Consultar admisiones</a>
         </div>
       </div>
     </section>
 
+    <!-- ==================== CARRUSEL DE TESTIMONIOS ==================== -->
+    <section id="testimonios" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+              Voces de nuestra comunidad
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white">
+              Lo que dicen las familias y estudiantes
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="testimonialPrev"
+              type="button"
+              class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+              aria-label="Testimonio anterior"
+            >
+              ←
+            </button>
+            <button
+              id="testimonialNext"
+              type="button"
+              class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+              aria-label="Siguiente testimonio"
+            >
+              →
+            </button>
+            <button
+              id="testimonialPause"
+              type="button"
+              class="cursor-pointer h-10 px-4 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+              aria-pressed="false"
+            >
+              Pausar
+            </button>
+          </div>
+        </div>
+
+        <article id="testimonialsCarousel" class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm">
+          <div class="p-7 sm:p-10" aria-live="polite">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span id="testimonialBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">
+                Madre de familia · Primaria y Apoyo Escolar
+              </span>
+              <span id="testimonialCounter" class="text-xs font-semibold text-slate-500 dark:text-slate-400">1 / 4</span>
+            </div>
+
+            <blockquote id="testimonialQuote" class="text-lg sm:text-2xl font-medium text-urubo-navy dark:text-white leading-relaxed mb-7 max-w-4xl">
+              “Mi hija reforzó Matemáticas y lectura en el turno de apoyo escolar. Los profesores nos informan cada semana su avance y hoy llega con confianza a sus exámenes.”
+            </blockquote>
+
+            <div class="flex items-center gap-3.5">
+              <span id="testimonialInitials" class="w-11 h-11 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-sm inline-flex items-center justify-center" aria-hidden="true">
+                CF
+              </span>
+              <div>
+                <p id="testimonialAuthor" class="text-sm font-bold text-urubo-navy dark:text-white">Sra. Carmen Flores</p>
+                <p id="testimonialRole" class="text-xs text-urubo-muted dark:text-slate-300">Madre de estudiante de 5.º de Primaria</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-700/80 border-t border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-urubo-navy" role="tablist" aria-label="Selector de testimonios">
+            <button data-slide="0" type="button" role="tab" aria-selected="true" class="testimonial-tab cursor-pointer text-left p-4 relative overflow-hidden transition hover:bg-urubo-ice/60 dark:hover:bg-urubo-navy-card">
+              <div class="absolute top-0 left-0 right-0 h-0.5 bg-slate-200 dark:bg-slate-700" aria-hidden="true">
+                <div class="testimonial-bar h-full bg-urubo-primary dark:bg-urubo-amber"></div>
+              </div>
+              <p class="text-[11px] font-bold text-urubo-primary dark:text-urubo-amber">01</p>
+              <p class="text-xs sm:text-sm font-semibold text-urubo-navy dark:text-white mt-0.5">Sra. Carmen Flores</p>
+            </button>
+
+            <button data-slide="1" type="button" role="tab" aria-selected="false" class="testimonial-tab cursor-pointer text-left p-4 relative overflow-hidden transition hover:bg-urubo-ice/60 dark:hover:bg-urubo-navy-card">
+              <div class="absolute top-0 left-0 right-0 h-0.5 bg-slate-200 dark:bg-slate-700" aria-hidden="true">
+                <div class="testimonial-bar h-full bg-urubo-primary dark:bg-urubo-amber"></div>
+              </div>
+              <p class="text-[11px] font-bold text-urubo-primary dark:text-urubo-amber">02</p>
+              <p class="text-xs sm:text-sm font-semibold text-urubo-navy dark:text-white mt-0.5">Sr. Roberto Méndez</p>
+            </button>
+
+            <button data-slide="2" type="button" role="tab" aria-selected="false" class="testimonial-tab cursor-pointer text-left p-4 relative overflow-hidden transition hover:bg-urubo-ice/60 dark:hover:bg-urubo-navy-card">
+              <div class="absolute top-0 left-0 right-0 h-0.5 bg-slate-200 dark:bg-slate-700" aria-hidden="true">
+                <div class="testimonial-bar h-full bg-urubo-primary dark:bg-urubo-amber"></div>
+              </div>
+              <p class="text-[11px] font-bold text-urubo-primary dark:text-urubo-amber">03</p>
+              <p class="text-xs sm:text-sm font-semibold text-urubo-navy dark:text-white mt-0.5">Valeria Justiniano</p>
+            </button>
+
+            <button data-slide="3" type="button" role="tab" aria-selected="false" class="testimonial-tab cursor-pointer text-left p-4 relative overflow-hidden transition hover:bg-urubo-ice/60 dark:hover:bg-urubo-navy-card">
+              <div class="absolute top-0 left-0 right-0 h-0.5 bg-slate-200 dark:bg-slate-700" aria-hidden="true">
+                <div class="testimonial-bar h-full bg-urubo-primary dark:bg-urubo-amber"></div>
+              </div>
+              <p class="text-[11px] font-bold text-urubo-primary dark:text-urubo-amber">04</p>
+              <p class="text-xs sm:text-sm font-semibold text-urubo-navy dark:text-white mt-0.5">Sra. Patricia Vaca</p>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== GALERÍA FILTRABLE CON VISOR MODAL ==================== -->
+    <section id="galeria" class="py-16 sm:py-20 bg-slate-50 dark:bg-urubo-navy-soft border-t border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+              Vida escolar y espacios
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white">
+              Galería de nuestra comunidad
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar galería por categoría">
+            <button type="button" data-filter="todos" aria-pressed="true" class="gallery-filter cursor-pointer px-4 py-2 rounded-full text-xs font-semibold border border-transparent bg-urubo-blue text-white dark:bg-urubo-amber dark:text-urubo-navy transition">
+              Todos
+            </button>
+            <button type="button" data-filter="aulas" aria-pressed="false" class="gallery-filter cursor-pointer px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-urubo-primary transition">
+              Aulas y biblioteca
+            </button>
+            <button type="button" data-filter="laboratorio" aria-pressed="false" class="gallery-filter cursor-pointer px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-urubo-primary transition">
+              Laboratorio
+            </button>
+            <button type="button" data-filter="comunidad" aria-pressed="false" class="gallery-filter cursor-pointer px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-urubo-primary transition">
+              Familias
+            </button>
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <article
+            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy overflow-hidden shadow-sm"
+            data-category="laboratorio"
+            data-label="LABORATORIO · Ciencia y práctica"
+            data-title="Aprendizaje experimental en laboratorio"
+            data-desc="Acompañados por sus docentes, los estudiantes exploran el método científico mediante prácticas guiadas que despiertan su curiosidad y pensamiento analítico."
+          >
+            <button type="button" class="gallery-trigger cursor-pointer block w-full text-left group">
+              <div class="overflow-hidden">
+                <img
+                  src="assets/img/actividad-laboratorio.jpg"
+                  alt="Estudiante realizando un experimento científico guiado por su docente"
+                  class="w-full h-56 object-cover group-hover:scale-105 transition duration-300"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                >
+              </div>
+              <div class="p-5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1.5">Laboratorio · Ciencia y práctica</p>
+                <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-1.5">Aprendizaje experimental en laboratorio</h3>
+                <p class="text-sm text-urubo-muted dark:text-slate-300">Prácticas guiadas que conectan la teoría con experiencias reales. Pulsa para ampliar.</p>
+              </div>
+            </button>
+          </article>
+
+          <article
+            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy overflow-hidden shadow-sm"
+            data-category="comunidad"
+            data-label="COMUNIDAD · Familia y colegio"
+            data-title="Acompañamiento familiar en cada etapa"
+            data-desc="Promovemos una comunicación cercana entre docentes y padres de familia para respaldar el progreso educativo y emocional de cada estudiante."
+          >
+            <button type="button" class="gallery-trigger cursor-pointer block w-full text-left group">
+              <div class="overflow-hidden">
+                <img
+                  src="assets/img/comunidad-familias.jpg"
+                  alt="Madre y padre acompañando a su hija en sus actividades escolares"
+                  class="w-full h-56 object-cover group-hover:scale-105 transition duration-300"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                >
+              </div>
+              <div class="p-5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1.5">Comunidad · Familia y colegio</p>
+                <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-1.5">Acompañamiento familiar en cada etapa</h3>
+                <p class="text-sm text-urubo-muted dark:text-slate-300">Trabajo conjunto entre padres y maestros para sostener el hábito de estudio.</p>
+              </div>
+            </button>
+          </article>
+
+          <article
+            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy overflow-hidden shadow-sm"
+            data-category="aulas"
+            data-label="VIDA ESCOLAR · Hábitos de estudio"
+            data-title="Lectura e investigación en biblioteca"
+            data-desc="Nuestros estudiantes fortalecen su autonomía académica en un ambiente diseñado para la concentración, la lectura crítica y el trabajo colaborativo."
+          >
+            <button type="button" class="gallery-trigger cursor-pointer block w-full text-left group">
+              <div class="overflow-hidden">
+                <img
+                  src="assets/img/vida-escolar-biblioteca.jpg"
+                  alt="Estudiantes estudiando y realizando tareas en la biblioteca escolar"
+                  class="w-full h-56 object-cover group-hover:scale-105 transition duration-300"
+                  width="1200"
+                  height="1081"
+                  loading="lazy"
+                >
+              </div>
+              <div class="p-5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1.5">Aulas · Hábitos de estudio</p>
+                <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-1.5">Lectura e investigación en biblioteca</h3>
+                <p class="text-sm text-urubo-muted dark:text-slate-300">Espacios tranquilos para reforzar lectura crítica, tareas y estudio grupal.</p>
+              </div>
+            </button>
+          </article>
+
+          <article
+            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy overflow-hidden shadow-sm"
+            data-category="aulas"
+            data-label="AULAS · Aprendizaje guiado"
+            data-title="Lectura compartida y atención personalizada"
+            data-desc="Grupos organizados donde cada docente identifica el ritmo de aprendizaje del estudiante y acompaña sus avances diarios."
+          >
+            <button type="button" class="gallery-trigger cursor-pointer block w-full text-left group">
+              <div class="overflow-hidden">
+                <img
+                  src="assets/img/propuesta-aprendizaje.jpg"
+                  alt="Maestra compartiendo una lectura grupal con estudiantes en el aula"
+                  class="w-full h-56 object-cover group-hover:scale-105 transition duration-300"
+                  width="1200"
+                  height="798"
+                  loading="lazy"
+                >
+              </div>
+              <div class="p-5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1.5">Aulas · Aprendizaje guiado</p>
+                <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-1.5">Lectura compartida y atención personalizada</h3>
+                <p class="text-sm text-urubo-muted dark:text-slate-300">Seguimiento cercano en clases regulares y sesiones de refuerzo escolar.</p>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ASIDE / CTA ADMISIONES ==================== -->
+    <aside class="py-16">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="rounded-3xl bg-urubo-blue dark:bg-urubo-navy-card text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-md">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-urubo-amber mb-2">Admisiones e inscripciones abiertas</p>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-3">
+              El siguiente paso empieza con una conversación.
+            </h2>
+            <p class="text-sm sm:text-base text-blue-100 leading-relaxed">
+              Escríbenos por WhatsApp al <strong class="text-white">76848634</strong> o visítanos en Tercer Anillo Externo y Av. Piraí para conocer horarios, cupos y apoyo escolar.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a
+              href="https://wa.me/59176848634?text=Hola%20Unidad%20Educativa%20Privada%20Urub%C3%B3%2C%20deseo%20informaci%C3%B3n%20sobre%20inscripciones."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-bold transition"
+            >
+              Escribir por WhatsApp ↗
+            </a>
+            <a
+              href="contacto.html"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold transition"
+            >
+              Ir a Contacto
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
   </main>
 
-  <footer id="contactos" class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-urubo-navy text-slate-200 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5 space-y-3">
+        <div class="flex items-center gap-3">
           <img
             src="assets/img/escudo-urubo.png"
             alt="Escudo de la Unidad Educativa Privada Urubó"
-            class="footer__logo"
+            class="h-14 w-auto object-contain bg-white rounded-xl p-1.5"
             width="352"
             height="420"
             loading="lazy"
           >
-          <div class="footer__text">
-            <span class="footer__title">Urubó</span>
-            <span class="footer__name">Unidad Educativa</span>
+          <div>
+            <p class="font-display text-lg font-extrabold uppercase text-white">Urubó</p>
+            <p class="text-xs text-sky-300">Unidad Educativa Privada</p>
           </div>
         </div>
-
-        <nav aria-label="Navegación del pie de página">
-          <ul class="footer__nav">
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#propuesta">Nuestro colegio</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#niveles">Áreas académicas</a></li>
-            <li><a href="#contactos">Contactos</a></li>
-          </ul>
-        </nav>
+        <p class="text-sm text-slate-300 max-w-sm leading-relaxed">
+          Formación especializada en Inicial, Primaria, Secundaria y Apoyo Escolar en Santa Cruz de la Sierra.
+        </p>
       </div>
 
-      <div class="footer__contact">
-        <span>Tercer anillo externo y Piraí</span>
-        <span>+591 70000000 &nbsp;·&nbsp; colegiourubo@gmail.com</span>
-      </div>
+      <nav class="md:col-span-3" aria-label="Navegación del pie de página">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-urubo-amber mb-3">Sitio web</h2>
+        <ul class="space-y-2 text-sm text-slate-300">
+          <li><a href="index.html" class="hover:text-white transition">Inicio</a></li>
+          <li><a href="nosotros.html" class="hover:text-white transition">Nosotros</a></li>
+          <li><a href="servicios.html" class="hover:text-white transition">Servicios y horarios</a></li>
+          <li><a href="contacto.html" class="hover:text-white transition">Contacto</a></li>
+        </ul>
+      </nav>
 
-      <p class="footer__note">PROPUESTA DE BAJA FIDELIDAD · Textos e imágenes referenciales, sujetos a validación institucional.</p>
+      <div class="md:col-span-4 space-y-2 text-sm text-slate-300">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-urubo-amber mb-3">Contacto directo</h2>
+        <p>Tercer Anillo Externo y Av. Piraí, Santa Cruz de la Sierra</p>
+        <p>Tel. <a href="tel:+59133646739" class="hover:text-white underline underline-offset-2">(3) 364-6739</a> · WhatsApp <a href="https://wa.me/59176848634" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-2">76848634</a></p>
+        <p><a href="mailto:colegiourubo@gmail.com" class="hover:text-white underline underline-offset-2">colegiourubo@gmail.com</a></p>
+        <div class="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-sky-300">
+          <a href="https://www.instagram.com/colegio_urubo/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram @colegio_urubo ↗</a>
+          <a href="https://www.tiktok.com/@colegio_urubo" target="_blank" rel="noopener noreferrer" class="hover:text-white">TikTok @colegio_urubo ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <p>© <span id="year">2026</span> Unidad Educativa Privada Urubó · Santa Cruz de la Sierra, Bolivia.</p>
+        <p>Proyecto Socioformativo · Diseño Web I (SIS-0140) · ODS 4 y ODS 8</p>
+      </div>
     </div>
   </footer>
 
+  <!-- ==================== MODAL VISOR DE GALERÍA ==================== -->
+  <div
+    id="lightboxModal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm p-4 sm:p-6 items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+  >
+    <div class="modal-panel relative w-full max-w-2xl rounded-2xl bg-white dark:bg-urubo-navy-soft border border-slate-200 dark:border-slate-700 overflow-hidden shadow-2xl">
+      <button
+        id="lightboxClose"
+        type="button"
+        class="cursor-pointer absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center text-sm font-bold"
+        aria-label="Cerrar imagen ampliada"
+      >
+        ✕
+      </button>
+      <img id="lightboxImg" src="assets/img/actividad-laboratorio.jpg" alt="" class="w-full max-h-[60vh] object-cover">
+      <div class="p-6">
+        <p id="lightboxCategory" class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1.5"></p>
+        <h3 id="lightboxTitle" class="text-xl font-bold text-urubo-navy dark:text-white mb-2"></h3>
+        <p id="lightboxDesc" class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/script.js"></script>
 </body>
 </html>

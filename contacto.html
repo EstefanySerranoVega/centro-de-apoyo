@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacta a la Unidad Educativa Privada Urubó en Santa Cruz de la Sierra: formulario de consultas, mapa en Tercer Anillo Externo y Av. Piraí, WhatsApp y redes sociales.">
+  <meta property="og:title" content="Contacto y Ubicación | Unidad Educativa Privada Urubó">
+  <meta property="og:description" content="Escríbenos o visítanos en Tercer Anillo Externo y Av. Piraí, Santa Cruz de la Sierra. Teléfono (3) 364-6739 y WhatsApp 76848634.">
+  <meta property="og:type" content="website">
+  <title>Contacto | Unidad Educativa Privada Urubó</title>
+  <link rel="icon" type="image/png" href="assets/img/escudo-urubo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("urubo-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-white text-urubo-ink dark:bg-urubo-navy dark:text-slate-100 antialiased transition-colors duration-200">
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-urubo-blue focus:text-white focus:text-sm focus:font-semibold">
+    Saltar al contenido principal
+  </a>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-urubo-navy/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <img
+          src="assets/img/escudo-urubo.png"
+          alt="Escudo de la Unidad Educativa Privada Urubó"
+          class="h-12 w-auto object-contain"
+          width="352"
+          height="420"
+        >
+        <span class="flex flex-col leading-tight">
+          <span class="font-display text-lg font-extrabold tracking-tight uppercase text-urubo-blue dark:text-white">Urubó</span>
+          <span class="text-[11px] font-medium text-urubo-muted dark:text-slate-300">Unidad Educativa Privada</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700 dark:text-slate-200" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Inicio</a>
+        <a href="nosotros.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Nosotros</a>
+        <a href="servicios.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Servicios</a>
+        <a href="contacto.html" aria-current="page" class="nav-link font-semibold text-urubo-primary dark:text-urubo-amber">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="themeBtn"
+          type="button"
+          class="cursor-pointer h-9 px-3.5 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+          aria-label="Cambiar entre tema claro y oscuro"
+          aria-pressed="false"
+        >
+          Oscuro
+        </button>
+        <a
+          href="https://wa.me/59176848634"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-full bg-urubo-primary hover:bg-urubo-blue text-white text-xs font-semibold tracking-wide transition"
+        >
+          WhatsApp ↗
+        </a>
+        <button
+          id="navToggle"
+          type="button"
+          class="md:hidden cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center text-base text-urubo-blue dark:text-slate-100 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-urubo-navy px-5 py-4" aria-label="Navegación móvil">
+      <ul class="flex flex-col gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+        <li><a href="index.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Inicio</a></li>
+        <li><a href="nosotros.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Nosotros</a></li>
+        <li><a href="servicios.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Servicios y horarios</a></li>
+        <li><a href="contacto.html" aria-current="page" class="block py-2 font-semibold text-urubo-primary dark:text-urubo-amber">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- ==================== CABECERA DE PÁGINA ==================== -->
+    <section class="py-14 sm:py-16 bg-urubo-ice/70 dark:bg-urubo-navy-soft border-b border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+          Atención a familias
+        </p>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-urubo-navy dark:text-white mb-4">
+          Contacto y ubicación
+        </h1>
+        <p class="text-base sm:text-lg text-urubo-muted dark:text-slate-300 max-w-2xl">
+          Escríbenos para coordinar una visita al colegio, consultar cupos disponibles o inscribir a tu hijo en el programa de apoyo escolar.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== FORMULARIO + CANALES DIRECTOS ==================== -->
+    <section class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft p-6 sm:p-8 shadow-sm">
+          <h2 class="text-2xl font-bold text-urubo-navy dark:text-white mb-2">Envíanos tu consulta</h2>
+          <p class="text-sm text-urubo-muted dark:text-slate-300 mb-6">
+            Todos los campos marcados con asterisco (*) son obligatorios y cuentan con validación HTML5 y accesible.
+          </p>
+
+          <form id="contactForm" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="form-field">
+                <label for="nombre" class="block text-sm font-semibold text-urubo-navy dark:text-slate-200 mb-1.5">Nombre completo *</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  autocomplete="name"
+                  required
+                  minlength="2"
+                  placeholder="Ej. Laura Vargas"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-urubo-navy text-sm text-urubo-ink dark:text-white"
+                >
+                <span class="form-error block mt-1.5 text-xs font-medium text-red-700 dark:text-red-400" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="correo" class="block text-sm font-semibold text-urubo-navy dark:text-slate-200 mb-1.5">Correo electrónico *</label>
+                <input
+                  type="email"
+                  id="correo"
+                  name="correo"
+                  autocomplete="email"
+                  required
+                  placeholder="familia@correo.com"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-urubo-navy text-sm text-urubo-ink dark:text-white"
+                >
+                <span class="form-error block mt-1.5 text-xs font-medium text-red-700 dark:text-red-400" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="form-field">
+                <label for="telefono" class="block text-sm font-semibold text-urubo-navy dark:text-slate-200 mb-1.5">Teléfono / WhatsApp *</label>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  autocomplete="tel"
+                  required
+                  pattern="[0-9+\-\s()]{7,18}"
+                  placeholder="Ej. 76848634"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-urubo-navy text-sm text-urubo-ink dark:text-white"
+                >
+                <span class="form-error block mt-1.5 text-xs font-medium text-red-700 dark:text-red-400" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="nivel" class="block text-sm font-semibold text-urubo-navy dark:text-slate-200 mb-1.5">Nivel o servicio de interés *</label>
+                <select
+                  id="nivel"
+                  name="nivel"
+                  required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-urubo-navy text-sm text-urubo-ink dark:text-white"
+                >
+                  <option value="">Selecciona una opción</option>
+                  <option value="Nivel Inicial">Nivel Inicial</option>
+                  <option value="Nivel Primaria">Nivel Primaria</option>
+                  <option value="Nivel Secundaria">Nivel Secundaria</option>
+                  <option value="Programa de Apoyo Escolar">Programa de Apoyo Escolar</option>
+                  <option value="Consulta general">Consulta general / Visita</option>
+                </select>
+                <span class="form-error block mt-1.5 text-xs font-medium text-red-700 dark:text-red-400" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="mensaje" class="block text-sm font-semibold text-urubo-navy dark:text-slate-200 mb-1.5">Mensaje *</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="5"
+                required
+                minlength="10"
+                placeholder="Cuéntanos el grado de tu hijo, turno preferido o materias en las que necesita apoyo..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-urubo-navy text-sm text-urubo-ink dark:text-white"
+              ></textarea>
+              <span class="form-error block mt-1.5 text-xs font-medium text-red-700 dark:text-red-400" aria-live="polite"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="submit"
+                class="cursor-pointer px-7 py-3.5 rounded-xl bg-urubo-primary hover:bg-urubo-blue text-white text-sm font-semibold transition"
+              >
+                Enviar consulta
+              </button>
+              <a
+                href="https://wa.me/59176848634?text=Hola%20Unidad%20Educativa%20Privada%20Urub%C3%B3%2C%20tengo%20una%20consulta."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center px-5 py-3.5 rounded-xl border border-blue-300 dark:border-slate-600 text-sm font-semibold text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+              >
+                Escribir por WhatsApp ↗
+              </a>
+            </div>
+
+            <p id="formStatus" class="text-sm font-medium" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <aside class="lg:col-span-5 space-y-6">
+          <div class="rounded-2xl border border-blue-200/80 dark:border-slate-700 bg-urubo-ice/60 dark:bg-urubo-navy-soft p-6 sm:p-7 space-y-5">
+            <h2 class="text-2xl font-bold text-urubo-navy dark:text-white">Canales de atención</h2>
+            <dl class="space-y-4 text-sm">
+              <div class="pb-4 border-b border-blue-200/70 dark:border-slate-700">
+                <dt class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1">Dirección</dt>
+                <dd class="font-medium text-urubo-navy dark:text-white">Tercer Anillo Externo y Av. Piraí, Santa Cruz de la Sierra, Bolivia</dd>
+              </div>
+              <div class="pb-4 border-b border-blue-200/70 dark:border-slate-700">
+                <dt class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1">Teléfonos y WhatsApp</dt>
+                <dd class="space-y-1">
+                  <p>WhatsApp principal: <a href="https://wa.me/59176848634" target="_blank" rel="noopener noreferrer" class="font-semibold text-urubo-blue dark:text-white hover:underline">+591 76848634</a></p>
+                  <p>WhatsApp admisiones: <a href="https://wa.me/59170292735" target="_blank" rel="noopener noreferrer" class="font-semibold text-urubo-blue dark:text-white hover:underline">+591 70292735</a></p>
+                  <p>Teléfono fijo: <a href="tel:+59133646739" class="font-semibold text-urubo-blue dark:text-white hover:underline">(3) 364-6739</a></p>
+                </dd>
+              </div>
+              <div class="pb-4 border-b border-blue-200/70 dark:border-slate-700">
+                <dt class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1">Correo y horarios de secretaría</dt>
+                <dd class="space-y-1">
+                  <p><a href="mailto:colegiourubo@gmail.com" class="font-semibold text-urubo-blue dark:text-white hover:underline">colegiourubo@gmail.com</a></p>
+                  <p class="text-urubo-muted dark:text-slate-300">Lunes a Viernes: 08:00 – 17:30 · Sábados: 08:30 – 12:00</p>
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Redes sociales oficiales</dt>
+                <dd class="flex flex-wrap gap-2.5">
+                  <a
+                    href="https://www.instagram.com/colegio_urubo/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center px-3.5 py-2 rounded-lg bg-white dark:bg-urubo-navy border border-slate-200 dark:border-slate-700 text-xs font-semibold text-urubo-navy dark:text-white hover:border-urubo-primary transition"
+                  >
+                    Instagram @colegio_urubo ↗
+                  </a>
+                  <a
+                    href="https://www.tiktok.com/@colegio_urubo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center px-3.5 py-2 rounded-lg bg-white dark:bg-urubo-navy border border-slate-200 dark:border-slate-700 text-xs font-semibold text-urubo-navy dark:text-white hover:border-urubo-primary transition"
+                  >
+                    TikTok @colegio_urubo ↗
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== MAPA EMBEBIDO DE GOOGLE MAPS ==================== -->
+    <section id="ubicacion" class="py-16 bg-slate-50 dark:bg-urubo-navy-soft border-t border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-2">
+              Cómo llegar
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-urubo-navy dark:text-white">
+              Encuéntranos en Tercer Anillo Externo y Av. Piraí
+            </h2>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Tercer+Anillo+Externo+y+Av.+Pirai,+Santa+Cruz+de+la+Sierra,+Bolivia"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-semibold text-urubo-primary dark:text-urubo-amber hover:underline"
+          >
+            Abrir en Google Maps ↗
+          </a>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm bg-white dark:bg-urubo-navy">
+          <iframe
+            title="Mapa de ubicación de la Unidad Educativa Privada Urubó en Tercer Anillo Externo y Av. Piraí, Santa Cruz de la Sierra"
+            src="https://maps.google.com/maps?q=Tercer+Anillo+Externo+y+Av.+Pirai,+Santa+Cruz+de+la+Sierra,+Bolivia&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+            class="w-full h-80 sm:h-96 border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-urubo-navy text-slate-200 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5 space-y-3">
+        <div class="flex items-center gap-3">
+          <img
+            src="assets/img/escudo-urubo.png"
+            alt="Escudo de la Unidad Educativa Privada Urubó"
+            class="h-14 w-auto object-contain bg-white rounded-xl p-1.5"
+            width="352"
+            height="420"
+            loading="lazy"
+          >
+          <div>
+            <p class="font-display text-lg font-extrabold uppercase text-white">Urubó</p>
+            <p class="text-xs text-sky-300">Unidad Educativa Privada</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-300 max-w-sm leading-relaxed">
+          Formación especializada en Inicial, Primaria, Secundaria y Apoyo Escolar en Santa Cruz de la Sierra.
+        </p>
+      </div>
+
+      <nav class="md:col-span-3" aria-label="Navegación del pie de página">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-urubo-amber mb-3">Sitio web</h2>
+        <ul class="space-y-2 text-sm text-slate-300">
+          <li><a href="index.html" class="hover:text-white transition">Inicio</a></li>
+          <li><a href="nosotros.html" class="hover:text-white transition">Nosotros</a></li>
+          <li><a href="servicios.html" class="hover:text-white transition">Servicios y horarios</a></li>
+          <li><a href="contacto.html" class="hover:text-white transition">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="md:col-span-4 space-y-2 text-sm text-slate-300">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-urubo-amber mb-3">Contacto directo</h2>
+        <p>Tercer Anillo Externo y Av. Piraí, Santa Cruz de la Sierra</p>
+        <p>Tel. <a href="tel:+59133646739" class="hover:text-white underline underline-offset-2">(3) 364-6739</a> · WhatsApp <a href="https://wa.me/59176848634" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-2">76848634</a></p>
+        <p><a href="mailto:colegiourubo@gmail.com" class="hover:text-white underline underline-offset-2">colegiourubo@gmail.com</a></p>
+        <div class="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-sky-300">
+          <a href="https://www.instagram.com/colegio_urubo/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram @colegio_urubo ↗</a>
+          <a href="https://www.tiktok.com/@colegio_urubo" target="_blank" rel="noopener noreferrer" class="hover:text-white">TikTok @colegio_urubo ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <p>© <span id="year">2026</span> Unidad Educativa Privada Urubó · Santa Cruz de la Sierra, Bolivia.</p>
+        <p>Proyecto Socioformativo · Diseño Web I (SIS-0140) · ODS 4 y ODS 8</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

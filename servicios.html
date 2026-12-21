@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Servicios educativos, materias de apoyo escolar (Matemáticas, Lenguaje, Ciencias, Inglés), horarios y tarifas transparentes de la Unidad Educativa Privada Urubó.">
+  <meta property="og:title" content="Servicios, Horarios y Tarifas | Unidad Educativa Privada Urubó">
+  <meta property="og:description" content="Conoce los niveles Inicial, Primaria, Secundaria, programa de apoyo escolar en contraturno, horarios y mensualidades.">
+  <meta property="og:type" content="website">
+  <title>Servicios y Horarios | Unidad Educativa Privada Urubó</title>
+  <link rel="icon" type="image/png" href="assets/img/escudo-urubo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("urubo-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-white text-urubo-ink dark:bg-urubo-navy dark:text-slate-100 antialiased transition-colors duration-200">
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-urubo-blue focus:text-white focus:text-sm focus:font-semibold">
+    Saltar al contenido principal
+  </a>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-urubo-navy/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <img
+          src="assets/img/escudo-urubo.png"
+          alt="Escudo de la Unidad Educativa Privada Urubó"
+          class="h-12 w-auto object-contain"
+          width="352"
+          height="420"
+        >
+        <span class="flex flex-col leading-tight">
+          <span class="font-display text-lg font-extrabold tracking-tight uppercase text-urubo-blue dark:text-white">Urubó</span>
+          <span class="text-[11px] font-medium text-urubo-muted dark:text-slate-300">Unidad Educativa Privada</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700 dark:text-slate-200" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Inicio</a>
+        <a href="nosotros.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Nosotros</a>
+        <a href="servicios.html" aria-current="page" class="nav-link font-semibold text-urubo-primary dark:text-urubo-amber">Servicios</a>
+        <a href="contacto.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="themeBtn"
+          type="button"
+          class="cursor-pointer h-9 px-3.5 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+          aria-label="Cambiar entre tema claro y oscuro"
+          aria-pressed="false"
+        >
+          Oscuro
+        </button>
+        <button
+          type="button"
+          data-open-enroll="Consulta general de inscripción"
+          class="hidden sm:inline-flex cursor-pointer items-center justify-center h-9 px-4 rounded-full bg-urubo-primary hover:bg-urubo-blue text-white text-xs font-semibold tracking-wide transition"
+        >
+          Preinscribirme
+        </button>
+        <button
+          id="navToggle"
+          type="button"
+          class="md:hidden cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center text-base text-urubo-blue dark:text-slate-100 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-urubo-navy px-5 py-4" aria-label="Navegación móvil">
+      <ul class="flex flex-col gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+        <li><a href="index.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Inicio</a></li>
+        <li><a href="nosotros.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Nosotros</a></li>
+        <li><a href="servicios.html" aria-current="page" class="block py-2 font-semibold text-urubo-primary dark:text-urubo-amber">Servicios y horarios</a></li>
+        <li><a href="contacto.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- ==================== CABECERA DE PÁGINA ==================== -->
+    <section class="py-14 sm:py-16 bg-urubo-ice/70 dark:bg-urubo-navy-soft border-b border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+          Oferta educativa y refuerzo escolar
+        </p>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-urubo-navy dark:text-white mb-4">
+          Servicios, materias, horarios y tarifas
+        </h1>
+        <p class="text-base sm:text-lg text-urubo-muted dark:text-slate-300 max-w-2xl mb-6">
+          Información clara y transparente para que las familias elijan el nivel escolar o el programa de apoyo académico más adecuado para sus hijos.
+        </p>
+
+        <div class="flex flex-wrap gap-2.5 text-xs font-semibold">
+          <a href="#niveles-detalle" class="px-4 py-2 rounded-full bg-white dark:bg-urubo-navy border border-slate-200 dark:border-slate-700 hover:border-urubo-primary transition">Niveles escolares</a>
+          <a href="#apoyo" class="px-4 py-2 rounded-full bg-white dark:bg-urubo-navy border border-slate-200 dark:border-slate-700 hover:border-urubo-primary transition">Materias de apoyo</a>
+          <a href="#horarios" class="px-4 py-2 rounded-full bg-white dark:bg-urubo-navy border border-slate-200 dark:border-slate-700 hover:border-urubo-primary transition">Horarios</a>
+          <a href="#tarifas" class="px-4 py-2 rounded-full bg-white dark:bg-urubo-navy border border-slate-200 dark:border-slate-700 hover:border-urubo-primary transition">Planes y tarifas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NIVELES ESCOLARES ==================== -->
+    <section id="niveles-detalle" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+          Educación regular
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white mb-10">
+          Niveles de formación escolar
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <article id="inicial" class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-7 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Nivel 01 · 4 a 5 años</span>
+            <h3 class="text-2xl font-bold text-urubo-navy dark:text-white mb-3">Educación Inicial</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+              Primera y segunda sección orientadas al desarrollo socioemocional, lenguaje oral, psicomotricidad fina y curiosidad temprana en un ambiente seguro.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-6">
+              <li>• Estimulación cognitiva y juego pedagógico</li>
+              <li>• Iniciación a la lectoescritura y números</li>
+              <li>• Expresión artística, música y psicomotricidad</li>
+            </ul>
+            <button
+              type="button"
+              data-open-enroll="Nivel Inicial (1.ª / 2.ª Sección)"
+              class="mt-auto cursor-pointer w-full py-3 rounded-xl border border-blue-300 dark:border-slate-600 text-sm font-semibold text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+            >
+              Consultar cupo en Inicial
+            </button>
+          </article>
+
+          <article id="primaria" class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-7 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Nivel 02 · 1.º a 6.º</span>
+            <h3 class="text-2xl font-bold text-urubo-navy dark:text-white mb-3">Educación Primaria</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+              Construcción sólida en lectura comprensiva, cálculo matemático, ciencias naturales y hábitos de responsabilidad académica.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-6">
+              <li>• Matemáticas aplicadas y resolución de problemas</li>
+              <li>• Lenguaje, ortografía y comprensión lectora</li>
+              <li>• Inglés escolar, ciencias y educación en valores</li>
+            </ul>
+            <button
+              type="button"
+              data-open-enroll="Nivel Primaria (1.º a 6.º)"
+              class="mt-auto cursor-pointer w-full py-3 rounded-xl border border-blue-300 dark:border-slate-600 text-sm font-semibold text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+            >
+              Consultar cupo en Primaria
+            </button>
+          </article>
+
+          <article id="secundaria" class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-7 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Nivel 03 · 1.º a 6.º</span>
+            <h3 class="text-2xl font-bold text-urubo-navy dark:text-white mb-3">Educación Secundaria</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-5">
+              Pensamiento analítico, prácticas experimentales de laboratorio, investigación y preparación para estudios superiores.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-6">
+              <li>• Álgebra, geometría, trigonometría y cálculo base</li>
+              <li>• Prácticas guiadas de Física, Química y Biología</li>
+              <li>• Redacción académica, inglés y orientación vocacional</li>
+            </ul>
+            <button
+              type="button"
+              data-open-enroll="Nivel Secundaria (1.º a 6.º)"
+              class="mt-auto cursor-pointer w-full py-3 rounded-xl border border-blue-300 dark:border-slate-600 text-sm font-semibold text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+            >
+              Consultar cupo en Secundaria
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROGRAMA DE APOYO ESCOLAR (MATERIAS) ==================== -->
+    <section id="apoyo" class="py-16 sm:py-20 bg-slate-50 dark:bg-urubo-navy-soft border-y border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+          Centro de apoyo y nivelación
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white mb-3">
+          Materias de refuerzo escolar en contraturno
+        </h2>
+        <p class="text-base text-urubo-muted dark:text-slate-300 max-w-2xl mb-10">
+          Abierto tanto a estudiantes de la Unidad Educativa Urubó como a alumnos de la zona que requieran nivelación personalizada por áreas.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6">
+            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber mb-3">Primaria y Secundaria</span>
+            <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Matemáticas</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed">
+              Aritmética, fracciones, álgebra, ecuaciones, funciones y resolución paso a paso de prácticos y exámenes.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6">
+            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber mb-3">Inicial y Primaria</span>
+            <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Lenguaje y Lectoescritura</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed">
+              Fluidez lectora, comprensión de textos, ortografía, caligrafía y expresión escrita estructurada.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6">
+            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber mb-3">Secundaria</span>
+            <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Física y Química</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed">
+              Cinemática, dinámica, estequiometría, nomenclatura y ejercicios guiados con enfoque práctico.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6">
+            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber mb-3">Primaria y Secundaria</span>
+            <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Ciencias Naturales y Sociales</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed">
+              Resúmenes visuales, mapas conceptuales y preparación de exposiciones escolares y ferias científicas.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6">
+            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber mb-3">Todos los niveles</span>
+            <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Inglés Escolar</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed">
+              Vocabulario, gramática esencial, lectura comprensiva y práctica oral para reforzar la materia escolar.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6">
+            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber mb-3">Contraturno diario</span>
+            <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Acompañamiento de Tareas</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed">
+              Espacio supervisado en biblioteca para cumplir tareas diarias, organizar cuadernos y fortalecer autonomía.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HORARIOS ==================== -->
+    <section id="horarios" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+          Organización semanal
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white mb-8">
+          Horarios de clases y apoyo escolar
+        </h2>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <table class="schedule-table w-full text-left border-collapse text-sm">
+            <caption class="sr-only">Horarios de atención por nivel educativo y programa de apoyo escolar</caption>
+            <thead class="bg-urubo-blue text-white text-xs uppercase tracking-wider">
+              <tr>
+                <th scope="col" class="px-5 py-4 font-semibold">Nivel / Programa</th>
+                <th scope="col" class="px-5 py-4 font-semibold">Días</th>
+                <th scope="col" class="px-5 py-4 font-semibold">Turno Mañana</th>
+                <th scope="col" class="px-5 py-4 font-semibold">Turno Tarde</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700/80 text-slate-700 dark:text-slate-200">
+              <tr>
+                <td class="px-5 py-4 font-semibold text-urubo-navy dark:text-white">Educación Inicial</td>
+                <td class="px-5 py-4">Lunes a Viernes</td>
+                <td class="px-5 py-4">08:00 – 12:00</td>
+                <td class="px-5 py-4">14:00 – 17:30</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-semibold text-urubo-navy dark:text-white">Educación Primaria</td>
+                <td class="px-5 py-4">Lunes a Viernes</td>
+                <td class="px-5 py-4">07:30 – 12:30</td>
+                <td class="px-5 py-4">13:30 – 18:00</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-semibold text-urubo-navy dark:text-white">Educación Secundaria</td>
+                <td class="px-5 py-4">Lunes a Viernes</td>
+                <td class="px-5 py-4">07:30 – 13:00</td>
+                <td class="px-5 py-4">13:30 – 18:30</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-semibold text-urubo-navy dark:text-white">Apoyo Escolar (Contraturno)</td>
+                <td class="px-5 py-4">Lunes a Viernes</td>
+                <td class="px-5 py-4">09:00 – 11:30</td>
+                <td class="px-5 py-4">15:00 – 18:00</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-semibold text-urubo-navy dark:text-white">Refuerzo Intensivo (Exámenes)</td>
+                <td class="px-5 py-4">Sábados</td>
+                <td class="px-5 py-4">08:30 – 11:30</td>
+                <td class="px-5 py-4">Según coordinación</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLANES, TARIFAS Y REQUISITOS ==================== -->
+    <section id="tarifas" class="py-16 sm:py-20 bg-slate-50 dark:bg-urubo-navy-soft border-t border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8">
+          <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+            Transparencia para familias
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white mb-3">
+            Planes y tarifas referenciales
+          </h2>
+          <p class="text-sm text-urubo-muted dark:text-slate-300 mb-8">
+            Valores expresados en Bolivianos (Bs.). Consulta en secretaría por descuentos para hermanos y matrícula anticipada.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6">
+              <p class="text-xs font-bold uppercase text-urubo-primary dark:text-urubo-amber mb-2">Apoyo por materia</p>
+              <h3 class="text-xl font-bold text-urubo-navy dark:text-white">Plan Refuerzo</h3>
+              <p class="mt-3 mb-4"><span class="font-display text-3xl font-extrabold text-urubo-blue dark:text-white">Bs. 220</span> <span class="text-xs text-urubo-muted dark:text-slate-400">/ mes</span></p>
+              <ul class="space-y-2 text-xs text-urubo-muted dark:text-slate-300 mb-6">
+                <li>• 3 sesiones semanales (1.5 h)</li>
+                <li>• 1 o 2 materias prioritarias</li>
+                <li>• Reporte mensual a padres</li>
+              </ul>
+              <button
+                type="button"
+                data-open-enroll="Plan Refuerzo por materia (Bs. 220/mes)"
+                class="mt-auto cursor-pointer w-full py-2.5 rounded-xl border border-blue-300 dark:border-slate-600 text-xs font-bold uppercase tracking-wider text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+              >
+                Solicitar cupo
+              </button>
+            </article>
+
+            <article class="flex flex-col rounded-2xl border-2 border-urubo-primary dark:border-urubo-amber bg-white dark:bg-urubo-navy p-6 shadow-md">
+              <p class="text-xs font-bold uppercase text-urubo-gold dark:text-urubo-amber mb-2">Más elegido</p>
+              <h3 class="text-xl font-bold text-urubo-navy dark:text-white">Apoyo Integral</h3>
+              <p class="mt-3 mb-4"><span class="font-display text-3xl font-extrabold text-urubo-blue dark:text-white">Bs. 350</span> <span class="text-xs text-urubo-muted dark:text-slate-400">/ mes</span></p>
+              <ul class="space-y-2 text-xs text-urubo-muted dark:text-slate-300 mb-6">
+                <li>• Lunes a viernes en contraturno</li>
+                <li>• Todas las materias + tareas</li>
+                <li>• Simulacros previos a exámenes</li>
+              </ul>
+              <button
+                type="button"
+                data-open-enroll="Plan Apoyo Integral diario (Bs. 350/mes)"
+                class="mt-auto cursor-pointer w-full py-2.5 rounded-xl bg-urubo-primary hover:bg-urubo-blue text-white text-xs font-bold uppercase tracking-wider transition"
+              >
+                Solicitar cupo
+              </button>
+            </article>
+
+            <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6">
+              <p class="text-xs font-bold uppercase text-urubo-primary dark:text-urubo-amber mb-2">Escolaridad regular</p>
+              <h3 class="text-xl font-bold text-urubo-navy dark:text-white">Colegio Urubó</h3>
+              <p class="mt-3 mb-4"><span class="font-display text-2xl font-extrabold text-urubo-blue dark:text-white">Bs. 480–590</span> <span class="text-xs text-urubo-muted dark:text-slate-400">/ mes</span></p>
+              <ul class="space-y-2 text-xs text-urubo-muted dark:text-slate-300 mb-6">
+                <li>• Inicial, Primaria o Secundaria</li>
+                <li>• Laboratorio y biblioteca escolar</li>
+                <li>• Descuento en apoyo escolar</li>
+              </ul>
+              <button
+                type="button"
+                data-open-enroll="Escolaridad Regular Unidad Educativa Urubó"
+                class="mt-auto cursor-pointer w-full py-2.5 rounded-xl border border-blue-300 dark:border-slate-600 text-xs font-bold uppercase tracking-wider text-urubo-blue dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+              >
+                Consultar pensión
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 rounded-2xl border border-blue-200/80 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 sm:p-7 space-y-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber">Requisitos básicos</p>
+          <h3 class="text-xl font-bold text-urubo-navy dark:text-white">¿Cómo inscribirse?</h3>
+          <ul class="space-y-2.5 text-sm text-urubo-muted dark:text-slate-300">
+            <li>1. Fotocopia de cédula de identidad del estudiante y del padre/madre o tutor.</li>
+            <li>2. Libreta escolar de la última gestión (para escolaridad regular).</li>
+            <li>3. Entrevista breve de diagnóstico para ubicar el grupo de apoyo ideal.</li>
+          </ul>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-700 text-xs text-urubo-muted dark:text-slate-300 space-y-1">
+            <p><strong class="text-urubo-navy dark:text-white">Secretaría:</strong> Lunes a Viernes, 08:00 – 17:30</p>
+            <p><strong class="text-urubo-navy dark:text-white">WhatsApp:</strong> +591 76848634</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-urubo-navy text-slate-200 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5 space-y-3">
+        <div class="flex items-center gap-3">
+          <img
+            src="assets/img/escudo-urubo.png"
+            alt="Escudo de la Unidad Educativa Privada Urubó"
+            class="h-14 w-auto object-contain bg-white rounded-xl p-1.5"
+            width="352"
+            height="420"
+            loading="lazy"
+          >
+          <div>
+            <p class="font-display text-lg font-extrabold uppercase text-white">Urubó</p>
+            <p class="text-xs text-sky-300">Unidad Educativa Privada</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-300 max-w-sm leading-relaxed">
+          Formación especializada en Inicial, Primaria, Secundaria y Apoyo Escolar en Santa Cruz de la Sierra.
+        </p>
+      </div>
+
+      <nav class="md:col-span-3" aria-label="Navegación del pie de página">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-urubo-amber mb-3">Sitio web</h2>
+        <ul class="space-y-2 text-sm text-slate-300">
+          <li><a href="index.html" class="hover:text-white transition">Inicio</a></li>
+          <li><a href="nosotros.html" class="hover:text-white transition">Nosotros</a></li>
+          <li><a href="servicios.html" class="hover:text-white transition">Servicios y horarios</a></li>
+          <li><a href="contacto.html" class="hover:text-white transition">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="md:col-span-4 space-y-2 text-sm text-slate-300">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-urubo-amber mb-3">Contacto directo</h2>
+        <p>Tercer Anillo Externo y Av. Piraí, Santa Cruz de la Sierra</p>
+        <p>Tel. <a href="tel:+59133646739" class="hover:text-white underline underline-offset-2">(3) 364-6739</a> · WhatsApp <a href="https://wa.me/59176848634" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-2">76848634</a></p>
+        <p><a href="mailto:colegiourubo@gmail.com" class="hover:text-white underline underline-offset-2">colegiourubo@gmail.com</a></p>
+        <div class="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-sky-300">
+          <a href="https://www.instagram.com/colegio_urubo/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram @colegio_urubo ↗</a>
+          <a href="https://www.tiktok.com/@colegio_urubo" target="_blank" rel="noopener noreferrer" class="hover:text-white">TikTok @colegio_urubo ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <p>© <span id="year">2026</span> Unidad Educativa Privada Urubó · Santa Cruz de la Sierra, Bolivia.</p>
+        <p>Proyecto Socioformativo · Diseño Web I (SIS-0140) · ODS 4 y ODS 8</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE PREINSCRIPCIÓN ==================== -->
+  <div
+    id="enrollModal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm p-4 sm:p-6 items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="enrollModalTitle"
+  >
+    <div class="modal-panel relative w-full max-w-lg rounded-2xl bg-white dark:bg-urubo-navy-soft border border-slate-200 dark:border-slate-700 p-6 sm:p-7 shadow-2xl">
+      <button
+        id="enrollClose"
+        type="button"
+        class="cursor-pointer absolute top-4 right-4 w-9 h-9 rounded-full border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-urubo-navy-card flex items-center justify-center text-sm font-bold"
+        aria-label="Cerrar ventana de preinscripción"
+      >
+        ✕
+      </button>
+
+      <p class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1.5">Solicitud de cupo</p>
+      <h2 id="enrollModalTitle" class="text-2xl font-bold text-urubo-navy dark:text-white mb-2">Preinscripción rápida</h2>
+      <p class="text-xs text-urubo-muted dark:text-slate-300 mb-5">
+        Completa estos datos y se abrirá WhatsApp directo con secretaría para confirmar disponibilidad y entrevista.
+      </p>
+
+      <form id="enrollForm" class="space-y-4" novalidate>
+        <div>
+          <label for="enrollName" class="block text-xs font-semibold text-urubo-navy dark:text-slate-200 mb-1">Nombre del padre, madre o tutor</label>
+          <input type="text" id="enrollName" name="enrollName" required minlength="2" placeholder="Ej. María Fernández" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-urubo-navy text-sm text-urubo-ink dark:text-white">
+        </div>
+
+        <div>
+          <label for="enrollPhone" class="block text-xs font-semibold text-urubo-navy dark:text-slate-200 mb-1">Teléfono / WhatsApp</label>
+          <input type="tel" id="enrollPhone" name="enrollPhone" required placeholder="Ej. 76848634" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-urubo-navy text-sm text-urubo-ink dark:text-white">
+        </div>
+
+        <div>
+          <label for="enrollProgram" class="block text-xs font-semibold text-urubo-navy dark:text-slate-200 mb-1">Nivel o programa de interés</label>
+          <input type="text" id="enrollProgram" name="enrollProgram" readonly class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-urubo-ice/60 dark:bg-urubo-navy-card text-sm font-semibold text-urubo-blue dark:text-urubo-amber">
+        </div>
+
+        <div>
+          <label for="enrollShift" class="block text-xs font-semibold text-urubo-navy dark:text-slate-200 mb-1">Turno preferido</label>
+          <select id="enrollShift" name="enrollShift" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-urubo-navy text-sm text-urubo-ink dark:text-white">
+            <option value="Mañana">Turno Mañana</option>
+            <option value="Tarde">Turno Tarde</option>
+            <option value="Contraturno / Sábados">Contraturno o Sábados</option>
+          </select>
+        </div>
+
+        <button type="submit" class="cursor-pointer w-full py-3 rounded-xl bg-urubo-primary hover:bg-urubo-blue text-white text-sm font-semibold transition">
+          Enviar consulta por WhatsApp ↗
+        </button>
+        <p id="enrollStatus" class="text-xs font-medium text-urubo-blue dark:text-urubo-amber" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

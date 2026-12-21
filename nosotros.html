@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce la historia, misión, visión y equipo docente de la Unidad Educativa Privada Urubó en Santa Cruz de la Sierra.">
+  <meta property="og:title" content="Nosotros | Unidad Educativa Privada Urubó">
+  <meta property="og:description" content="Historia institucional, misión, visión, valores y plantel docente comprometido con la educación de calidad en Santa Cruz.">
+  <meta property="og:type" content="website">
+  <title>Nosotros | Unidad Educativa Privada Urubó</title>
+  <link rel="icon" type="image/png" href="assets/img/escudo-urubo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("urubo-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-white text-urubo-ink dark:bg-urubo-navy dark:text-slate-100 antialiased transition-colors duration-200">
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-urubo-blue focus:text-white focus:text-sm focus:font-semibold">
+    Saltar al contenido principal
+  </a>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-urubo-navy/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <img
+          src="assets/img/escudo-urubo.png"
+          alt="Escudo de la Unidad Educativa Privada Urubó"
+          class="h-12 w-auto object-contain"
+          width="352"
+          height="420"
+        >
+        <span class="flex flex-col leading-tight">
+          <span class="font-display text-lg font-extrabold tracking-tight uppercase text-urubo-blue dark:text-white">Urubó</span>
+          <span class="text-[11px] font-medium text-urubo-muted dark:text-slate-300">Unidad Educativa Privada</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700 dark:text-slate-200" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Inicio</a>
+        <a href="nosotros.html" aria-current="page" class="nav-link font-semibold text-urubo-primary dark:text-urubo-amber">Nosotros</a>
+        <a href="servicios.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Servicios</a>
+        <a href="contacto.html" class="nav-link hover:text-urubo-primary dark:hover:text-urubo-amber transition">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="themeBtn"
+          type="button"
+          class="cursor-pointer h-9 px-3.5 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+          aria-label="Cambiar entre tema claro y oscuro"
+          aria-pressed="false"
+        >
+          Oscuro
+        </button>
+        <a
+          href="contacto.html"
+          class="hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-full bg-urubo-primary hover:bg-urubo-blue text-white text-xs font-semibold tracking-wide transition"
+        >
+          Inscripciones
+        </a>
+        <button
+          id="navToggle"
+          type="button"
+          class="md:hidden cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center text-base text-urubo-blue dark:text-slate-100 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-urubo-navy px-5 py-4" aria-label="Navegación móvil">
+      <ul class="flex flex-col gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+        <li><a href="index.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Inicio</a></li>
+        <li><a href="nosotros.html" aria-current="page" class="block py-2 font-semibold text-urubo-primary dark:text-urubo-amber">Nosotros</a></li>
+        <li><a href="servicios.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Servicios y horarios</a></li>
+        <li><a href="contacto.html" class="block py-2 hover:text-urubo-primary dark:hover:text-urubo-amber">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- ==================== CABECERA DE PÁGINA ==================== -->
+    <section class="py-14 sm:py-16 bg-urubo-ice/70 dark:bg-urubo-navy-soft border-b border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+          Identidad institucional
+        </p>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-urubo-navy dark:text-white mb-4">
+          Nuestro colegio y equipo docente
+        </h1>
+        <p class="text-base sm:text-lg text-urubo-muted dark:text-slate-300 max-w-2xl leading-relaxed">
+          Conoce quiénes acompañan la formación diaria de tus hijos en la Unidad Educativa Privada Urubó y cómo integramos el apoyo escolar para fortalecer cada etapa educativa.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== HISTORIA + TIMELINE ==================== -->
+    <section class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-5">
+          <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber">
+            Historia del centro
+          </p>
+          <h2 class="text-3xl font-bold tracking-tight text-urubo-navy dark:text-white">
+            Compromiso educativo al servicio de las familias cruceñas
+          </h2>
+          <p class="text-base text-urubo-muted dark:text-slate-300 leading-relaxed">
+            La Unidad Educativa Privada Urubó nació en la zona del Tercer Anillo Externo y Av. Piraí con la vocación de brindar una formación cercana, disciplinada y accesible para las familias de Santa Cruz de la Sierra.
+          </p>
+          <p class="text-base text-urubo-muted dark:text-slate-300 leading-relaxed">
+            A lo largo de los años, además de consolidar los niveles de Inicial, Primaria y Secundaria, incorporamos espacios de refuerzo y nivelación en contraturno para que ningún estudiante se quede atrás en materias fundamentales como Matemáticas, Lenguaje y Ciencias.
+          </p>
+
+          <ol class="mt-6 border-l-2 border-blue-200 dark:border-slate-700 ml-2 space-y-6 pt-2">
+            <li class="timeline-item">
+              <p class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber">Etapa Fundacional</p>
+              <h3 class="text-base font-bold text-urubo-navy dark:text-white mt-0.5">Apertura de aulas en Inicial y Primaria</h3>
+              <p class="text-sm text-urubo-muted dark:text-slate-300 mt-1">Inicio de labores con grupos reducidos y acompañamiento cercano a las familias del barrio.</p>
+            </li>
+            <li class="timeline-item">
+              <p class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber">Consolidación Académica</p>
+              <h3 class="text-base font-bold text-urubo-navy dark:text-white mt-0.5">Nivel Secundaria y Laboratorio Escolar</h3>
+              <p class="text-sm text-urubo-muted dark:text-slate-300 mt-1">Ampliación hacia la formación secundaria con prácticas científicas, biblioteca y orientación vocacional.</p>
+            </li>
+            <li class="timeline-item">
+              <p class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber">Actualidad · Transformación Digital</p>
+              <h3 class="text-base font-bold text-urubo-navy dark:text-white mt-0.5">Programa de Apoyo Escolar y Presencia Web</h3>
+              <p class="text-sm text-urubo-muted dark:text-slate-300 mt-1">Integración de refuerzo en contraturno y un portal transparente con horarios, servicios y contacto directo.</p>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="lg:col-span-5 space-y-6">
+          <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <img
+              src="assets/img/comunidad-familias.jpg"
+              alt="Padres de familia acompañando el proceso escolar de sus hijos"
+              class="w-full h-64 object-cover"
+              width="1200"
+              height="800"
+            >
+          </div>
+
+          <div class="rounded-2xl border border-blue-200/80 dark:border-slate-700 bg-urubo-ice/60 dark:bg-urubo-navy-soft p-6 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber">Impacto social · ODS 4 y ODS 8</p>
+            <h3 class="text-lg font-bold text-urubo-navy dark:text-white">Formalización y transparencia digital</h3>
+            <p class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed">
+              Publicar información clara sobre materias, horarios y plantel docente fortalece el acceso a una educación inclusiva de calidad (<strong>ODS 4</strong>) y respalda la sostenibilidad y empleo digno de los educadores locales (<strong>ODS 8</strong>).
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== MISIÓN, VISIÓN Y VALORES ==================== -->
+    <section class="py-16 sm:py-20 bg-slate-50 dark:bg-urubo-navy-soft border-y border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Propósito</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-urubo-navy dark:text-white mb-3">Misión</h2>
+            <p class="text-sm sm:text-base text-urubo-muted dark:text-slate-300 leading-relaxed">
+              Brindar formación especializada en los niveles Inicial, Primaria y Secundaria, junto con apoyo escolar oportuno, desarrollando competencias académicas, autonomía y valores humanos con calidad y profesionalidad.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-2">Proyección</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-urubo-navy dark:text-white mb-3">Visión</h2>
+            <p class="text-sm sm:text-base text-urubo-muted dark:text-slate-300 leading-relaxed">
+              Consolidarnos como una unidad educativa referente en Santa Cruz de la Sierra por la cercanía con las familias, la mejora continua de nuestros docentes y la preparación integral de estudiantes listos para los retos del futuro.
+            </p>
+          </article>
+        </div>
+
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-urubo-navy dark:text-white mb-6">Nuestros pilares y valores</h2>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-5">
+              <dt class="font-display font-bold text-lg text-urubo-blue dark:text-urubo-amber mb-1.5">Calidad</dt>
+              <dd class="text-sm text-urubo-muted dark:text-slate-300">Planificación pedagógica actualizada y evaluación continua de aprendizajes.</dd>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-5">
+              <dt class="font-display font-bold text-lg text-urubo-blue dark:text-urubo-amber mb-1.5">Profesionalidad</dt>
+              <dd class="text-sm text-urubo-muted dark:text-slate-300">Docentes comprometidos con la puntualidad, la ética y el trato respetuoso.</dd>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-5">
+              <dt class="font-display font-bold text-lg text-urubo-blue dark:text-urubo-amber mb-1.5">Cercanía</dt>
+              <dd class="text-sm text-urubo-muted dark:text-slate-300">Puertas abiertas para conversar con padres y madres sobre cada avance.</dd>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-5">
+              <dt class="font-display font-bold text-lg text-urubo-blue dark:text-urubo-amber mb-1.5">Inclusión</dt>
+              <dd class="text-sm text-urubo-muted dark:text-slate-300">Refuerzo escolar para respetar el ritmo individual de cada estudiante.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EQUIPO DOCENTE ==================== -->
+    <section id="equipo" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <p class="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-urubo-primary dark:text-urubo-amber mb-3">
+          Plantel educativo
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-urubo-navy dark:text-white mb-3">
+          Equipo docente y coordinación
+        </h2>
+        <p class="text-base text-urubo-muted dark:text-slate-300 max-w-2xl mb-10">
+          Profesionales dedicados a guiar la formación académica regular y las sesiones de refuerzo escolar en cada área.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm">
+            <img
+              src="assets/img/hero-colegio.jpg"
+              alt="Docente dirigiendo la clase en la Unidad Educativa Urubó"
+              class="w-full h-44 object-cover object-top"
+              width="1200"
+              height="747"
+              loading="lazy"
+            >
+            <div class="p-5">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1">Dirección Académica</span>
+              <h3 class="text-lg font-bold text-urubo-navy dark:text-white">Lic. Claudia Mendoza</h3>
+              <p class="text-sm text-urubo-muted dark:text-slate-300 mt-2 leading-relaxed">
+                Coordinación pedagógica, seguimiento institucional y vinculación permanente con las familias.
+              </p>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm">
+            <img
+              src="assets/img/propuesta-aprendizaje.jpg"
+              alt="Docente de nivel Inicial y Primaria acompañando lectura escolar"
+              class="w-full h-44 object-cover object-top"
+              width="1200"
+              height="798"
+              loading="lazy"
+            >
+            <div class="p-5">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1">Inicial y Primaria</span>
+              <h3 class="text-lg font-bold text-urubo-navy dark:text-white">Prof. Mariana Rojas</h3>
+              <p class="text-sm text-urubo-muted dark:text-slate-300 mt-2 leading-relaxed">
+                Especialista en lectoescritura inicial, comprensión lectora y desarrollo de hábitos de estudio.
+              </p>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm">
+            <img
+              src="assets/img/actividad-laboratorio.jpg"
+              alt="Docente guiando práctica experimental de Ciencias y Laboratorio"
+              class="w-full h-44 object-cover object-top"
+              width="1200"
+              height="675"
+              loading="lazy"
+            >
+            <div class="p-5">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1">Ciencias y Laboratorio</span>
+              <h3 class="text-lg font-bold text-urubo-navy dark:text-white">Ing. Carlos Salvatierra</h3>
+              <p class="text-sm text-urubo-muted dark:text-slate-300 mt-2 leading-relaxed">
+                Docente de Física, Química y Biología; líder del refuerzo en ciencias exactas para Secundaria.
+              </p>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm">
+            <img
+              src="assets/img/vida-escolar-biblioteca.jpg"
+              alt="Tutoría de Matemáticas, Inglés y Técnicas de Estudio en biblioteca"
+              class="w-full h-44 object-cover object-top"
+              width="1200"
+              height="1081"
+              loading="lazy"
+            >
+            <div class="p-5">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-1">Matemáticas y Apoyo</span>
+              <h3 class="text-lg font-bold text-urubo-navy dark:text-white">Prof. Diego Justiniano</h3>
+              <p class="text-sm text-urubo-muted dark:text-slate-300 mt-2 leading-relaxed">
+                Acompañamiento en Matemáticas, nivelación de tareas y preparación para evaluaciones trimestrales.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-urubo-navy text-slate-200 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5 space-y-3">
+        <div class="flex items-center gap-3">
+          <img
+            src="assets/img/escudo-urubo.png"
+            alt="Escudo de la Unidad Educativa Privada Urubó"
+            class="h-14 w-auto object-contain bg-white rounded-xl p-1.5"
+            width="352"
+            height="420"
+            loading="lazy"
+          >
+          <div>
+            <p class="font-display text-lg font-extrabold uppercase text-white">Urubó</p>
+            <p class="text-xs text-sky-300">Unidad Educativa Privada</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-300 max-w-sm leading-relaxed">
+          Formación especializada en Inicial, Primaria, Secundaria y Apoyo Escolar en Santa Cruz de la Sierra.
+        </p>
+      </div>
+
+      <nav class="md:col-span-3" aria-label="Navegación del pie de página">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-urubo-amber mb-3">Sitio web</h2>
+        <ul class="space-y-2 text-sm text-slate-300">
+          <li><a href="index.html" class="hover:text-white transition">Inicio</a></li>
+          <li><a href="nosotros.html" class="hover:text-white transition">Nosotros</a></li>
+          <li><a href="servicios.html" class="hover:text-white transition">Servicios y horarios</a></li>
+          <li><a href="contacto.html" class="hover:text-white transition">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="md:col-span-4 space-y-2 text-sm text-slate-300">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-urubo-amber mb-3">Contacto directo</h2>
+        <p>Tercer Anillo Externo y Av. Piraí, Santa Cruz de la Sierra</p>
+        <p>Tel. <a href="tel:+59133646739" class="hover:text-white underline underline-offset-2">(3) 364-6739</a> · WhatsApp <a href="https://wa.me/59176848634" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-2">76848634</a></p>
+        <p><a href="mailto:colegiourubo@gmail.com" class="hover:text-white underline underline-offset-2">colegiourubo@gmail.com</a></p>
+        <div class="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-sky-300">
+          <a href="https://www.instagram.com/colegio_urubo/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram @colegio_urubo ↗</a>
+          <a href="https://www.tiktok.com/@colegio_urubo" target="_blank" rel="noopener noreferrer" class="hover:text-white">TikTok @colegio_urubo ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <p>© <span id="year">2026</span> Unidad Educativa Privada Urubó · Santa Cruz de la Sierra, Bolivia.</p>
+        <p>Proyecto Socioformativo · Diseño Web I (SIS-0140) · ODS 4 y ODS 8</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
