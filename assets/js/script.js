@@ -377,14 +377,18 @@ async function saveConsultationToDB(record) {
 
   try {
     const endpoint = `${cfg.url.replace(/\/$/, "")}/rest/v1/${cfg.table || "consultas"}`;
+    const headers = {
+      apikey: cfg.anonKey,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal"
+    };
+    if (cfg.anonKey.startsWith("eyJ")) {
+      headers.Authorization = `Bearer ${cfg.anonKey}`;
+    }
+
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        apikey: cfg.anonKey,
-        Authorization: `Bearer ${cfg.anonKey}`,
-        "Content-Type": "application/json",
-        Prefer: "return=representation"
-      },
+      headers,
       body: JSON.stringify(record)
     });
 
