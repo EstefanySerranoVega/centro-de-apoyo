@@ -5,6 +5,7 @@
    circulares, galería filtrable con visor, modal de preinscripción y
    conexión a base de datos Supabase (PostgreSQL) con respaldo local + WhatsApp. */
 
+// Configuración general de contacto, almacenamiento local y preferencias de movimiento
 const URUBO_WHATSAPP = "59176848634";
 const URUBO_EMAIL = "colegiourubo@gmail.com";
 const LOCAL_DB_KEY = "urubo_consultas_demo";
