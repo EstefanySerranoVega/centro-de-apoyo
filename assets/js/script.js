@@ -1,9 +1,3 @@
-/* Unidad Educativa Privada Urubó — Comportamiento modular (4 páginas)
-   Incluye: año dinámico, tema claro/oscuro con SVG, menú móvil accesible,
-   carruseles interactivos (Swiper.js: Hero Ken Burns, Coverflow 3D y
-   Testimonios Multi-Card), contadores animados, reveal on scroll, modal de
-   circulares, galería filtrable con visor, modal de preinscripción y
-   conexión a base de datos Supabase (PostgreSQL) con respaldo local + WhatsApp. */
 
 const URUBO_WHATSAPP = "59176848634";
 const URUBO_EMAIL = "colegiourubo@gmail.com";
@@ -12,17 +6,11 @@ const prefersReducedMotion =
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ==========================================================================
-   1. AÑO AUTOMÁTICO EN EL PIE DE PÁGINA
-   ========================================================================== */
 const yearEl = document.getElementById("year");
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
-/* ==========================================================================
-   2. TEMA CLARO / OSCURO (SOLO ÍCONO SVG + PERSISTENCIA localStorage)
-   ========================================================================== */
 const root = document.documentElement;
 const themeBtn = document.getElementById("themeBtn");
 
@@ -51,9 +39,6 @@ if (themeBtn) {
   syncThemeBtn();
 }
 
-/* ==========================================================================
-   3. MENÚ MÓVIL RESPONSIVE Y ACCESIBLE
-   ========================================================================== */
 const navToggle = document.getElementById("navToggle");
 const mobileNav = document.getElementById("mobileNav");
 
@@ -82,11 +67,7 @@ if (navToggle && mobileNav) {
   });
 }
 
-/* ==========================================================================
-   4. CARRUSELES INTERACTIVOS INFINITOS Y AUTOMÁTICOS (SWIPER.JS)
-   ========================================================================== */
 if (typeof Swiper !== "undefined") {
-  /* 4A. Hero Editorial con Recortes (Crossfade infinito automático) */
   const heroEl = document.querySelector(".hero-swiper");
   if (heroEl) {
     new Swiper(heroEl, {
@@ -110,7 +91,6 @@ if (typeof Swiper !== "undefined") {
     });
   }
 
-  /* 4B. Carrusel 3D Coverflow Infinito con Movimiento Automático (Niveles y Áreas) */
   const coverflowEl = document.querySelector(".coverflow-swiper");
   if (coverflowEl) {
     new Swiper(coverflowEl, {
@@ -153,7 +133,6 @@ if (typeof Swiper !== "undefined") {
     });
   }
 
-  /* 4C. Carrusel Multi-Card Infinito de Testimonios */
   const testimonialsEl = document.querySelector(".testimonials-swiper");
   if (testimonialsEl) {
     new Swiper(testimonialsEl, {
@@ -186,9 +165,6 @@ if (typeof Swiper !== "undefined") {
   }
 }
 
-/* ==========================================================================
-   5. CIFRAS ANIMADAS Y REVEAL ON SCROLL (IntersectionObserver)
-   ========================================================================== */
 const revealEls = document.querySelectorAll(".reveal");
 if (revealEls.length > 0) {
   if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
@@ -254,9 +230,6 @@ if (counterEls.length > 0) {
   }
 }
 
-/* ==========================================================================
-   6. MODAL DE NOVEDADES Y CIRCULARES (index.html)
-   ========================================================================== */
 const circularModal = document.getElementById("circularModal");
 if (circularModal) {
   const cTag = document.getElementById("circularTag");
@@ -300,9 +273,6 @@ if (circularModal) {
   });
 }
 
-/* ==========================================================================
-   7. GALERÍA FILTRABLE + MODAL VISOR (index.html)
-   ========================================================================== */
 const filterButtons = document.querySelectorAll(".gallery-filter");
 const galleryCards = document.querySelectorAll(".gallery-item");
 const lightboxModal = document.getElementById("lightboxModal");
@@ -376,9 +346,6 @@ if (lightboxModal) {
   });
 }
 
-/* ==========================================================================
-   8. CONEXIÓN A BASE DE DATOS SUPABASE (PostgreSQL) + RESPALDO LOCAL
-   ========================================================================== */
 function getLocalConsultations() {
   try {
     return JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || "[]");
@@ -485,9 +452,6 @@ function renderRecentConsultations() {
   });
 }
 
-/* ==========================================================================
-   9. MODAL DE PREINSCRIPCIÓN / CONSULTA DE CUPO (servicios.html)
-   ========================================================================== */
 const enrollModal = document.getElementById("enrollModal");
 
 if (enrollModal) {
@@ -578,9 +542,6 @@ if (enrollModal) {
   }
 }
 
-/* ==========================================================================
-   10. VALIDACIÓN ACCESIBLE + GUARDADO EN BD DEL FORMULARIO (contacto.html)
-   ========================================================================== */
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
