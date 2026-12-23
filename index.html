@@ -29,7 +29,6 @@
     Saltar al contenido principal
   </a>
 
-  <!-- ==================== FRANJA SUPERIOR INSTITUCIONAL ==================== -->
   <div class="bg-urubo-navy text-slate-200 border-b border-white/10 text-xs">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -52,7 +51,6 @@
     </div>
   </div>
 
-  <!-- ==================== HEADER Y NAVEGACIÓN ==================== -->
   <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-urubo-navy/95 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3 shrink-0">
@@ -95,7 +93,7 @@
 
         <a
           href="contacto.html"
-          class="hidden sm:inline-flex items-center justify-center h-10 px-5 rounded-full bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-xs font-extrabold uppercase tracking-wide transition shadow-sm"
+          class="hidden sm:inline-flex items-center justify-center h-10 px-5 rounded-md bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-xs font-extrabold uppercase tracking-wide transition shadow-sm"
         >
           Admisiones
         </a>
@@ -103,7 +101,7 @@
         <button
           id="navToggle"
           type="button"
-          class="md:hidden cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center text-base text-urubo-blue dark:text-slate-100 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
+          class="md:hidden cursor-pointer w-10 h-10 rounded-md border border-slate-300 dark:border-slate-700 flex items-center justify-center text-base text-urubo-blue dark:text-slate-100 hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition"
           aria-label="Abrir menú"
           aria-expanded="false"
           aria-controls="mobileNav"
@@ -124,46 +122,20 @@
   </header>
 
   <main id="contenido">
-    <!-- ==================== CARRUSEL 1: HERO EDITORIAL CON PERSONAS SIN FONDO Y FORMAS SVG ==================== -->
     <section class="relative bg-white dark:bg-urubo-navy bg-notebook-grid overflow-hidden border-b border-slate-200/80 dark:border-slate-800" aria-label="Banners principales de portada">
       <div class="swiper hero-swiper">
         <div class="swiper-wrapper">
 
-          <!-- SLIDE 1: ADMISIONES 2026 (3 estudiantes recortados sin fondo + ondas azul y celeste) -->
           <div class="swiper-slide relative overflow-hidden">
-            <!-- Forma orgánica superior izquierda -->
             <svg class="pointer-events-none absolute -top-6 -left-6 w-44 sm:w-56 text-urubo-primary dark:text-urubo-primary/80" viewBox="0 0 220 150" fill="none" aria-hidden="true">
               <path d="M-20 30 C20 115, 75 120, 95 55 C112 0, 155 10, 195 65" stroke="currentColor" stroke-width="34" stroke-linecap="round"></path>
             </svg>
-            <!-- Forma orgánica inferior izquierda -->
             <svg class="pointer-events-none absolute bottom-0 left-3 sm:left-8 w-28 sm:w-36 text-sky-400/90 dark:text-sky-500/70" viewBox="0 0 160 120" fill="currentColor" aria-hidden="true">
               <path d="M12 120 V42 C12 20, 42 18, 52 38 L68 68 C74 80, 86 80, 92 68 L108 38 C118 18, 148 20, 148 42 V120 Z"></path>
             </svg>
 
-            <!-- Objetos escolares flotantes SVG (cuaderno y lápiz) -->
-            <svg class="pointer-events-none hidden lg:block animate-float-slow absolute top-12 left-[42%] w-12 h-12 text-urubo-amber" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect x="12" y="10" width="38" height="44" rx="6" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="3"></rect>
-              <path d="M22 10v44M28 22h14M28 31h14M28 40h9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
-            </svg>
-            <svg class="pointer-events-none hidden md:block animate-float-delayed absolute bottom-20 left-[38%] w-10 h-10 text-urubo-sky" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M14 48 L46 16 L54 24 L22 56 L10 58 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="3" stroke-linejoin="round"></path>
-              <path d="M39 23 L47 31" stroke="currentColor" stroke-width="3"></path>
-            </svg>
-
             <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-12 pb-0">
-              <!-- Sello institucional superior derecho -->
-              <div class="flex justify-end mb-4 lg:mb-0">
-                <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/90 dark:bg-urubo-navy-soft/90 border border-slate-200 dark:border-slate-700 shadow-sm backdrop-blur-sm">
-                  <img src="assets/img/escudo-urubo.png" alt="Escudo Urubó" class="h-9 w-auto object-contain" width="352" height="420">
-                  <div class="text-left leading-tight">
-                    <p class="font-display text-xs font-extrabold uppercase tracking-wide text-urubo-navy dark:text-white">U.E. Privada Urubó</p>
-                    <p class="text-[10px] font-semibold text-urubo-muted dark:text-sky-300">Pampa de la Isla · Santa Cruz</p>
-                  </div>
-                </div>
-              </div>
-
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end min-h-[470px] sm:min-h-[500px]">
-                <!-- Texto editorial izquierdo -->
                 <div class="lg:col-span-5 pb-12 lg:pb-20 hero-slide-content">
                   <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.05] text-slate-700 dark:text-slate-100 mb-4">
                     Activa tu<br>
@@ -174,16 +146,15 @@
                     Formación especializada en <strong>Inicial, Primaria y Secundaria</strong> con calidad, profesionalidad y apoyo escolar en contraturno.
                   </p>
                   <div class="flex flex-wrap items-center gap-3">
-                    <a href="contacto.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-urubo-primary hover:bg-urubo-blue text-white text-sm font-extrabold shadow-lg shadow-blue-600/25 transition">
+                    <a href="contacto.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-urubo-primary hover:bg-urubo-blue text-white text-sm font-extrabold shadow-lg shadow-blue-600/25 transition">
                       Admisiones 2026 <span aria-hidden="true">→</span>
                     </a>
-                    <a href="servicios.html" class="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full border border-slate-300 dark:border-slate-600 bg-white/85 dark:bg-urubo-navy-soft text-urubo-navy dark:text-white text-xs font-bold uppercase tracking-wider hover:border-urubo-primary transition">
+                    <a href="servicios.html" class="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white/85 dark:bg-urubo-navy-soft text-urubo-navy dark:text-white text-xs font-bold uppercase tracking-wider hover:border-urubo-primary transition">
                       Ver horarios
                     </a>
                   </div>
                 </div>
 
-                <!-- Estudiantes recortados SIN FONDO sobre forma orgánica azul -->
                 <div class="lg:col-span-7 relative flex items-end justify-center lg:justify-end">
                   <svg class="pointer-events-none absolute bottom-0 right-0 w-[108%] max-w-[680px] text-urubo-primary dark:text-urubo-blue" viewBox="0 0 700 390" fill="currentColor" aria-hidden="true">
                     <path d="M22 390 C15 260, 120 155, 250 185 C330 205, 365 95, 470 70 C575 45, 650 135, 695 95 L700 390 Z"></path>
@@ -200,7 +171,6 @@
             </div>
           </div>
 
-          <!-- SLIDE 2: APOYO ESCOLAR (Docente + estudiante recortados sin fondo + ondas celeste y dorado) -->
           <div class="swiper-slide relative overflow-hidden">
             <svg class="pointer-events-none absolute -top-6 -left-6 w-44 sm:w-56 text-urubo-amber" viewBox="0 0 220 150" fill="none" aria-hidden="true">
               <path d="M-20 30 C20 115, 75 120, 95 55 C112 0, 155 10, 195 65" stroke="currentColor" stroke-width="34" stroke-linecap="round"></path>
@@ -209,22 +179,7 @@
               <path d="M12 120 V42 C12 20, 42 18, 52 38 L68 68 C74 80, 86 80, 92 68 L108 38 C118 18, 148 20, 148 42 V120 Z"></path>
             </svg>
 
-            <!-- Regla y escuadra escolar flotante SVG -->
-            <svg class="pointer-events-none hidden lg:block animate-float-slow absolute top-14 left-[44%] w-12 h-12 text-urubo-primary dark:text-sky-400" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M12 52 L12 12 L52 52 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="3" stroke-linejoin="round"></path>
-              <path d="M21 43 L21 31 L33 43 Z" stroke="currentColor" stroke-width="2.5"></path>
-            </svg>
-
             <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-12 pb-0">
-              <div class="flex justify-end mb-4 lg:mb-0">
-                <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/90 dark:bg-urubo-navy-soft/90 border border-slate-200 dark:border-slate-700 shadow-sm backdrop-blur-sm">
-                  <span class="w-8 h-8 rounded-full bg-urubo-amber text-urubo-navy font-display font-extrabold text-xs flex items-center justify-center" aria-hidden="true">★</span>
-                  <div class="text-left leading-tight">
-                    <p class="font-display text-xs font-extrabold uppercase tracking-wide text-urubo-navy dark:text-white">Centro de Apoyo Escolar</p>
-                    <p class="text-[10px] font-semibold text-urubo-muted dark:text-sky-300">Planes claros desde Bs. 220/mes</p>
-                  </div>
-                </div>
-              </div>
 
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end min-h-[470px] sm:min-h-[500px]">
                 <div class="lg:col-span-5 pb-12 lg:pb-20 hero-slide-content">
@@ -237,10 +192,10 @@
                     Matemáticas, Lenguaje, Física, Química e Inglés en contraturno y sábados, con reportes semanales para padres de familia.
                   </p>
                   <div class="flex flex-wrap items-center gap-3">
-                    <a href="servicios.html#apoyo" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-extrabold shadow-lg transition">
+                    <a href="servicios.html#apoyo" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-extrabold shadow-lg transition">
                       Ver materias y tarifas <span aria-hidden="true">→</span>
                     </a>
-                    <a href="servicios.html#horarios" class="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full border border-slate-300 dark:border-slate-600 bg-white/85 dark:bg-urubo-navy-soft text-urubo-navy dark:text-white text-xs font-bold uppercase tracking-wider hover:border-urubo-primary transition">
+                    <a href="servicios.html#horarios" class="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white/85 dark:bg-urubo-navy-soft text-urubo-navy dark:text-white text-xs font-bold uppercase tracking-wider hover:border-urubo-primary transition">
                       Turnos
                     </a>
                   </div>
@@ -263,7 +218,6 @@
             </div>
           </div>
 
-          <!-- SLIDE 3: CIENCIA Y SECUNDARIA (2 estudiantes recortados sin fondo + ondas azul marino y dorado) -->
           <div class="swiper-slide relative overflow-hidden">
             <svg class="pointer-events-none absolute -top-6 -left-6 w-44 sm:w-56 text-sky-500" viewBox="0 0 220 150" fill="none" aria-hidden="true">
               <path d="M-20 30 C20 115, 75 120, 95 55 C112 0, 155 10, 195 65" stroke="currentColor" stroke-width="34" stroke-linecap="round"></path>
@@ -272,24 +226,7 @@
               <path d="M12 120 V42 C12 20, 42 18, 52 38 L68 68 C74 80, 86 80, 92 68 L108 38 C118 18, 148 20, 148 42 V120 Z"></path>
             </svg>
 
-            <!-- Átomo científico flotante SVG -->
-            <svg class="pointer-events-none hidden lg:block animate-float-slow absolute top-14 left-[43%] w-12 h-12 text-urubo-blue dark:text-urubo-amber" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <ellipse cx="32" cy="32" rx="22" ry="9" stroke="currentColor" stroke-width="2.5"></ellipse>
-              <ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(60 32 32)" stroke="currentColor" stroke-width="2.5"></ellipse>
-              <ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(120 32 32)" stroke="currentColor" stroke-width="2.5"></ellipse>
-              <circle cx="32" cy="32" r="4" fill="currentColor"></circle>
-            </svg>
-
             <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-12 pb-0">
-              <div class="flex justify-end mb-4 lg:mb-0">
-                <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/90 dark:bg-urubo-navy-soft/90 border border-slate-200 dark:border-slate-700 shadow-sm backdrop-blur-sm">
-                  <span class="w-8 h-8 rounded-full bg-urubo-blue text-white font-display font-extrabold text-xs flex items-center justify-center" aria-hidden="true">⚗</span>
-                  <div class="text-left leading-tight">
-                    <p class="font-display text-xs font-extrabold uppercase tracking-wide text-urubo-navy dark:text-white">Ciencia y Tecnología</p>
-                    <p class="text-[10px] font-semibold text-urubo-muted dark:text-sky-300">Laboratorio y biblioteca escolar</p>
-                  </div>
-                </div>
-              </div>
 
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end min-h-[470px] sm:min-h-[500px]">
                 <div class="lg:col-span-5 pb-12 lg:pb-20 hero-slide-content">
@@ -302,10 +239,10 @@
                     Prácticas experimentales, pensamiento crítico, tecnología y acompañamiento vocacional para preparar a nuestros jóvenes para la universidad.
                   </p>
                   <div class="flex flex-wrap items-center gap-3">
-                    <a href="nosotros.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-urubo-blue hover:bg-urubo-navy text-white text-sm font-extrabold shadow-lg transition">
+                    <a href="nosotros.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-urubo-blue hover:bg-urubo-navy text-white text-sm font-extrabold shadow-lg transition">
                       Conoce el colegio <span aria-hidden="true">→</span>
                     </a>
-                    <a href="#galeria" class="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full border border-slate-300 dark:border-slate-600 bg-white/85 dark:bg-urubo-navy-soft text-urubo-navy dark:text-white text-xs font-bold uppercase tracking-wider hover:border-urubo-primary transition">
+                    <a href="#galeria" class="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white/85 dark:bg-urubo-navy-soft text-urubo-navy dark:text-white text-xs font-bold uppercase tracking-wider hover:border-urubo-primary transition">
                       Galería
                     </a>
                   </div>
@@ -330,15 +267,14 @@
 
         </div>
 
-        <!-- Barra de controles limpia al pie del Hero -->
         <div class="relative z-20 border-t border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-urubo-navy/95 backdrop-blur-md">
           <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
             <div id="heroPagination" class="flex items-center gap-2"></div>
             <div class="flex items-center gap-2">
-              <button id="heroPrev" type="button" class="cursor-pointer w-9 h-9 rounded-full border border-slate-300 dark:border-slate-700 text-urubo-navy dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card flex items-center justify-center transition" aria-label="Banner anterior">
+              <button id="heroPrev" type="button" class="cursor-pointer w-9 h-9 rounded-md border border-slate-300 dark:border-slate-700 text-urubo-navy dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card flex items-center justify-center transition" aria-label="Banner anterior">
                 ←
               </button>
-              <button id="heroNext" type="button" class="cursor-pointer w-9 h-9 rounded-full border border-slate-300 dark:border-slate-700 text-urubo-navy dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card flex items-center justify-center transition" aria-label="Siguiente banner">
+              <button id="heroNext" type="button" class="cursor-pointer w-9 h-9 rounded-md border border-slate-300 dark:border-slate-700 text-urubo-navy dark:text-white hover:bg-urubo-ice dark:hover:bg-urubo-navy-card flex items-center justify-center transition" aria-label="Siguiente banner">
                 →
               </button>
             </div>
@@ -347,11 +283,10 @@
       </div>
     </section>
 
-    <!-- ==================== ACCESOS RÁPIDOS (ESTILO PORTAL INSTITUCIONAL) ==================== -->
     <section class="relative z-20 py-10 sm:py-12 bg-slate-50/70 dark:bg-urubo-navy-soft/50 border-b border-slate-200/70 dark:border-slate-800" aria-label="Accesos rápidos">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <a href="contacto.html" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
+          <a href="contacto.html" class="group rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
             <span class="w-11 h-11 rounded-xl bg-urubo-ice dark:bg-urubo-navy-card text-urubo-primary dark:text-urubo-amber font-display font-extrabold text-sm flex items-center justify-center shrink-0" aria-hidden="true">01</span>
             <div>
               <h2 class="text-sm font-bold text-urubo-navy dark:text-white group-hover:text-urubo-primary dark:group-hover:text-urubo-amber transition">Admisiones y Cupos</h2>
@@ -359,7 +294,7 @@
             </div>
           </a>
 
-          <a href="servicios.html#horarios" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
+          <a href="servicios.html#horarios" class="group rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
             <span class="w-11 h-11 rounded-xl bg-urubo-ice dark:bg-urubo-navy-card text-urubo-primary dark:text-urubo-amber font-display font-extrabold text-sm flex items-center justify-center shrink-0" aria-hidden="true">02</span>
             <div>
               <h2 class="text-sm font-bold text-urubo-navy dark:text-white group-hover:text-urubo-primary dark:group-hover:text-urubo-amber transition">Horarios de Clases</h2>
@@ -367,7 +302,7 @@
             </div>
           </a>
 
-          <a href="servicios.html#tarifas" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
+          <a href="servicios.html#tarifas" class="group rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
             <span class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-urubo-navy-card text-urubo-gold dark:text-urubo-amber font-display font-extrabold text-sm flex items-center justify-center shrink-0" aria-hidden="true">03</span>
             <div>
               <h2 class="text-sm font-bold text-urubo-navy dark:text-white group-hover:text-urubo-primary dark:group-hover:text-urubo-amber transition">Apoyo Escolar y Tarifas</h2>
@@ -375,7 +310,7 @@
             </div>
           </a>
 
-          <a href="https://maps.app.goo.gl/JnXR5yXCsDGC6vXr5" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
+          <a href="https://maps.app.goo.gl/JnXR5yXCsDGC6vXr5" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft p-5 shadow-lg hover:-translate-y-1 hover:border-urubo-primary dark:hover:border-urubo-amber transition duration-200 flex items-start gap-4">
             <span class="w-11 h-11 rounded-xl bg-urubo-ice dark:bg-urubo-navy-card text-urubo-primary dark:text-urubo-amber font-display font-extrabold text-sm flex items-center justify-center shrink-0" aria-hidden="true">04</span>
             <div>
               <h2 class="text-sm font-bold text-urubo-navy dark:text-white group-hover:text-urubo-primary dark:group-hover:text-urubo-amber transition">Cómo Llegar (Mapa) ↗</h2>
@@ -386,7 +321,6 @@
       </div>
     </section>
 
-    <!-- ==================== CARRUSEL 2: NIVELES Y PROGRAMAS 3D COVERFLOW ==================== -->
     <section id="niveles" class="py-14 sm:py-20 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
@@ -400,10 +334,10 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button id="levelsPrev" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition" aria-label="Programa anterior">
+            <button id="levelsPrev" type="button" class="cursor-pointer w-10 h-10 rounded-md border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition" aria-label="Programa anterior">
               ←
             </button>
-            <button id="levelsNext" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition" aria-label="Siguiente programa">
+            <button id="levelsNext" type="button" class="cursor-pointer w-10 h-10 rounded-md border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-urubo-ice dark:hover:bg-urubo-navy-card transition" aria-label="Siguiente programa">
               →
             </button>
           </div>
@@ -411,7 +345,7 @@
 
         <div class="swiper urubo-swiper coverflow-swiper pb-12">
           <div class="swiper-wrapper">
-            <article class="swiper-slide rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
+            <article class="swiper-slide rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
               <img src="assets/img/propuesta-aprendizaje.jpg" alt="Educación Inicial en la Unidad Educativa Privada Urubó" class="w-full h-52 object-cover" width="1200" height="798" loading="lazy">
               <div class="p-6">
                 <span class="inline-block px-2.5 py-1 rounded-md bg-urubo-ice dark:bg-urubo-navy-card text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-3">01 · Nivel Inicial</span>
@@ -425,7 +359,7 @@
               </div>
             </article>
 
-            <article class="swiper-slide rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
+            <article class="swiper-slide rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
               <img src="assets/img/hero-colegio.jpg" alt="Clases de Primaria en la Unidad Educativa Privada Urubó" class="w-full h-52 object-cover" width="1200" height="747" loading="lazy">
               <div class="p-6">
                 <span class="inline-block px-2.5 py-1 rounded-md bg-urubo-ice dark:bg-urubo-navy-card text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-3">02 · Nivel Primaria</span>
@@ -439,7 +373,7 @@
               </div>
             </article>
 
-            <article class="swiper-slide rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
+            <article class="swiper-slide rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
               <img src="assets/img/actividad-laboratorio.jpg" alt="Prácticas de Secundaria y laboratorio científico" class="w-full h-52 object-cover" width="1200" height="675" loading="lazy">
               <div class="p-6">
                 <span class="inline-block px-2.5 py-1 rounded-md bg-urubo-ice dark:bg-urubo-navy-card text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-3">03 · Nivel Secundaria</span>
@@ -453,7 +387,7 @@
               </div>
             </article>
 
-            <article class="swiper-slide rounded-2xl border-2 border-urubo-amber/70 bg-white dark:bg-urubo-navy-card overflow-hidden shadow-lg">
+            <article class="swiper-slide rounded-lg border-2 border-urubo-amber/70 bg-white dark:bg-urubo-navy-card overflow-hidden shadow-lg">
               <img src="assets/img/campana-apoyo-escolar.jpg" alt="Programa de Apoyo Escolar y refuerzo en contraturno" class="w-full h-52 object-cover" width="1200" height="900" loading="lazy">
               <div class="p-6">
                 <span class="inline-block px-2.5 py-1 rounded-md bg-urubo-amber text-urubo-navy text-[11px] font-extrabold uppercase tracking-wider mb-3">04 · Contraturno</span>
@@ -467,7 +401,7 @@
               </div>
             </article>
 
-            <article class="swiper-slide rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
+            <article class="swiper-slide rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
               <img src="assets/img/vida-escolar-biblioteca.jpg" alt="Biblioteca escolar y refuerzo en Lenguaje y lectura" class="w-full h-52 object-cover" width="1200" height="1081" loading="lazy">
               <div class="p-6">
                 <span class="inline-block px-2.5 py-1 rounded-md bg-urubo-ice dark:bg-urubo-navy-card text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-3">05 · Biblioteca</span>
@@ -481,7 +415,7 @@
               </div>
             </article>
 
-            <article class="swiper-slide rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
+            <article class="swiper-slide rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-lg">
               <img src="assets/img/comunidad-familias.jpg" alt="Comunidad educativa y seguimiento a familias" class="w-full h-52 object-cover" width="1200" height="800" loading="lazy">
               <div class="p-6">
                 <span class="inline-block px-2.5 py-1 rounded-md bg-urubo-ice dark:bg-urubo-navy-card text-[11px] font-bold uppercase tracking-wider text-urubo-primary dark:text-urubo-amber mb-3">06 · Comunidad</span>
@@ -500,12 +434,11 @@
       </div>
     </section>
 
-    <!-- ==================== BANNER DE CAMPAÑA CON PERSONA SIN FONDO Y ÚTILES SVG ==================== -->
     <section class="py-6 sm:py-10 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="relative rounded-3xl overflow-hidden bg-urubo-blue dark:bg-urubo-navy-card text-white shadow-xl grid grid-cols-1 lg:grid-cols-12 items-end">
+        <div class="relative rounded-lg overflow-hidden bg-urubo-blue dark:bg-urubo-navy-card text-white shadow-xl grid grid-cols-1 lg:grid-cols-12 items-end">
           <div class="lg:col-span-7 p-8 sm:p-12 bg-grid-pattern flex flex-col justify-center space-y-5 self-center">
-            <span class="inline-flex self-start items-center gap-2 px-3.5 py-1.5 rounded-full bg-urubo-amber text-urubo-navy text-xs font-extrabold uppercase tracking-wider">
+            <span class="inline-flex self-start items-center gap-2 px-3.5 py-1.5 rounded-md bg-urubo-amber text-urubo-navy text-xs font-extrabold uppercase tracking-wider">
               Campaña de Nivelación · Pampa de la Isla
             </span>
             <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
@@ -515,26 +448,20 @@
               Nuestro programa de apoyo escolar en contraturno ofrece grupos ordenados, acompañamiento de tareas y reportes semanales para padres desde <strong class="text-white">Bs. 220 al mes</strong>.
             </p>
             <div class="flex flex-wrap gap-3 pt-1">
-              <a href="servicios.html#tarifas" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-extrabold transition shadow-md">
+              <a href="servicios.html#tarifas" class="inline-flex items-center justify-center px-6 py-3.5 rounded-md bg-urubo-amber hover:bg-amber-400 text-urubo-navy text-sm font-extrabold transition shadow-md">
                 Ver planes y tarifas →
               </a>
-              <a href="contacto.html" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white text-sm font-semibold transition">
+              <a href="contacto.html" class="inline-flex items-center justify-center px-6 py-3.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/30 text-white text-sm font-semibold transition">
                 Agendar diagnóstico
               </a>
             </div>
           </div>
 
           <div class="lg:col-span-5 relative pt-6 px-6 lg:px-0 flex items-end justify-center overflow-hidden">
-            <!-- Forma orgánica dorada detrás del recorte -->
             <svg class="pointer-events-none absolute bottom-0 right-0 w-full max-w-[420px] text-urubo-amber/90" viewBox="0 0 420 320" fill="currentColor" aria-hidden="true">
               <path d="M25 320 C10 190, 120 75, 250 100 C330 115, 390 45, 420 75 L420 320 Z"></path>
             </svg>
-            <!-- Birrete escolar flotante SVG -->
-            <svg class="pointer-events-none animate-float-slow absolute top-5 left-6 w-11 h-11 text-sky-300" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M6 26 L32 14 L58 26 L32 38 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="3" stroke-linejoin="round"></path>
-              <path d="M16 31 V44 C16 48, 48 48, 48 44 V31" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
-              <path d="M54 28 V44" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
-            </svg>
+
             <img
               src="assets/img/apoyo-estudiantes-cutout.png"
               alt="Docente y estudiante con cuaderno y regla del programa de apoyo escolar Urubó"
@@ -548,10 +475,9 @@
       </div>
     </section>
 
-    <!-- ==================== BANDA DE CIFRAS ANIMADAS ==================== -->
     <section class="py-12 sm:py-16 reveal" aria-label="Indicadores institucionales">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-urubo-navy-soft p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div class="rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-urubo-navy-soft p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           <div>
             <p class="font-display text-3xl sm:text-4xl font-extrabold text-urubo-blue dark:text-urubo-amber" data-counter="350" data-prefix="+">+350</p>
             <p class="text-xs sm:text-sm font-medium text-urubo-muted dark:text-slate-300 mt-1">Estudiantes acompañados</p>
@@ -572,7 +498,6 @@
       </div>
     </section>
 
-    <!-- ==================== NOVEDADES Y CIRCULARES (GACETA ESCOLAR CON MODAL) ==================== -->
     <section id="novedades" class="py-16 sm:py-20 bg-slate-50 dark:bg-urubo-navy-soft border-y border-slate-200/80 dark:border-slate-800 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
@@ -590,9 +515,9 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+          <article class="flex flex-col rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
             <div class="flex items-center justify-between gap-2 text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-full bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber font-bold">Admisiones</span>
+              <span class="px-2.5 py-1 rounded-md bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber font-bold">Admisiones</span>
               <time datetime="2026-12" class="text-slate-500 dark:text-slate-400">Gestión 2026</time>
             </div>
             <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Cronograma de inscripciones y reserva de cupos</h3>
@@ -612,9 +537,9 @@
             </button>
           </article>
 
-          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+          <article class="flex flex-col rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
             <div class="flex items-center justify-between gap-2 text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-urubo-navy-card text-urubo-gold dark:text-urubo-amber font-bold">Apoyo Escolar</span>
+              <span class="px-2.5 py-1 rounded-md bg-amber-100 dark:bg-urubo-navy-card text-urubo-gold dark:text-urubo-amber font-bold">Apoyo Escolar</span>
               <time datetime="2026-12" class="text-slate-500 dark:text-slate-400">Nuevo Ciclo</time>
             </div>
             <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Talleres intensivos de Matemáticas y Lectoescritura</h3>
@@ -634,9 +559,9 @@
             </button>
           </article>
 
-          <article class="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+          <article class="flex flex-col rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
             <div class="flex items-center justify-between gap-2 text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-full bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber font-bold">Vida Escolar</span>
+              <span class="px-2.5 py-1 rounded-md bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber font-bold">Vida Escolar</span>
               <time datetime="2026-12" class="text-slate-500 dark:text-slate-400">Comunidad</time>
             </div>
             <h3 class="text-lg font-bold text-urubo-navy dark:text-white mb-2">Feria Científica y jornadas de puertas abiertas</h3>
@@ -659,11 +584,10 @@
       </div>
     </section>
 
-    <!-- ==================== VIDEO DE PRESENTACIÓN Y PROPUESTA ==================== -->
     <section id="propuesta" class="py-16 sm:py-20 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-6">
-          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-urubo-navy shadow-lg">
+          <div class="rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-urubo-navy shadow-lg">
             <video
               controls
               preload="metadata"
@@ -723,7 +647,6 @@
       </div>
     </section>
 
-    <!-- ==================== CARRUSEL 3: TESTIMONIOS MULTI-CARD (SWIPER) ==================== -->
     <section id="testimonios" class="py-16 sm:py-20 bg-slate-50 dark:bg-urubo-navy-soft border-y border-slate-200/80 dark:border-slate-800 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
@@ -737,10 +660,10 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button id="testPrev" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-white dark:hover:bg-urubo-navy-card transition" aria-label="Testimonio anterior">
+            <button id="testPrev" type="button" class="cursor-pointer w-10 h-10 rounded-md border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-white dark:hover:bg-urubo-navy-card transition" aria-label="Testimonio anterior">
               ←
             </button>
-            <button id="testNext" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-white dark:hover:bg-urubo-navy-card transition" aria-label="Siguiente testimonio">
+            <button id="testNext" type="button" class="cursor-pointer w-10 h-10 rounded-md border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-white dark:hover:bg-urubo-navy-card transition" aria-label="Siguiente testimonio">
               →
             </button>
           </div>
@@ -748,10 +671,10 @@
 
         <div class="swiper urubo-swiper testimonials-swiper pb-12">
           <div class="swiper-wrapper">
-            <article class="swiper-slide h-auto flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+            <article class="swiper-slide h-auto flex flex-col justify-between rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">Primaria y Apoyo</span>
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">Primaria y Apoyo</span>
                   <span class="text-urubo-amber text-xs tracking-widest" aria-label="Calificación 5 de 5 estrellas">★★★★★</span>
                 </div>
                 <blockquote class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-6">
@@ -759,7 +682,7 @@
                 </blockquote>
               </div>
               <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <span class="w-10 h-10 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">CF</span>
+                <span class="w-10 h-10 rounded-md bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">CF</span>
                 <div>
                   <p class="text-sm font-bold text-urubo-navy dark:text-white">Sra. Carmen Flores</p>
                   <p class="text-xs text-slate-500 dark:text-slate-400">Madre de 5.º de Primaria</p>
@@ -767,10 +690,10 @@
               </div>
             </article>
 
-            <article class="swiper-slide h-auto flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+            <article class="swiper-slide h-auto flex flex-col justify-between rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">Nivel Inicial</span>
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">Nivel Inicial</span>
                   <span class="text-urubo-amber text-xs tracking-widest" aria-label="Calificación 5 de 5 estrellas">★★★★★</span>
                 </div>
                 <blockquote class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-6">
@@ -778,7 +701,7 @@
                 </blockquote>
               </div>
               <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <span class="w-10 h-10 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">RM</span>
+                <span class="w-10 h-10 rounded-md bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">RM</span>
                 <div>
                   <p class="text-sm font-bold text-urubo-navy dark:text-white">Sr. Roberto Méndez</p>
                   <p class="text-xs text-slate-500 dark:text-slate-400">Padre de 2.ª Sección Inicial</p>
@@ -786,10 +709,10 @@
               </div>
             </article>
 
-            <article class="swiper-slide h-auto flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+            <article class="swiper-slide h-auto flex flex-col justify-between rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">Nivel Secundaria</span>
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">Nivel Secundaria</span>
                   <span class="text-urubo-amber text-xs tracking-widest" aria-label="Calificación 5 de 5 estrellas">★★★★★</span>
                 </div>
                 <blockquote class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-6">
@@ -797,7 +720,7 @@
                 </blockquote>
               </div>
               <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <span class="w-10 h-10 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">VJ</span>
+                <span class="w-10 h-10 rounded-md bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">VJ</span>
                 <div>
                   <p class="text-sm font-bold text-urubo-navy dark:text-white">Valeria Justiniano</p>
                   <p class="text-xs text-slate-500 dark:text-slate-400">Estudiante de 6.º de Secundaria</p>
@@ -805,10 +728,10 @@
               </div>
             </article>
 
-            <article class="swiper-slide h-auto flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+            <article class="swiper-slide h-auto flex flex-col justify-between rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-urubo-navy-card text-urubo-gold dark:text-urubo-amber">Contraturno</span>
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-100 dark:bg-urubo-navy-card text-urubo-gold dark:text-urubo-amber">Contraturno</span>
                   <span class="text-urubo-amber text-xs tracking-widest" aria-label="Calificación 5 de 5 estrellas">★★★★★</span>
                 </div>
                 <blockquote class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-6">
@@ -816,7 +739,7 @@
                 </blockquote>
               </div>
               <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <span class="w-10 h-10 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">PV</span>
+                <span class="w-10 h-10 rounded-md bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">PV</span>
                 <div>
                   <p class="text-sm font-bold text-urubo-navy dark:text-white">Sra. Patricia Vaca</p>
                   <p class="text-xs text-slate-500 dark:text-slate-400">Madre · Zona 6.º Anillo</p>
@@ -824,10 +747,10 @@
               </div>
             </article>
 
-            <article class="swiper-slide h-auto flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+            <article class="swiper-slide h-auto flex flex-col justify-between rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">Nivel Primaria</span>
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber">Nivel Primaria</span>
                   <span class="text-urubo-amber text-xs tracking-widest" aria-label="Calificación 5 de 5 estrellas">★★★★★</span>
                 </div>
                 <blockquote class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-6">
@@ -835,7 +758,7 @@
                 </blockquote>
               </div>
               <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <span class="w-10 h-10 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">MG</span>
+                <span class="w-10 h-10 rounded-md bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">MG</span>
                 <div>
                   <p class="text-sm font-bold text-urubo-navy dark:text-white">Sr. Marco Guzmán</p>
                   <p class="text-xs text-slate-500 dark:text-slate-400">Padre de 4.º de Primaria</p>
@@ -843,10 +766,10 @@
               </div>
             </article>
 
-            <article class="swiper-slide h-auto flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
+            <article class="swiper-slide h-auto flex flex-col justify-between rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-urubo-navy p-6 shadow-sm">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-urubo-navy-card text-urubo-gold dark:text-urubo-amber">Refuerzo Sábados</span>
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-100 dark:bg-urubo-navy-card text-urubo-gold dark:text-urubo-amber">Refuerzo Sábados</span>
                   <span class="text-urubo-amber text-xs tracking-widest" aria-label="Calificación 5 de 5 estrellas">★★★★★</span>
                 </div>
                 <blockquote class="text-sm text-urubo-muted dark:text-slate-200 leading-relaxed mb-6">
@@ -854,7 +777,7 @@
                 </blockquote>
               </div>
               <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <span class="w-10 h-10 rounded-full bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">AS</span>
+                <span class="w-10 h-10 rounded-md bg-urubo-blue dark:bg-urubo-amber text-white dark:text-urubo-navy font-display font-bold text-xs flex items-center justify-center" aria-hidden="true">AS</span>
                 <div>
                   <p class="text-sm font-bold text-urubo-navy dark:text-white">Andrés Saavedra</p>
                   <p class="text-xs text-slate-500 dark:text-slate-400">Estudiante de 3.º de Secundaria</p>
@@ -867,7 +790,6 @@
       </div>
     </section>
 
-    <!-- ==================== GALERÍA FILTRABLE CON VISOR MODAL ==================== -->
     <section id="galeria" class="py-16 sm:py-20 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
@@ -881,16 +803,16 @@
           </div>
 
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar galería por categoría">
-            <button type="button" data-filter="todos" aria-pressed="true" class="gallery-filter cursor-pointer px-4 py-2 rounded-full text-xs font-semibold border border-transparent bg-urubo-blue text-white dark:bg-urubo-amber dark:text-urubo-navy transition">
+            <button type="button" data-filter="todos" aria-pressed="true" class="gallery-filter cursor-pointer px-4 py-2 rounded-md text-xs font-semibold border border-transparent bg-urubo-blue text-white dark:bg-urubo-amber dark:text-urubo-navy transition">
               Todos
             </button>
-            <button type="button" data-filter="aulas" aria-pressed="false" class="gallery-filter cursor-pointer px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-urubo-primary transition">
+            <button type="button" data-filter="aulas" aria-pressed="false" class="gallery-filter cursor-pointer px-4 py-2 rounded-md text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-urubo-primary transition">
               Aulas y biblioteca
             </button>
-            <button type="button" data-filter="laboratorio" aria-pressed="false" class="gallery-filter cursor-pointer px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-urubo-primary transition">
+            <button type="button" data-filter="laboratorio" aria-pressed="false" class="gallery-filter cursor-pointer px-4 py-2 rounded-md text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-urubo-primary transition">
               Laboratorio
             </button>
-            <button type="button" data-filter="comunidad" aria-pressed="false" class="gallery-filter cursor-pointer px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-urubo-primary transition">
+            <button type="button" data-filter="comunidad" aria-pressed="false" class="gallery-filter cursor-pointer px-4 py-2 rounded-md text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-urubo-primary transition">
               Familias
             </button>
           </div>
@@ -898,7 +820,7 @@
 
         <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <article
-            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
+            class="gallery-item rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
             data-category="laboratorio"
             data-label="LABORATORIO · Ciencia y práctica"
             data-title="Aprendizaje experimental en laboratorio"
@@ -924,7 +846,7 @@
           </article>
 
           <article
-            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
+            class="gallery-item rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
             data-category="comunidad"
             data-label="COMUNIDAD · Familia y colegio"
             data-title="Acompañamiento familiar en cada etapa"
@@ -950,7 +872,7 @@
           </article>
 
           <article
-            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
+            class="gallery-item rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
             data-category="aulas"
             data-label="VIDA ESCOLAR · Hábitos de estudio"
             data-title="Lectura e investigación en biblioteca"
@@ -976,7 +898,7 @@
           </article>
 
           <article
-            class="gallery-item rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
+            class="gallery-item rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-urubo-navy-soft overflow-hidden shadow-sm"
             data-category="aulas"
             data-label="AULAS · Aprendizaje guiado"
             data-title="Lectura compartida y atención personalizada"
@@ -1004,10 +926,9 @@
       </div>
     </section>
 
-    <!-- ==================== ASIDE / BANNER FINAL DE ADMISIONES ==================== -->
     <aside class="pb-16 reveal">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="relative overflow-hidden rounded-3xl bg-urubo-blue dark:bg-urubo-navy-card bg-grid-pattern text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
+        <div class="relative overflow-hidden rounded-lg bg-urubo-blue dark:bg-urubo-navy-card bg-grid-pattern text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
           <div class="max-w-2xl">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-urubo-amber mb-2">Admisiones e inscripciones abiertas</p>
             <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-3">
@@ -1040,7 +961,6 @@
     </aside>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
   <footer class="bg-urubo-navy text-slate-200 border-t border-slate-800">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
       <div class="md:col-span-5 space-y-3">
@@ -1097,13 +1017,12 @@
     </div>
   </footer>
 
-  <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP (SVG) ==================== -->
   <a
     href="https://wa.me/59176848634?text=Hola%20Unidad%20Educativa%20Privada%20Urub%C3%B3%2C%20deseo%20informaci%C3%B3n."
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Escribir por WhatsApp a la Unidad Educativa Privada Urubó"
-    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xl transition"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xl transition"
   >
     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.89 11.89 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.33h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.45-9.91 9.91-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.88-9.92 9.88zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"></path>
@@ -1111,7 +1030,6 @@
     <span class="hidden sm:inline">WhatsApp 76848634</span>
   </a>
 
-  <!-- ==================== MODAL DE CIRCULAR / NOVEDAD ==================== -->
   <div
     id="circularModal"
     class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm p-4 sm:p-6 items-center justify-center"
@@ -1119,16 +1037,16 @@
     aria-modal="true"
     aria-labelledby="circularTitle"
   >
-    <div class="modal-panel relative w-full max-w-lg rounded-2xl bg-white dark:bg-urubo-navy-soft border border-slate-200 dark:border-slate-700 p-6 sm:p-7 shadow-2xl">
+    <div class="modal-panel relative w-full max-w-lg rounded-lg bg-white dark:bg-urubo-navy-soft border border-slate-200 dark:border-slate-700 p-6 sm:p-7 shadow-2xl">
       <button
         id="circularClose"
         type="button"
-        class="cursor-pointer absolute top-4 right-4 w-9 h-9 rounded-full border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-urubo-navy-card flex items-center justify-center text-sm font-bold"
+        class="cursor-pointer absolute top-4 right-4 w-9 h-9 rounded-md border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-urubo-navy-card flex items-center justify-center text-sm font-bold"
         aria-label="Cerrar comunicado"
       >
         ✕
       </button>
-      <span id="circularTag" class="inline-block px-3 py-1 rounded-full bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber text-xs font-bold mb-2"></span>
+      <span id="circularTag" class="inline-block px-3 py-1 rounded-md bg-urubo-ice dark:bg-urubo-navy-card text-urubo-blue dark:text-urubo-amber text-xs font-bold mb-2"></span>
       <p id="circularDate" class="text-xs text-slate-500 dark:text-slate-400 mb-2"></p>
       <h2 id="circularTitle" class="text-2xl font-bold text-urubo-navy dark:text-white mb-3"></h2>
       <p id="circularBody" class="text-sm text-urubo-muted dark:text-slate-300 leading-relaxed mb-6"></p>
@@ -1143,7 +1061,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL VISOR DE GALERÍA ==================== -->
   <div
     id="lightboxModal"
     class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm p-4 sm:p-6 items-center justify-center"
@@ -1151,11 +1068,11 @@
     aria-modal="true"
     aria-labelledby="lightboxTitle"
   >
-    <div class="modal-panel relative w-full max-w-2xl rounded-2xl bg-white dark:bg-urubo-navy-soft border border-slate-200 dark:border-slate-700 overflow-hidden shadow-2xl">
+    <div class="modal-panel relative w-full max-w-2xl rounded-lg bg-white dark:bg-urubo-navy-soft border border-slate-200 dark:border-slate-700 overflow-hidden shadow-2xl">
       <button
         id="lightboxClose"
         type="button"
-        class="cursor-pointer absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center text-sm font-bold"
+        class="cursor-pointer absolute top-3 right-3 z-10 w-9 h-9 rounded-md bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center text-sm font-bold"
         aria-label="Cerrar imagen ampliada"
       >
         ✕
